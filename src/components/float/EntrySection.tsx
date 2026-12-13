@@ -30,7 +30,7 @@ function EntryForm({ nameLabel, namePlaceholder, dateLabel, showDealFields, init
   return (
     <form
       noValidate
-      className="grid min-w-0 gap-3 rounded-xl border border-sky-bright/20 bg-sky-ice/40 p-3 sm:grid-cols-2"
+      className="tool-well grid min-w-0 gap-3 p-3 sm:grid-cols-2"
       onSubmit={(event) => {
         event.preventDefault();
         const value = Number(amount);
@@ -118,13 +118,13 @@ export function EntrySection({ title, subtitle, emptyText, total, tone, entries,
   const [editingId, setEditingId] = useState<string | null>(null);
 
   return (
-    <section className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-sky-bright/20 bg-card p-4 sm:p-5">
+    <section className="tool-panel min-w-0 max-w-full overflow-hidden p-4 sm:p-5">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="min-w-0 break-words">
           <h3 className="text-lg font-bold text-foreground">{title}</h3>
           <p className="text-sm text-muted-foreground">{subtitle}</p>
         </div>
-        <p className={`shrink-0 tabular-nums text-base font-semibold ${tone === "positive" ? "text-emerald-700" : "text-foreground"}`}>
+        <p className={`shrink-0 tabular-nums text-base font-semibold ${tone === "positive" ? "text-status-live-foreground" : "text-foreground"}`}>
           {tone === "positive" ? "+" : "-"}{formatAud(total)}
         </p>
       </header>

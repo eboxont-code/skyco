@@ -23,6 +23,7 @@ import { ExpiryAlerts } from "@/components/float/ExpiryAlerts";
 import { OutgoingsChart } from "@/components/float/OutgoingsChart";
 import { decodeFloatShare, encodeFloatShare, type SharePayload } from "@/lib/float-share";
 import { clearGuest, readGuest, saveGuest } from "@/lib/float-guest";
+import { floatSummary } from "@/lib/product-surface";
 import {
   formatAud,
   formatRange,
@@ -94,6 +95,7 @@ export function FloatPlanner({
   const [guest, setGuest] = useState(false);
   const [edits, setEdits] = useState(0);
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle");
+  const [summaryStatus, setSummaryStatus] = useState("");
   const { start, end } = periodRange(period);
   const today = toIsoDate(new Date());
 
@@ -171,14 +173,30 @@ export function FloatPlanner({
   const spendable = incomeTotal - billsTotal - bnplTotal;
   const windowLabel = `${PERIOD_LABELS[period]}, ${formatRange(start, end)}`;
   const deals = [...store.bills, ...store.bnpl];
+  const summaryText = floatSummary({
+    windowLabel,
+    spendable: formatAud(spendable),
+    income: formatAud(incomeTotal),
+    bills: formatAud(billsTotal),
+    bnpl: formatAud(bnplTotal),
+    savedInBrowser: guest,
+  });
+  async function copySummary() {
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setSummaryStatus("Summary copied");
+    } catch {
+      setSummaryStatus("Copy unavailable in this browser");
+    }
+  }
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-2xl overflow-x-hidden">
-      <div className="flex flex-col gap-3 rounded-xl border border-sky-bright/20 bg-sky-ice/50 px-4 py-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className={`flex flex-col gap-3 rounded-xl border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between ${guest ? "border-border bg-muted text-muted-foreground" : "status-warning"}`}>
         <p role="status" className="min-w-0 break-words">
           {guest
             ? "Guest mode: your numbers are kept in this browser only. Nothing is sent to SkyCo."
-            : "Sneak peek: sample numbers you can change. Nothing is saved unless you turn on guest mode."}
+            : "Sample figures. Change them before you rely on this amount. Nothing is saved unless you turn on guest mode."}
         </p>
         {guest ? (
           <Button
@@ -203,10 +221,11 @@ export function FloatPlanner({
         <PeriodTabs value={period} onChange={setPeriod} />
       </div>
 
-      <section className="mt-6 text-center" aria-live="polite">
+      <section className="sheet-print mt-6 text-center" aria-live="polite">
         <p className="text-sm uppercase tracking-widest text-muted-foreground">{windowLabel}</p>
+        <p className="text-sm font-semibold text-foreground">Left to spend</p>
         <p
-          className={`mt-3 break-words text-4xl font-extrabold tabular-nums sm:text-6xl ${spendable < 0 ? "text-destructive" : "text-sky-deep"}`}
+          className={`mt-3 break-words text-4xl font-extrabold tabular-nums sm:text-6xl ${spendable < 0 ? "text-destructive" : "text-foreground"}`}
         >
           {formatAud(spendable)}
         </p>
@@ -220,6 +239,13 @@ export function FloatPlanner({
             {Math.round(((billsTotal + bnplTotal) / incomeTotal) * 100)}%
           </p>
         )}
+        {spendable < 0 ? (
+          <p role="status" className="status-error mx-auto mt-3 max-w-md rounded-md border px-3 py-2 text-sm">
+            Bills and BNPL are higher than pay in this window.
+          </p>
+        ) : null}
+        <p className="print-only mx-auto mt-3 max-w-md text-sm">{summaryText}</p>
+        <div className="no-print">
         <AlertDialog
           onOpenChange={(open) => {
             if (open) setShareState("idle");
@@ -274,15 +300,21 @@ export function FloatPlanner({
           with the link can read them, copy or forward it; opened links may be logged.
         </p>
         {shareState === "failed" ? (
-          <p className="text-xs text-destructive" role="alert">
+          <p className="status-error mx-auto mt-2 max-w-md rounded-md border px-3 py-2 text-sm" role="alert">
             The link could not be copied. Please try again.
           </p>
         ) : null}
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <Button variant="outline" className="min-h-11" onClick={() => { void copySummary(); }}>Copy summary</Button>
+          <Button variant="outline" className="min-h-11" onClick={() => window.print()}>Print summary</Button>
+        </div>
+        <p role="status" aria-live="polite" className="mt-2 text-sm text-muted-foreground">{summaryStatus}</p>
+        </div>
       </section>
 
       <div className="mt-6 grid min-w-0 grid-cols-1 gap-5">
         {!guest && edits >= NUDGE_AFTER ? (
-          <div className="rounded-2xl border border-sky-bright/25 bg-sky-ice/50 p-5 text-center">
+          <div className="status-warning rounded-2xl border p-5 text-center">
             <p className="font-semibold text-foreground">Keep these numbers?</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Guest mode saves them in this browser so they are here next time. No account needed.
@@ -362,7 +394,7 @@ export function FloatPlanner({
             {...handlers("bnpl")}
           />
         )}
-        <div className="min-w-0 rounded-2xl border border-sky-bright/20 bg-card p-4 sm:p-5">
+        <div className="tool-panel min-w-0 p-4 sm:p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-sky-deep">Coming soon</p>
           <p className="mt-1 font-semibold text-foreground">
             Float accounts and sync across your devices

@@ -4,6 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatCalendar, nativeCalendarLabel, type CalendarSystem } from "@/lib/calendars";
+import { chronosBoundaryNote, chronosPageMemoryNote } from "@/lib/product-surface";
 import { ChronosObservances } from "./ChronosObservances";
 
 /**
@@ -162,7 +163,7 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
   }, [value]);
 
   return (
-    <div className="min-w-0 space-y-4">
+    <div className="min-w-0 max-w-full space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-full sm:w-auto">
           <label htmlFor="chronos-date" className="text-xs font-semibold text-muted-foreground">
@@ -175,7 +176,7 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             id="chronos-date"
             aria-invalid={!dateIsValid}
             aria-describedby="calendar-help"
-            className="mt-1 block min-h-12 w-full rounded-xl border border-sky-bright/30 bg-background px-3 text-base font-semibold text-foreground outline-none focus:border-sky-bright focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-56"
+            className="mt-1 block min-h-12 w-full max-w-full rounded-xl border border-border bg-background px-3 text-base font-semibold tabular-nums text-foreground outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-56"
           />
         </div>
         <Button
@@ -251,7 +252,7 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
       </div>
 
       {!dateIsValid && (
-        <p role="alert" className="text-sm text-foreground">
+        <p role="alert" className="status-error rounded-md border px-3 py-2 text-sm">
           Choose a valid date. The last valid readings are still shown.
         </p>
       )}
@@ -270,9 +271,9 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             type="date"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="mt-1 block min-h-11 rounded-lg border border-input bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 block min-h-11 w-full max-w-full rounded-lg border border-input bg-background px-3 tabular-nums text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           />
-          <p role="status" className="mt-2 text-sm text-muted-foreground">
+          <p role="status" className="mt-2 text-sm tabular-nums text-muted-foreground">
             {dateIsValid &&
             /^\d{4}-\d{2}-\d{2}$/.test(endDate) &&
             Number.isFinite(new Date(`${endDate}T12:00:00Z`).getTime())
@@ -290,22 +291,24 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             type="date"
             value={birth}
             onChange={(e) => setBirth(e.target.value)}
-            className="mt-1 block min-h-11 rounded-lg border border-input bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 block min-h-11 w-full max-w-full rounded-lg border border-input bg-background px-3 tabular-nums text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           />
-          <p role="status" className="mt-2 text-sm text-muted-foreground">
+          <p role="status" className="mt-2 text-sm tabular-nums text-muted-foreground">
             {dateIsValid ? ageText(birth, value) : "Choose a valid date."}
           </p>
         </div>
       </div>
       <p id="calendar-help" className="mt-1 text-xs text-muted-foreground">
         Hijri uses the Umm al-Qura arithmetic method, so a local moon sighting can move a date by
-        one day. Dashain, Tihar, Shivaratri and other Nepali lunar festivals are computed from the
-        tithi at sunrise in Kathmandu, so a local panchang can differ by a day.
+        one day.         Dashain, Tihar, Shivaratri and other Nepali lunar festivals are computed from the
+        tithi at sunrise in Kathmandu, so a local panchang can differ by a day. {chronosBoundaryNote}
       </p>
+      <p className="mt-2 text-xs text-muted-foreground">{chronosPageMemoryNote}</p>
 
       <p className="sr-only" role="status">
         {dateIsValid ? `Readings updated for ${weekday}, ${value}` : "Choose a valid date."}
       </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
       <button
         type="button"
         disabled={!dateIsValid}
@@ -319,13 +322,14 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             setCopyStatus("Copy unavailable. Select the readings to copy them.");
           }
         }}
-        className="mt-3 min-h-11 rounded-full border border-sky-bright/40 px-4 text-sm text-sky-deep focus-visible:ring-2 focus-visible:ring-ring"
+        className="min-h-11 rounded-full border border-border px-4 text-sm text-sky-deep focus-visible:ring-2 focus-visible:ring-ring"
       >
         Copy readings
       </button>
-      <span role="status" className="ml-3 text-xs text-muted-foreground">
+      <span role="status" aria-live="polite" className="text-sm text-muted-foreground">
         {copyStatus}
       </span>
+      </div>
       <dl
         className="mt-3 grid gap-3 sm:grid-cols-2"
         aria-label={dateIsValid ? `Calendar readings for ${value}` : "Calendar readings"}
@@ -335,7 +339,7 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             <dt className="text-[11px] font-bold uppercase tracking-wider text-sky-deep">
               {r.label}
             </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground" suppressHydrationWarning>
+            <dd className="mt-0.5 break-words text-sm font-semibold tabular-nums text-foreground" suppressHydrationWarning>
               {r.text}
               {hydrated && r.native && (
                 <span

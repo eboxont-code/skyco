@@ -70,8 +70,8 @@ function TermsPage() {
             local sighting or ruling decides the date.
           </li>
           <li>
-            Nutrition, quantity and meal-plan suggestions in grocery content are general guidance,
-            not dietary advice.
+            Grocery pack quantities are sample shopping amounts written for those lists. They are
+            not prices and they are not nutrition advice.
           </li>
         </ul>
 

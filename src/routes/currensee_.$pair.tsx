@@ -1,6 +1,7 @@
 import { QuestionAnswers } from "@/components/QuestionAnswers";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { StatusBadge } from "@/components/StatusBadge";
 import { CurrenSeeConverter } from "@/components/experiences/CurrenSeeConverter";
 import { breadcrumbScript, shareMeta } from "@/lib/seo";
 import { pairBySlug, relatedPairs, type CurrencyPair } from "@/lib/currency-pairs";
@@ -149,11 +150,14 @@ function PairPage() {
   const { pair, rate, directory } = Route.useLoaderData();
   const { from, to } = pair;
   const list = faqs(pair, rate);
-  const card = "rounded-2xl border border-sky-bright/20 bg-card p-4 sm:p-5";
+  const card = "tool-panel p-4 sm:p-5";
   return (
     <PageShell eyebrow="CurrenSee" title={`${from} to ${to} today`} parent={{ label: "CurrenSee", to: "/currensee" }} crumb={`${from} to ${to}`} directory={directory}>
       <div className="space-y-8">
         <section aria-label="Today's rate" className={card}>
+          <div className="mb-3">
+            <StatusBadge tone={rate ? (rate.stale || rate.nrbFallback ? "stale" : "live") : "unavailable"} />
+          </div>
           {rate ? (
             <>
               <p className="break-words text-2xl font-extrabold tabular-nums text-foreground">1 {from} = {fmt(rate.rate)} {to}</p>
