@@ -357,7 +357,9 @@
   }
 
   .grocery-print,
-  .grocery-print * {
+  .grocery-print *,
+  .sheet-print,
+  .sheet-print * {
     visibility: visible;
   }
 
@@ -372,7 +374,8 @@
   .info-print a[href^="/"]:not([href^="#"])::after { content: " (https://skyco.online" attr(href) ")"; }
   .info-print h1, .info-print h2, .info-print h3 { break-after: avoid; }
 
-  .grocery-print {
+  .grocery-print,
+  .sheet-print {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -382,7 +385,9 @@
 
   header, footer, body > a[href="#main-content"], .mobile-action-bar { display: none !important; }
   .grocery-print > header { display: block !important; }
-  .grocery-print, .grocery-print * { color: black !important; background: white !important; }
+  .grocery-print, .grocery-print *,
+  .sheet-print, .sheet-print * { color: black !important; background: white !important; }
+  .print-only { display: block !important; }
   .grocery-section { break-inside: avoid; }
   .grocery-print input[type="checkbox"] { appearance: auto; print-color-adjust: exact; }
   .no-print {
@@ -453,6 +458,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .status-warning { background: var(--status-warning); color: var(--status-warning-foreground); border-color: var(--status-warning-border); }
 .status-error { background: var(--status-error); color: var(--status-error-foreground); border-color: var(--status-error-border); }
 .status-unavailable { background: var(--status-unavailable); color: var(--status-unavailable-foreground); border-color: var(--status-unavailable-border); }
+.tool-panel { border-radius: 1rem; border: 1px solid var(--border); background: var(--card); color: var(--card-foreground); box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent); }
+.tool-well { border-radius: 0.75rem; border: 1px solid var(--border); background: var(--muted); color: var(--foreground); }
+.chart-frame { border-radius: 0.75rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+.print-only { display: none; }
 /* Keep enlarged text inside controls rather than clipping labels at fixed heights. */
 .home-sections button, .product-sections button:not([aria-label]),
 .home-sections a, .product-sections a { height: auto; min-height: 2.75rem; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

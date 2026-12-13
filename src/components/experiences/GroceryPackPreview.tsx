@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { groceryLocalNote } from "@/lib/product-surface";
 import { CheckCircle2, Printer } from "lucide-react";
 
 /**
@@ -17,7 +18,7 @@ const PACKS: Pack[] = [
   {
     id: "easy-week",
     name: "Easy Week",
-    note: "Five simple dinners, one shop, nothing exotic.",
+    note: "A ready shopping list: produce, meat and fish, chilled food and pantry.",
     sections: [
       {
         name: "Produce",
@@ -59,7 +60,7 @@ const PACKS: Pack[] = [
   {
     id: "meat-free",
     name: "Meat Free Week",
-    note: "Same structure, vegetables and pulses doing the work.",
+    note: "A ready shopping list of vegetables, pulses, chilled food and pantry items.",
     sections: [
       {
         name: "Produce",
@@ -161,7 +162,7 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
   const allChecked = checked.length === count;
 
   return (
-    <div className="grocery-print rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6">
+    <div className="grocery-print tool-panel min-w-0 max-w-full p-5 sm:p-6">
       <header className="hidden print:block"><h2 className="text-xl font-bold">{pack.name}</h2><p>Household: {size} people. {printDate}</p></header>
       <div className="no-print flex flex-wrap items-center gap-2" role="group" aria-label="Choose a pack">
         {PACKS.map((p) => (
@@ -182,9 +183,9 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
             {p.name}
           </button>
         ))}
-        <label className="ml-auto flex items-center gap-2 text-sm font-semibold text-foreground">
+        <label className="flex w-full min-w-0 items-center gap-2 text-sm font-semibold text-foreground sm:ml-auto sm:w-auto">
           Household size
-          <select aria-label="Household size" value={size} onChange={event => { const value = Number(event.target.value); if (value === 1 || value === 2 || value === 4 || value === 6) setSize(value); }} className="min-h-11 rounded-lg border border-border bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+          <select aria-label="Household size" value={size} onChange={event => { const value = Number(event.target.value); if (value === 1 || value === 2 || value === 4 || value === 6) setSize(value); }} className="min-h-11 min-w-0 max-w-full rounded-lg border border-border bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring">
             {[1, 2, 4, 6].map(value => <option key={value} value={value}>{value} {value === 1 ? "person" : "people"}</option>)}
           </select>
         </label>
@@ -200,10 +201,10 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
 
       <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-sky-deep" role="status" aria-live="polite">
         <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-        {checked.length} of {count} items ticked
+        {checked.length} of {count} items ticked{allChecked ? ". All items on this list are ticked." : ""}
       </p>
 
-      <p className="mt-2 text-xs text-muted-foreground">Checked items stay in this browser until you reset them or clear site data.</p>
+      <p className="mt-2 text-xs text-muted-foreground">{groceryLocalNote}</p>
       <Button variant="outline" onClick={async () => {
         const text = `${pack.name} (sample), for ${size}\n\n` + pack.sections.map(section => {
           const remaining = section.items.filter(i => !checked.includes(`${pack.id}:${i.item}`));
@@ -239,18 +240,21 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
         {pack.sections.map((section) => (
           <div
             key={section.name}
-            className="grocery-section rounded-xl border border-sky-bright/20 bg-sky-ice/30 p-4"
+            className="grocery-section tool-well p-4"
           >
             <h3 id={`grocery-${pack.id}-${section.name.replace(/\s+/g, "-")}`} className="text-[11px] font-bold uppercase tracking-wider text-sky-deep">
               {section.name}, {section.items.length} items
             </h3>
+            {section.items.filter(i => !hideTicked || !checked.includes(`${pack.id}:${i.item}`)).length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">All items in this section are ticked.</p>
+            ) : (
             <ul aria-labelledby={`grocery-${pack.id}-${section.name.replace(/\s+/g, "-")}`} className="mt-2 space-y-1.5">
               {section.items.filter(i => !hideTicked || !checked.includes(`${pack.id}:${i.item}`)).map((i) => (
                 <li
                   key={i.item}
-                  className="flex items-baseline justify-between gap-3 text-sm text-foreground"
+                  className="flex flex-wrap items-center justify-between gap-3 text-sm text-foreground"
                 >
-                  <label className="flex min-h-11 cursor-pointer items-center gap-2">
+                  <label className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
                       checked={checked.includes(`${pack.id}:${i.item}`)}
@@ -262,16 +266,17 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
                             : current.filter((item) => item !== key),
                         );
                       }}
-                      className="h-4 w-4 accent-sky-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="size-11 shrink-0 accent-sky-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                     <span className={checked.includes(`${pack.id}:${i.item}`) ? "text-muted-foreground line-through" : undefined}>
                       {i.item}
                     </span>
                   </label>
-                  <span className="shrink-0 font-semibold text-muted-foreground">{quantity(i)}</span>
+                  <span className="shrink-0 font-semibold tabular-nums text-muted-foreground">{quantity(i)}</span>
                 </li>
               ))}
             </ul>
+            )}
           </div>
         ))}
       </div>

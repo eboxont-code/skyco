@@ -58,21 +58,43 @@ Left as recorded limits, not rewritten here:
 - FAQ, About and Grocery marketing copy corrected as listed above.
 - Product and status badges use `StatusBadge` instead of a green dot.
 
-## Phase 3 — Product surfaces
+## Phase 3 — Product surfaces (complete)
 
-Apply the same status language inside each tool, without changing its job or engine.
+Applied on 13 December 2026. Each tool keeps its job and calculation path. Fresh is the existing `live` badge label, and it is used only when a rate payload is present and is not stale or a failed refresh.
 
-- CurrenSee: keep source, time and stale/unavailable labels on the figure itself. Use `stale`, `unavailable` and `error` from this spec. Do not paint the page as live when the payload is a last-good cache.
-- Chronos: keep the seven-system UI and UTC-noon parsing. Use the type scale and 44px targets on the date controls.
-- My Finance Friend: keep the unsaved preview. Empty and error states use the spec, not a success colour.
-- Grocery Packs: keep per-pack browser storage and the print path. No meal-plan framing.
-- Float: keep guest storage and the Base64 share limit. The weekly result uses tabular figures.
+### Preserved
 
-Exit when each product page shows one primary action, a true empty/error/unavailable state, and no uptime dot.
+- Free core use, no account, no sign-up wall, no ads.
+- CurrenSee rate labels locked by `src/lib/rate-freshness-labels.test.ts`, including source, reference date, stale, NRB fallback, unavailable and empty history.
+- Chronos seven-system list, UTC-noon parsing and the existing Hijri and Nepali festival sentences.
+- My Finance Friend parser and the five-item page-memory list. The parser is synchronous, so there is no loading spinner.
+- Grocery pack items, quantities, per-pack storage keys and the print path. Packs are static, so there is no loading state.
+- Float guest storage, sample start, and the confirmed Base64 share. The share URL is still created only from the confirmation action.
+- Rate, calendar, parser and list engines.
+
+### Changed
+
+- CurrenSee: input stays the field; the converted amount is the larger tabular figure. Fresh, Stale or Error sits on the figure. The chart uses `--chart-1` inside a bordered frame, with 7-day and 30-day controls and the existing loading and empty sentences. Favourites, copy and share keep their status text. A local-storage sentence matches Privacy.
+- Pair pages use the same Fresh, Stale or Unavailable badge without changing the locked sentences.
+- Chronos: date controls stay at least 44px, readings use tabular figures, and a browser-calendar boundary sentence sits with the existing lunar disclaimer. Comparison and date of birth stay in page memory.
+- My Finance Friend: empty, ambiguous and unrecognised lines use unavailable, warning and error tones. A ready preview is structured, not a Fresh badge. Copy CSV, print and the page-memory sentence stay local.
+- Grocery Packs: pack notes describe shopping lists. Checklist rows are 44px. Copy, share and print remain. The local-storage sentence includes the blocked-storage case.
+- Float: the weekly amount is the prominent tabular figure. Sample mode uses the warning tone. A short window uses the error tone. Copy summary and print do not create a share link. The chart uses `--chart-1` through `--chart-3` and an empty state when the window has no amounts. Positive totals use the status foreground instead of a dark green that disappeared in dark mode.
+- `ChartStyle` follows the operating-system dark preference as well as `.dark` and `data-theme`. The manual light/dark switch is still Phase 5.
+- The terms grocery bullet no longer describes meal-plan suggestions. Quantities are sample shopping amounts, not nutrition advice.
+
+### Principle conflicts
+
+1. **Fresh versus published.** The hub stays Published. Fresh is reserved for a current rate payload. Finance, Grocery and Float success states do not use it.
+2. **No cookery framing.** An Easy Week note still said "dinners", and the terms page still mentioned meal-plan suggestions. Both now describe shopping lists.
+3. **Dark charts.** Phase 1–2 left chart series on `.dark` only, so an operating-system dark page kept light-theme series colours. Series now follow the same preference as the shell. A visitor still cannot force light while the OS is dark.
+4. **Honest loading.** Finance and Grocery do not pretend to fetch. Empty and error copy is shown instead of a spinner.
+
+Exit met: each product page has one primary action (convert, read the date, parse the line, tick the list, read the weekly amount), a true empty or error state, and no uptime dot on the figure.
 
 ## Phase 4 — Reading and resilience
 
-- Charts stay source-backed. Chart series follow the same theme as the shell, including the `.dark` class when a toggle exists.
+- Charts stay source-backed. Phase 3 moved chart series onto the shell tokens for both colour schemes.
 - Forms share the label, error and 16px type rules, including Support.
 - Keyboard order on the converter, calendars and planner is checked at 390px and 1280px.
 - Images keep the current `srcSet` behaviour. No new hero weight.
@@ -85,4 +107,4 @@ Exit when each product page shows one primary action, a true empty/error/unavail
 
 ## Rollback
 
-Revert the Phase 1–2 commit. Tokens, shell copy and badges move together. Product calculation files are untouched, so a revert does not migrate or delete visitor data.
+Revert the Phase 1–2 commit for the shell, and revert the Phase 3 commit for the tool surfaces. Tokens, shell copy, badges and product presentation move with those commits. Product calculation files are untouched, so a revert does not migrate or delete visitor data.

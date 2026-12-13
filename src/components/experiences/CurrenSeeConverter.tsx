@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useWebMCPTools, text } from "@/lib/webmcp";
+import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
+import { currenseeLocalNote, rateSurfaceTone } from "@/lib/product-surface";
 import { ArrowLeftRight, RefreshCw, Star, X } from "lucide-react";
 import { CURRENCIES, CURRENCY_NAMES, getRate, getNprRates, type RateResult } from "@/lib/rates.functions";
 import { ADDITIONAL_NRB_CURRENCIES, converterCurrencies } from "@/lib/converter-currencies";
@@ -109,6 +111,11 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
 
   const data = query.data;
   const rateIsStale = Boolean(data && (data.stale || data.nrbFallback || query.isError));
+  const freshnessTone = rateSurfaceTone({
+    hasRate: Boolean(data),
+    stale: Boolean(data && (data.stale || data.nrbFallback)),
+    failed: query.isError,
+  });
   const normalizedAmount = amount.replace(/,/g, "");
   const parsedAmount = Number(normalizedAmount);
   const amountIsValid = /^\d+(?:\.\d+)?$/.test(normalizedAmount) && Number.isFinite(parsedAmount) && parsedAmount > 0;
@@ -125,7 +132,7 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
   const path = useMemo(() => buildPath(series), [series]);
 
   return (
-    <div className="rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6" aria-busy={query.isFetching}>
+    <div className="tool-panel min-w-0 max-w-full p-5 sm:p-6" aria-busy={query.isFetching}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-bold uppercase tracking-wider text-sky-deep">
           Convert now
@@ -143,6 +150,7 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
         >
           <Star className="h-5 w-5" aria-hidden="true" fill={favorites.some((p) => p.from === from && p.to === to) ? "currentColor" : "none"} />
         </button>
+        {freshnessTone ? <StatusBadge tone={freshnessTone} /> : null}
         <span className="text-xs text-muted-foreground" role="status" aria-live="polite">
           {!mounted
             ? data ? `Reference rate for ${data.asOf}` : "Loading rate"
@@ -174,7 +182,7 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
               id="cs-amount"
               aria-invalid={!amountIsValid}
               aria-describedby="amount-help"
-              className="min-h-12 w-full rounded-xl border border-sky-bright/30 bg-background px-3 text-base font-semibold text-foreground outline-none focus:border-sky-bright focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="min-h-12 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-base font-semibold tabular-nums text-foreground outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             />
           </div></div>
           <div><label htmlFor="cs-from" className="text-xs font-semibold text-muted-foreground">From</label><Select id="cs-from" value={from} onChange={setFrom} /></div>
@@ -196,7 +204,7 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
         <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
           <div><span id="cs-converted-label" className="text-xs font-semibold text-muted-foreground">Converted amount</span>
           <div className="mt-1">
-            <output aria-labelledby="cs-converted-label" aria-live="polite" className="flex min-h-12 w-full items-center rounded-xl border border-sky-bright/30 bg-sky-ice/40 px-3 text-base font-bold text-foreground">
+            <output aria-labelledby="cs-converted-label" aria-live="polite" className="flex min-h-12 w-full items-center rounded-xl border border-border bg-muted px-3 text-xl font-extrabold tabular-nums text-foreground sm:text-2xl">
               {!amountIsValid
                 ? "Enter an amount"
                 : converted === null
@@ -217,7 +225,7 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
         {favorites.length === 0 ? (
           <p className="mt-1 text-xs text-muted-foreground">Tap the star to keep a pair here.</p>
         ) : (
-          <div className="mt-1 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          <div className="mt-1 flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap">
             {favorites.map((p) => (
               <span key={`${p.from}:${p.to}`} className="inline-flex shrink-0 items-center gap-1">
                 <Button variant="outline" className="min-h-11" aria-pressed={from === p.from && to === p.to} onClick={() => { setFrom(p.from); setTo(p.to); }}><CurrencySymbol code={p.from} />{p.from} to <CurrencySymbol code={p.to} />{p.to}</Button>
@@ -240,6 +248,7 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
       <p id="amount-help" className="mt-2 text-xs text-muted-foreground">
         {!amountIsValid ? "Enter an amount greater than zero using digits, commas or one decimal point." : "Rates are reference values and may differ from the rate offered by a bank or exchange."}
       </p>
+      <p className="mt-2 text-xs text-muted-foreground">{currenseeLocalNote}</p>
 
       <p role={query.isError && !data ? "alert" : undefined} className="mt-4 text-sm text-muted-foreground">
         {data ? (
@@ -316,27 +325,32 @@ export function CurrenSeeConverter({ initialFrom, initialTo, initialAmount, init
           </button>
         </div>
         <div role="group" aria-label="Chart period" className="mt-2 flex gap-2">{([7, 30] as const).map(period => <Button key={period} variant={days === period ? "default" : "outline"} className="min-h-11" aria-pressed={days === period} onClick={() => setDays(period)}>{period} days</Button>)}</div>
-        <div className="mt-2 rounded-xl border border-sky-bright/20 bg-sky-ice/30 p-3">
+        <div className="chart-frame mt-2 p-3">
+          <p className="text-sm font-semibold text-foreground">Reference-rate trend</p>
+          <p className="text-xs text-muted-foreground">
+            {data ? `Source: ${data.source}. ` : ""}
+            Only dates the provider returned. Missing days are left blank.
+          </p>
           {path ? (
             <svg
               viewBox="0 0 300 80"
               preserveAspectRatio="none"
-              className="h-24 w-full"
+              className="mt-2 h-24 w-full"
               role="img"
               aria-label={`Trend of ${from} to ${to} over the last ${days} days`}
             >
               <title>{`${from} to ${to} reference-rate trend over the last ${days} days`}</title>
-              <path d={path.area} fill="color-mix(in oklab, var(--sky-bright) 22%, transparent)" />
+              <path d={path.area} fill="color-mix(in oklab, var(--chart-1) 22%, transparent)" />
               <path
                 d={path.line}
                 fill="none"
-                stroke="var(--sky-deep)"
+                stroke="var(--chart-1)"
                 strokeWidth="2"
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
           ) : (
-            <p className="py-6 text-center text-xs text-muted-foreground">
+            <p className="py-6 text-center text-sm text-muted-foreground" role="status">
               {query.isLoading ? "Loading the chart" : "No history available for this pair."}
             </p>
           )}
@@ -381,7 +395,7 @@ function Select({
       id={id}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="mt-1 min-h-12 w-full rounded-xl border border-sky-bright/30 bg-background px-2 text-sm font-bold text-sky-deep outline-none focus:border-sky-bright focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="mt-1 min-h-12 w-full min-w-0 rounded-xl border border-border bg-background px-2 text-sm font-bold text-sky-deep outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       {SELECTABLE_CURRENCIES.map((c) => (
         <option key={c} value={c}>

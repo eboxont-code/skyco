@@ -164,7 +164,7 @@ export function CurrenSeeAlerts({ currentFrom, currentTo, currentRate }: { curre
   };
 
   return (
-    <section id="alerts" aria-labelledby="alerts-heading" className="mt-6 rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6">
+    <section id="alerts" aria-labelledby="alerts-heading" className="tool-panel mt-6 min-w-0 max-w-full p-5 sm:p-6">
       <h2 id="alerts-heading" className="text-sm font-bold uppercase tracking-wider text-sky-deep">Rate alerts</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         Get a heads up when a rate crosses a level you choose. Checks run only while this page is
@@ -173,7 +173,7 @@ export function CurrenSeeAlerts({ currentFrom, currentTo, currentRate }: { curre
         require permission.
       </p>
 
-      <div className="mt-4 rounded-xl border border-sky-bright/20 bg-sky-ice/30 p-4">
+      <div className="tool-well mt-4 p-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="alert-from" className="text-xs font-semibold text-muted-foreground">From</label>
@@ -210,7 +210,7 @@ export function CurrenSeeAlerts({ currentFrom, currentTo, currentRate }: { curre
             <p className="mt-1 text-xs text-muted-foreground">Now: {currentRate.toFixed(4)}</p>
           )}
         </div>
-        {formError && <p id="alert-form-error" role="alert" className="mt-2 text-xs text-destructive">{formError}</p>}
+        {formError && <p id="alert-form-error" role="alert" className="status-error mt-2 rounded-md border px-3 py-2 text-sm">{formError}</p>}
         <Button type="button" className="mt-3 min-h-11" onClick={createAlert}>Create alert</Button>
       </div>
 
@@ -246,13 +246,13 @@ export function CurrenSeeAlerts({ currentFrom, currentTo, currentRate }: { curre
         </Button>
       )}
       {notifPermission === "denied" && (
-        <p className="mt-3 text-xs text-muted-foreground">Notifications are blocked in your browser settings. Alerts still show on this page.</p>
+        <p className="status-warning mt-3 rounded-md border px-3 py-2 text-sm">Notifications are blocked in your browser settings. Alerts still show on this page.</p>
       )}
       <p role="status" aria-live="polite" className="mt-2 text-xs text-muted-foreground">{checkStatus}</p>
 
       <div className="mt-4 space-y-2">
         {alerts.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No alerts yet.</p>
+          <p className="text-sm text-muted-foreground">No alerts yet. Create one above to watch a pair while this page is open.</p>
         ) : (
           alerts.map((alert) => (
             <div key={alert.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-background px-4 py-3">

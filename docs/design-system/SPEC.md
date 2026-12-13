@@ -113,4 +113,4 @@ Elevation is a 1px border plus, where a card must lift, `shadow-sm`. The cyan gl
 
 ## Theme limit
 
-Shell colour follows `prefers-color-scheme`. There is no on-page light/dark switch yet. Chart series that key off a `.dark` class do not retint until that class is set. Documented in the roadmap.
+Shell colour follows `prefers-color-scheme`. There is no on-page light/dark switch yet. Chart containers use `--chart-*`, which switch with that preference. `ChartStyle` also emits the dark series for `.dark`, `data-theme="dark"`, and `prefers-color-scheme: dark` unless the page sets `data-theme="light"`.

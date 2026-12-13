@@ -6,17 +6,20 @@ import { formatAud } from "@/lib/float";
 const config = { value: { label: "Amount" } } as const;
 
 export function OutgoingsChart({ income, bills, bnpl, periodLabel }: { income: number; bills: number; bnpl: number; periodLabel: string }) {
-  if (income === 0 && bills === 0 && bnpl === 0) return null;
+  const empty = income === 0 && bills === 0 && bnpl === 0;
   const data = [
-    { name: "Pay in", value: income, fill: "var(--color-sky-bright)" },
-    { name: "Bills", value: bills, fill: "var(--color-sky-deep)" },
-    { name: "BNPL", value: bnpl, fill: "var(--color-muted-foreground)" },
+    { name: "Pay in", value: income, fill: "var(--chart-1)" },
+    { name: "Bills", value: bills, fill: "var(--chart-2)" },
+    { name: "BNPL", value: bnpl, fill: "var(--chart-3)" },
   ];
   return (
-    <section className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-sky-bright/20 bg-card p-4 sm:p-5">
+    <section className="chart-frame min-w-0 max-w-full overflow-hidden p-4 sm:p-5">
       <h3 className="text-lg font-bold text-foreground">Where it goes</h3>
-      <p className="text-sm text-muted-foreground">{periodLabel}</p>
-      <ChartContainer config={config} className="mt-4 h-48 w-full max-w-full overflow-hidden">
+      <p className="text-sm text-muted-foreground">{periodLabel}. Amounts already entered for this window. Missing lines are not estimated.</p>
+      {empty ? (
+        <p className="status-unavailable mt-4 rounded-md border px-3 py-4 text-sm" role="status">No pay, bills or BNPL in this window.</p>
+      ) : (
+      <ChartContainer config={config} className="mt-4 h-48 w-full min-w-0 max-w-full overflow-hidden">
         <BarChart data={data} margin={{ left: 4, right: 4, top: 8 }}>
           <CartesianGrid vertical={false} strokeDasharray="3 3" />
           <XAxis dataKey="name" tickLine={false} axisLine={false} />
@@ -25,6 +28,7 @@ export function OutgoingsChart({ income, bills, bnpl, periodLabel }: { income: n
           <Bar dataKey="value" radius={6} />
         </BarChart>
       </ChartContainer>
+      )}
     </section>
   );
 }
