@@ -55,15 +55,15 @@ function AboutPage() {
         </p>
 
         <h2>How I build</h2>
-        <p>Every tool is free to use. Most need no account. Your data stays in your browser, except the rate lookups <Link to="/currensee">CurrenSee</Link> makes to Frankfurter and CoinGecko.</p>
+        <p>The five published tools are free to use and do not ask you to sign in. Your entries stay in this browser, except the rate lookups <Link to="/currensee">CurrenSee</Link> makes to Frankfurter, CoinGecko and Nepal Rastra Bank.</p>
         <ul>
           <li>
             <strong>Browser first.</strong> Nothing to install, works on a phone, shareable as a
             link.
           </li>
           <li>
-            <strong>No account unless it earns one.</strong> Sign-in exists only where data has to
-            follow you between devices.
+            <strong>No account for the published tools.</strong> Nothing currently running asks you to
+            sign in. A future tool would have to earn an account before one existed.
           </li>
           <li>
             <strong>Fast over flashy.</strong> Pages are kept light so the first useful screen
@@ -92,10 +92,10 @@ function AboutPage() {
         {live.map((p) => (
           <li key={p.slug} className="rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-base font-bold text-foreground"><Link to={p.path ?? "/"} className="underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring">{p.name}</Link></h3>
+              <h3 className="text-base font-bold text-foreground"><Link to={p.path ?? "/"} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring">{p.name}</Link></h3>
               <Link
                 to={p.path ?? "/"}
-                className="text-xs font-bold text-sky-deep underline underline-offset-2"
+                className="inline-flex min-h-11 items-center text-sm font-bold text-sky-deep underline underline-offset-2"
               >
                 Use {p.name}
               </Link>

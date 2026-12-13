@@ -1,6 +1,7 @@
 import { changelog, formatDate } from "@/lib/changelog";
 import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { StatusBadge } from "@/components/StatusBadge";
 import { PageShell, Prose } from "@/components/PageShell";
 import { fallbackDirectory, splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
@@ -74,17 +75,9 @@ function StatusPage() {
             className="flex flex-col gap-3 rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
-              <div className="flex items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    project.live ? "bg-emerald-500" : "bg-muted-foreground/40"
-                  }`}
-                />
+              <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="text-base font-bold text-foreground">{project.name}</h2>
-                <span className="rounded-full bg-sky-ice px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-deep">
-                  {project.live ? "Published" : "Planned"}
-                </span>
+                <StatusBadge tone="published" />
               </div>
               <p className="mt-1.5 text-sm text-muted-foreground">{project.tagline}</p>
               <p className="mt-1 text-sm text-muted-foreground">Data sources: {project.dataSources?.length ? project.dataSources.join(" and ") : "None, runs in your browser"}.</p>
@@ -120,9 +113,7 @@ function StatusPage() {
                   <h3 className="text-base font-bold text-foreground">{project.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{project.tagline}</p>
                 </div>
-                <span className="w-fit rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Planned — not live yet
-                </span>
+                <StatusBadge tone="planned" />
               </li>
             ))}
           </ul>

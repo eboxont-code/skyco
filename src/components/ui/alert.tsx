@@ -11,6 +11,13 @@ const alertVariants = cva(
         default: "bg-background text-foreground",
         destructive:
           "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
+        published: "status-published [&>svg]:text-current",
+        planned: "status-planned [&>svg]:text-current",
+        live: "status-live [&>svg]:text-current",
+        stale: "status-stale [&>svg]:text-current",
+        warning: "status-warning [&>svg]:text-current",
+        error: "status-error [&>svg]:text-current",
+        unavailable: "status-unavailable [&>svg]:text-current",
       },
     },
     defaultVariants: {

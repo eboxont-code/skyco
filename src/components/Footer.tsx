@@ -85,7 +85,7 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
           <nav aria-label="Help">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-deep">Help</p>
             <ul className="mt-3 space-y-2">
-              {footerHelpLinks.filter(l => !["/privacy", "/terms", "/security", "/status"].includes(l.to)).map((l) => (
+              {footerHelpLinks.filter(l => !["/privacy", "/terms", "/security"].includes(l.to)).map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}

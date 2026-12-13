@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "SkyCo" },
       { name: "theme-color", content: "#124666" },
       { name: "apple-mobile-web-app-title", content: "SkyCo" },
-      { name: "color-scheme", content: "light" },
+      { name: "color-scheme", content: "light dark" },
       { property: "og:site_name", content: "SkyCo" },
       { property: "og:image", content: "https://skyco.online/og/home.jpg" },
       { property: "og:image:width", content: "1200" },
