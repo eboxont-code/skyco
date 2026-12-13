@@ -134,9 +134,10 @@ function StatusPage() {
           <p>I do not publish uptime percentages because I do not run continuous monitoring.</p>
           <h2>Seeing something this page does not?</h2>
           <p>
-            If a product is marked published but is broken for you, that is worth an email. Tell me
-            the product, your browser and what you saw on the{" "}
-            <a href="/support">Support page</a>.
+            If a product is marked published but is broken for you, email{" "}
+            <a href="mailto:support@skyco.online">support@skyco.online</a> with the product, your
+            browser and what you saw. The <a href="/support">Support page</a> prepares that message
+            in your mail app. This page does not run continuous monitoring.
           </p>
         </Prose>
       </div>
@@ -161,8 +162,8 @@ function RateCheck() {
   };
   return (
     <div className="mt-6 rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6">
-      <button type="button" onClick={check} disabled={busy} className="min-h-11 rounded-full bg-sky-deep px-5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60">Check rates now</button>
-      <p role="status" className="mt-3 text-sm text-muted-foreground">{message}</p>
+      <button type="button" onClick={check} disabled={busy} aria-describedby="rate-check-status" className="min-h-11 rounded-full bg-sky-deep px-5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60">Check rates now</button>
+      <p role="status" id="rate-check-status" aria-live="polite" className="mt-3 text-sm text-muted-foreground">{message}</p>
     </div>
   );
 }

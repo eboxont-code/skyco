@@ -1,5 +1,8 @@
 const SITE = "https://skyco.online";
 
+/** First-party mark. Structured data must not point at a host asset path. */
+export const ORGANIZATION_LOGO = `${SITE}/icons/icon-512.png`;
+
 /** Share image tags for a route. Image lives at /og/<slug>.jpg (1200x630). */
 export function shareMeta(slug: string, alt: string) {
   const url = `${SITE}/og/${slug}.jpg`;
@@ -64,4 +67,59 @@ export function pageScript(type: string, name: string, path: string, description
   };
 }
 
-export function aboutScript() { return { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "AboutPage", name: "About SkyCo", url: `${SITE}/about`, mainEntity: { "@type": "Organization", name: "SkyCo", url: SITE, logo: `${SITE}/icons/icon-512.png` } }) }; }
+type OrganizationProduct = { name: string; path?: string; tagline: string };
+
+/** Organization facts that are true on the site. No ratings, review counts or certifications. */
+export function organizationScript(products: OrganizationProduct[] = []) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "SkyCo",
+      url: SITE,
+      logo: ORGANIZATION_LOGO,
+      email: "support@skyco.online",
+      slogan: "As Above, So Below",
+      description:
+        "SkyCo is a founder-led software studio building focused web tools for everyday tasks.",
+      subOrganization: products
+        .filter((product) => product.path)
+        .map((product) => ({
+          "@type": "Organization",
+          name: product.name,
+          url: `${SITE}${product.path}`,
+          description: product.tagline,
+        })),
+    }),
+  };
+}
+
+/** FAQPage from the same question and answer text the page shows. */
+export function faqPageScript(items: { q: string; text: string }[]) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map(({ q, text }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text },
+      })),
+    }),
+  };
+}
+
+export function aboutScript() {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      name: "About SkyCo",
+      url: `${SITE}/about`,
+      mainEntity: { "@type": "Organization", name: "SkyCo", url: SITE, logo: ORGANIZATION_LOGO, email: "support@skyco.online" },
+    }),
+  };
+}

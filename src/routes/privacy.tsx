@@ -2,7 +2,7 @@ import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
 
-const UPDATED = "18 November 2026";
+const UPDATED = "13 December 2026";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -292,8 +292,16 @@ function PrivacyPage() {
           The product tools do not require a sign-in session. The features described above use
           browser local storage or session storage in a few places; that storage is separate from
           cookies. Some tool state also appears in URL query strings: CurrenSee's pair and amount
-          when you copy a link, and Chronos's selected date as you change it. These values are
+          when you copy a link, and Chronos's selected date as you change it.           These values are
           visible in the address bar and can be included in links you copy or share.
+        </p>
+        <h3>Theme preference</h3>
+        <p>
+          The header control stores your colour theme in this browser&rsquo;s local storage under
+          the key <code>skyco.theme</code>. The stored value is one of <code>system</code>,{" "}
+          <code>light</code> or <code>dark</code>. It is not sent to SkyCo. If storage is blocked,
+          the page follows the device setting for that visit only and the choice is forgotten when
+          you leave.
         </p>
 
         <h2 id="retention-and-deletion" className="scroll-mt-24">

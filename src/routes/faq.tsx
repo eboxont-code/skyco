@@ -1,5 +1,5 @@
 import { QuestionAnswers } from "@/components/QuestionAnswers";
-import { shareMeta, breadcrumbScript } from "@/lib/seo";
+import { shareMeta, breadcrumbScript, faqPageScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { useState } from "react";
@@ -29,21 +29,7 @@ export const Route = createFileRoute("/faq")({
       },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/faq" }],
-    scripts: [
-      breadcrumbScript([{ name: "FAQ", path: "/faq" }]),
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map(({ q, text }) => ({
-            "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text },
-          })),
-        }),
-      },
-    ],
+    scripts: [breadcrumbScript([{ name: "FAQ", path: "/faq" }]), faqPageScript(faqs)],
   }),
   component: FaqPage,
 });
@@ -117,10 +103,10 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   },
   {
     q: "Where do the products run?",
-    text: "Every live product runs directly on skyco.online at its own path.",
+    text: "Every published product runs directly on skyco.online at its own path.",
     a: (
       <>
-        Every live product runs directly on skyco.online at its own path, such as /currensee or
+        Every published product runs directly on skyco.online at its own path, such as /currensee or
         /finance-friend. The product directory and navigation always keep you on the SkyCo hub.
       </>
     ),
@@ -147,10 +133,10 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   },
   {
     q: "Can I request a tool?",
-    text: "Yes. Email SkyCo through the Support page. Ideas that solve a repeated chore have the best chance of being built.",
+    text: "Yes. Email support@skyco.online. Ideas that solve a repeated chore have the best chance of being built.",
     a: (
       <>
-        Yes. Email me through the <Link to="/support">Support page</Link>. Ideas that solve a
+        Yes. Email <a href="mailto:support@skyco.online" className="font-semibold text-sky-deep underline underline-offset-2">support@skyco.online</a> or use the <Link to="/support">Support page</Link>. Ideas that solve a
         repeated chore have the best chance of being built.
       </>
     ),
@@ -164,6 +150,17 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
       </>
     ),
   },
+  {
+    q: "Can I choose light or dark?",
+    text: "Yes. The header control offers System, Light and Dark. The choice is stored in this browser under the key skyco.theme and is not sent to SkyCo. System follows your device.",
+    a: (
+      <>
+        Yes. The header control offers System, Light and Dark. The choice is stored in this browser
+        under the key skyco.theme and is not sent to SkyCo. System follows your device. Details are
+        on the <Link to="/privacy">Privacy page</Link>.
+      </>
+    ),
+  },
 ];
 
 function FaqPage() {
@@ -174,18 +171,22 @@ function FaqPage() {
     <PageShell
       eyebrow="Answers"
       title="Frequently asked questions"
-      intro="The questions I get most, answered plainly. If yours is not here, email me and I will add it."
+      intro="The questions I get most, answered plainly. If yours is not here, email support@skyco.online."
     >
       <label htmlFor="faq-search" className="block font-semibold text-foreground">Search questions</label>
-      <input id="faq-search" type="search" value={query} maxLength={200} onChange={event => setQuery(event.target.value)} className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring" />
-      <p role="status" aria-live="polite" className="mb-6 mt-2 text-sm text-muted-foreground">{matchCount} {matchCount === 1 ? "question matches" : "questions match"}{query.trim() ? " your search" : ""}.</p>
+      <input id="faq-search" type="search" value={query} maxLength={200} onChange={event => setQuery(event.target.value)} aria-describedby="faq-match-count" className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring" />
+      <p id="faq-match-count" role="status" aria-live="polite" className="mb-6 mt-2 text-sm text-muted-foreground">{matchCount} {matchCount === 1 ? "question matches" : "questions match"}{query.trim() ? " your search" : ""}.</p>
       <nav aria-label="On this page" className="mb-8"><p className="font-semibold text-foreground">On this page</p><ul className="flex flex-wrap gap-5">{["General", "Privacy and data", "Products"].map(name => <li key={name}><a href={`#${name.toLowerCase().replaceAll(" ", "-")}`} className="inline-flex min-h-11 items-center text-sky-deep underline focus-visible:ring-2 focus-visible:ring-ring">{name}</a></li>)}</ul></nav>
-      {[{ name: "General", indices: [0, 1, 9, 10, 11] }, { name: "Privacy and data", indices: [2, 3, 4] }, { name: "Products", indices: [5, 6, 7, 8] }].map(group => <section key={group.name} className="mb-8"><h2 id={group.name.toLowerCase().replaceAll(" ", "-")} className="scroll-mt-24 text-xl font-bold text-foreground">{group.name}</h2><QuestionAnswers items={group.indices.flatMap(index => { const faq = faqs[index]; return faq && matches(faq) ? [{ id: `question-${index}`, question: faq.q, answer: faq.a }] : []; })} /></section>)}
+      {[{ name: "General", indices: [0, 1, 9, 10, 11] }, { name: "Privacy and data", indices: [2, 3, 4, 12] }, { name: "Products", indices: [5, 6, 7, 8] }].map(group => <section key={group.name} className="mb-8"><h2 id={group.name.toLowerCase().replaceAll(" ", "-")} className="scroll-mt-24 text-xl font-bold text-foreground">{group.name}</h2><QuestionAnswers items={group.indices.flatMap(index => { const faq = faqs[index]; return faq && matches(faq) ? [{ id: `question-${index}`, question: faq.q, answer: faq.a }] : []; })} /></section>)}
 
       <p className="mt-8 text-sm text-muted-foreground">
-        Still stuck?{" "}
+        Still stuck? Email{" "}
+        <a href="mailto:support@skyco.online" className="font-semibold text-sky-deep underline underline-offset-2">
+          support@skyco.online
+        </a>{" "}
+        or use the{" "}
         <Link to="/support" className="font-semibold text-sky-deep underline underline-offset-2">
-          Get in touch
+          Support page
         </Link>
         .
       </p>

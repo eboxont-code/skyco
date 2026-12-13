@@ -111,6 +111,8 @@ Elevation is a 1px border plus, where a card must lift, `shadow-sm`. The cyan gl
 
 `prefers-reduced-motion: reduce` turns off smooth scrolling and collapses animation, transition and scroll durations. New motion must stay inside that query. Do not add hover translations.
 
-## Theme limit
+## Theme
 
-Shell colour follows `prefers-color-scheme`. There is no on-page light/dark switch yet. Chart containers use `--chart-*`, which switch with that preference. `ChartStyle` also emits the dark series for `.dark`, `data-theme="dark"`, and `prefers-color-scheme: dark` unless the page sets `data-theme="light"`.
+The header control offers System, Light and Dark. Each option is at least 44px. System removes `data-theme` and follows `prefers-color-scheme`, adding `.dark` only when the operating system is dark so chart series and the dark token block agree. Light sets `data-theme="light"` and removes `.dark`. Dark sets `data-theme="dark"` and adds `.dark`.
+
+A blocking script in the document head reads `skyco.theme` before the stylesheet paints. The stored value is `system`, `light` or `dark`. Blocked storage leaves the page on System for that visit. The Privacy page names that key. Chart containers use `--chart-*`. `ChartStyle` emits the dark series for `.dark`, `data-theme="dark"`, and `prefers-color-scheme: dark` unless the page sets `data-theme="light"`.

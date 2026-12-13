@@ -111,6 +111,10 @@ test("SoftwareApplication structured data emits canonical first-party product UR
     assert.equal(schema["@type"], "SoftwareApplication");
     assert.equal(schema.url, `${SITE}${route.path}`);
     assert.equal(schema.publisher.url, SITE);
+    assert.equal(schema.isAccessibleForFree, true);
+    assert.equal(schema.offers.price, "0");
+    assert.equal(schema.aggregateRating, undefined);
+    assert.equal(schema.review, undefined);
   }
 });
 

@@ -8,8 +8,9 @@ import { InstallHint } from "@/components/InstallHint";
 import { fallbackDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
 import { CURRENCIES } from "@/lib/rates.functions";
+import { UtilityContext } from "@/components/UtilityContext";
 
-const TITLE = "CurrenSee | Live currency and crypto converter by SkyCo";
+const TITLE = "CurrenSee | Currency and crypto reference converter | SkyCo";
 const DESCRIPTION =
   "Convert currencies and crypto with current reference rates and a 30 day chart. Free, no account, and usable directly on SkyCo.";
 const URL = "https://skyco.online/currensee";
@@ -73,6 +74,7 @@ function CurrenSeePage() {
         "A last updated stamp on every rate, so you know how fresh it is.",
         "No account or download required; no ads competing with the number you came for.",
       ]}
+      after={<UtilityContext slug="currensee" />}
     />
   );
 }

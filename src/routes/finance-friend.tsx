@@ -4,6 +4,7 @@ import { ProductPage } from "@/components/ProductPage";
 import { FinanceParser } from "@/components/experiences/FinanceParser";
 import { fallbackDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
+import { UtilityContext } from "@/components/UtilityContext";
 
 const TITLE = "My Finance Friend: plain English trade parser | SkyCo";
 const DESCRIPTION =
@@ -62,6 +63,7 @@ function FinanceFriendPage() {
         "Nothing is stored or sent from this in-page demonstration.",
         "A quick way to turn one trade sentence into fields you can check.",
       ]}
+      after={<UtilityContext slug="my-finance-friend" />}
     />
   );
 }

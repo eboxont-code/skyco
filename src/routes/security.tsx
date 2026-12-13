@@ -2,7 +2,7 @@ import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
 
-const UPDATED = "18 November 2026";
+const UPDATED = "13 December 2026";
 
 export const Route = createFileRoute("/security")({
   head: () => ({
@@ -336,6 +336,11 @@ function SecurityPage() {
               My Finance Friend's unsaved entries reset when the page is left or refreshed.
               CurrenSee and Grocery preferences can persist in browser storage, and Float persists
               planner entries only after guest mode is enabled.
+            </li>
+            <li>
+              The colour theme control stores <code>system</code>, <code>light</code> or{" "}
+              <code>dark</code> in this browser under the key <code>skyco.theme</code>. That value
+              is not sent to SkyCo. Blocked storage keeps the choice for the visit only.
             </li>
             <li>
               The repository does not define an automatic retention period for Float waitlist rows.
