@@ -58,7 +58,7 @@ function GroceryPage() {
       points={[
         "Lists grouped the way a shop is laid out, so you walk it once.",
         "Quantities sized for two people or a family of four.",
-        "Light meal plans attached to the packs, not a separate app.",
+        "Checked items can stay in this browser, per pack, when storage is available.",
         "Printable, or readable from a phone while you shop.",
         "Two clearly labelled sample packs, with no shop or supplier involved.",
         "No account needed to open a pack.",

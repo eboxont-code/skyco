@@ -3,6 +3,7 @@ import { shareMeta, breadcrumbScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { useState } from "react";
+import { availabilityAnswer, dataStorageAnswer, fiveToolIntro } from "@/lib/shell-copy";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -50,12 +51,10 @@ export const Route = createFileRoute("/faq")({
 const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   {
     q: "What is SkyCo?",
-    text: "SkyCo is a small software studio building focused browser tools for converting money, lining up calendars, tracking a portfolio and planning a shop.",
+    text: fiveToolIntro,
     a: (
       <>
-        A small software studio. I build focused web tools for jobs that come up in ordinary life:
-        converting money, lining up calendars, tracking a portfolio, planning a shop. Each product
-        does one job and runs in the browser.
+        {fiveToolIntro} Each product does one job and runs in the browser.
       </>
     ),
   },
@@ -77,11 +76,10 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   },
   {
     q: "Where is my data stored?",
-    text: "The current in-page tools do not retain your entries after you leave. Support messages go through your email provider.",
+    text: dataStorageAnswer,
     a: (
       <>
-        The current in-page tools do not retain your entries after you leave. Support messages go
-        through your own email provider. See{" "}
+        {dataStorageAnswer} Support messages go through your own email provider. See{" "}
         <Link to="/privacy">Privacy</Link>.
       </>
     ),
@@ -158,12 +156,11 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "How do I know a product is up?",
-    text: "The Status page shows which products are reachable when you load it.",
+    q: "How do I know a product is available?",
+    text: availabilityAnswer,
     a: (
       <>
-        The <Link to="/status">Status page</Link> checks each product when you load it and shows what
-        is reachable right now.
+        {availabilityAnswer} Details are on the <Link to="/status">Status page</Link>.
       </>
     ),
   },

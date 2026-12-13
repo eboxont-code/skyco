@@ -70,14 +70,16 @@ export function HelpSection() {
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-bright to-sky-azure text-white">
             <MessageCircleHeart className="h-5 w-5" />
           </div>
-          <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-sky-bright">Contact SkyCo</p>
-          <h2 id="help-heading" className="mt-3 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-            Get in <span className="text-gradient-sky">touch</span>
+          <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">Support</p>
+          <h2 id="help-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Write to SkyCo
           </h2>
-          <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-            Feedback, product ideas and partnership questions all reach the same inbox at
-            support@skyco.online, and I read every message.
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Bugs, product ideas and privacy questions go to one inbox. I read every message.
           </p>
+          <a href="mailto:support@skyco.online" className="mt-4 inline-flex min-h-12 items-center text-lg font-bold text-sky-deep underline underline-offset-4">
+            support@skyco.online
+          </a>
           <ul className="mt-6 space-y-3 text-base text-muted-foreground">
             <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-sky-bright"/> Request a tool you wish existed</li>
             <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-sky-azure"/> Report a bug in one of my live products</li>

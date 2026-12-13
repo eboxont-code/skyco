@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { StatusBadge } from "@/components/StatusBadge";
 import { splitDirectory, type ResolvedProject, type ProjectIcon } from "@/lib/projects";
 
 const toolIcons = { converter: ArrowLeftRight, calendar: CalendarDays, wallet: Wallet, grocery: ShoppingBasket, notes: NotebookPen, default: Wrench } satisfies Record<ProjectIcon, typeof Wrench>;
@@ -60,13 +61,7 @@ export function ProductPage({
                 </ol>
               </nav>
               <div className="mt-2 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-ice px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-sky-deep">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                  {project.live ? "Live" : "On the way"}
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-wider text-sky-deep">
-                  {project.tagline}
-                </span>
+                <StatusBadge tone={project.live ? "published" : "planned"} />
               </div>
 
               <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">

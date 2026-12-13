@@ -8,7 +8,7 @@ import {
   splitDirectory,
   type ResolvedProject,
 } from "@/lib/projects";
-import { companyLinks } from "@/lib/site-nav";
+import { companyLinks, legalLinks } from "@/lib/site-nav";
 
 export function Navbar({
   directory = fallbackDirectory,
@@ -145,7 +145,7 @@ export function Navbar({
           </div>
 
           {companyLinks
-            .filter((l) => l.to !== "/faq")
+            .filter((l) => l.to === "/about" || l.to === "/status" || l.to === "/faq")
             .map((l) => (
               <Link
                 key={l.to}
@@ -204,7 +204,25 @@ export function Navbar({
               SkyCo
             </p>
             <div className="grid grid-cols-2 gap-y-2">
-              {companyLinks.map((l) => (
+              {companyLinks.filter((l) => l.to !== "/support").map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  aria-current={pathname === l.to ? "page" : undefined}
+                  className="inline-flex min-h-11 min-w-11 items-center text-sm font-medium text-muted-foreground hover:text-foreground"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+              Trust
+            </p>
+            <div className="grid grid-cols-2 gap-y-2">
+              {legalLinks.map((l) => (
                 <Link
                   key={l.to}
                   to={l.to}
