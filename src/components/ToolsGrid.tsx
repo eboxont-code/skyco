@@ -1,7 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Banknote, CalendarDays, ShoppingBasket, Wallet } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/StatusBadge";
 import { splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { countWord } from "@/lib/project-copy";
 import { productShots } from "@/lib/product-shots";
@@ -47,34 +45,39 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">The tools</p>
           <h2 id="tools-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            {countWord(liveProjects.length)} products. {countWord(liveProjects.length)} jobs.
+            Pick a job. Get the answer.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Published means the tool has a page on skyco.online. It is not a live uptime light. Open the tool to see its own result.
+            {countWord(liveProjects.length)} tools, each on this site. Open one and the result is on the page.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-6">
           {liveProjects.map((project) => {
             const shot = productShots[project.slug];
+            const featured = project.slug === "currensee" || project.slug === "chronos";
+            const Icon = project.slug === "float" ? Banknote : project.slug === "chronos" ? CalendarDays : project.slug === "grocery-packs" ? ShoppingBasket : project.slug === "my-finance-friend" ? Wallet : ArrowLeftRight;
             const sourceNote = project.dataSources?.length
-              ? `Rates load when you open it. Sources: ${project.dataSources.join(", ")}.`
-              : "Runs in this browser. No external data feed.";
+              ? `Reference sources: ${project.dataSources.join(", ")}.`
+              : "Runs in this browser.";
             return (
-              <article key={project.slug} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
-                {shot ? (
-                  <img src={shot.src} srcSet={shot.srcSet} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={shot.alt} width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
-                ) : (
-                  <div className="flex aspect-[16/10] items-center justify-center bg-muted text-4xl" role="img" aria-label={`${project.name} icon`}>{project.icon}</div>
-                )}
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <StatusBadge tone="published" />
-                  <h3 id={`tool-name-${project.slug}`} className="mt-3 text-xl font-bold text-foreground">{project.name}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{project.job ?? project.tagline}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{sourceNote}</p>
-                  <Button asChild className="mt-5 min-h-12 w-full bg-sky-deep text-primary-foreground hover:bg-sky-azure">
-                    <Link to={project.path ?? "/"}>Open {project.name} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                  </Button>
+              <article key={project.slug} data-tool={project.slug} className={`tool-card flex min-w-0 flex-col overflow-hidden rounded-2xl ${featured ? "lg:col-span-3" : "lg:col-span-2"}`}>
+                <span className="tool-accent-bar" aria-hidden="true" />
+                <div className={`flex min-w-0 flex-1 flex-col ${featured ? "lg:flex-row" : ""}`}>
+                  {shot ? (
+                    <img src={shot.src} srcSet={shot.srcSet} sizes={featured ? "(max-width: 1024px) 100vw, 360px" : "(max-width: 1024px) 100vw, 280px"} alt={shot.alt} width={1280} height={800} loading="lazy" decoding="async" className={`aspect-[16/10] w-full object-cover object-top ${featured ? "lg:aspect-auto lg:w-[46%]" : ""}`} />
+                  ) : (
+                    <div className="flex aspect-[16/10] items-center justify-center bg-muted text-4xl" role="img" aria-label={`${project.name} icon`}>{project.icon}</div>
+                  )}
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <span className="tool-badge" aria-hidden="true"><Icon className="h-5 w-5" /></span>
+                    <h3 id={`tool-name-${project.slug}`} className="mt-3 text-xl font-bold text-foreground">{project.name}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">{project.job ?? project.tagline}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{sourceNote}</p>
+                    <Link to={project.path ?? "/"} className="tool-cta mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                      Open {project.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );

@@ -2,7 +2,7 @@
 
 This is the visual and interaction contract for skyco.online. Phase 1 records the tokens and rules. Phase 2 applies them to the hub shell. Product tools keep their current jobs and data behaviour.
 
-Contrast figures below were measured on 13 December 2026. Each OKLCH token was converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body, link, button-label and status-badge text is AAA (7:1 or higher) unless a row says AA. Borders are scored as non-text UI contrast (3:1).
+Contrast figures below were measured on 13 December 2026. Each OKLCH token was converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body text stays AAA. Links and button labels are AA (4.5:1) so the sky accent can stay bright. Card borders are hairlines. Field borders are scored as non-text UI contrast (3:1).
 
 ## Colour
 
@@ -12,38 +12,48 @@ Light is the default (`color-scheme: light` on `:root`). When the operating syst
 
 | Token | Value | Pair | Ratio |
 | --- | --- | --- | --- |
-| `--background` | `oklch(0.985 0.005 240)` | page | — |
-| `--foreground` | `oklch(0.25 0.04 255)` | on background | 15.33 AAA |
-| `--muted-foreground` | `oklch(0.40 0.03 255)` | on background | 8.81 AAA |
-| `--muted-foreground` | same | on `--section-tint` `oklch(0.965 0.008 240)` | 8.32 AAA |
-| `--link` | `oklch(0.34 0.08 250)` | on background | 11.26 AAA |
-| `--primary-foreground` | `oklch(0.985 0.005 240)` | on `--primary` / `--button-fill` `oklch(0.34 0.08 250)` | 11.26 AAA |
-| `--text-accent` | `oklch(0.38 0.12 240)` | on background | 9.19 AAA |
-| `--ring` | `oklch(0.40 0.12 245)` | on background | 8.63 AAA |
-| `--border` / `--input` | `oklch(0.62 0.02 245)` | on background | 3.48 UI |
+| `--background` | `oklch(0.992 0.004 230)` | page canvas | — |
+| `--card` | `oklch(1 0 0)` | cards | — |
+| `--foreground` | `oklch(0.24 0.035 255)` | on background | 15.7 AAA |
+| `--muted-foreground` | `oklch(0.42 0.028 255)` | on background | 8.1 AAA |
+| `--link` / `--primary` / `--button-fill` | `oklch(0.522 0.148 250)` | white label on the fill | 5.47 AA |
+| `--link` | same | on background | 5.2 AA |
+| `--text-accent` | `oklch(0.50 0.14 245)` | on background | AA |
+| `--ring` | `oklch(0.522 0.148 250)` | focus ring | — |
+| `--border` | `oklch(0.91 0.008 240)` | card hairline | decorative |
+| `--input` | `oklch(0.62 0.025 250)` | on background | 3.63 UI |
 | `--destructive-foreground` | near white | on `--destructive` `oklch(0.45 0.16 25)` | 7.75 AAA |
-| white icon label | near white | on `--sky-bright` `oklch(0.48 0.13 230)` | 5.84 AA |
 
-`--card` is `oklch(0.995 0.002 240)`. `--footer-surface` is `oklch(0.945 0.012 240)`. `--sky-azure` `oklch(0.42 0.12 245)` is the button hover fill and keeps white label text at AA or better.
+`--footer-surface` is `oklch(0.968 0.01 235)`. `--button-fill-hover` `oklch(0.48 0.12 250)` is the pressed sky and keeps white label text above 6:1. `--sky-bright` is a decorative glow only. `.text-sky-bright` still resolves to `--text-accent`.
 
 ### Dark surfaces and text
 
 | Token | Value | Pair | Ratio |
 | --- | --- | --- | --- |
-| `--background` | `oklch(0.18 0.025 260)` | page | — |
-| `--foreground` | `oklch(0.96 0.008 250)` | on background | 16.76 AAA |
-| `--muted-foreground` | `oklch(0.84 0.015 250)` | on background | 11.53 AAA |
-| `--muted-foreground` | same | on `--card` `oklch(0.23 0.028 260)` | 10.36 AAA |
-| `--muted-foreground` | same | on `--sky-ice` `oklch(0.28 0.03 245)` | 8.92 AAA |
-| `--link` | `oklch(0.82 0.08 230)` | on background | 10.96 AAA |
-| `--primary-foreground` | near white | on `--button-fill` `oklch(0.42 0.11 245)` | 8.03 AAA |
-| `--text-accent` | `oklch(0.82 0.08 220)` | on background | 11.02 AAA |
-| `--ring` | `oklch(0.78 0.08 230)` | on background | 9.57 AAA |
-| `--border` | `oklch(0.50 0.02 260)` | on background | 3.14 UI |
+| `--background` | `oklch(0.16 0.028 262)` | midnight page | — |
+| `--card` | `oklch(0.21 0.032 262)` | elevated card | — |
+| `--foreground` | `oklch(0.97 0.006 250)` | on background | AAA |
+| `--muted-foreground` | `oklch(0.84 0.015 250)` | on background | AAA |
+| `--link` / `--text-accent` | `oklch(0.80 0.12 230)` | on background | 9.8 AAA |
+| `--primary-foreground` | `oklch(0.17 0.04 262)` | on `--button-fill` `oklch(0.78 0.12 230)` | 9.8 AAA |
+| `--ring` | `oklch(0.80 0.12 230)` | focus ring | — |
+| `--border` | `oklch(1 0 0 / 12%)` | translucent hairline | decorative |
+| `--input` | `oklch(0.58 0.02 255)` | on `--card` | 4.0 UI |
 | `--destructive-foreground` | `oklch(0.16 0.03 260)` | on `--destructive` `oklch(0.72 0.14 25)` | 7.37 AAA |
-| white icon label | near white | on `--sky-bright` `oklch(0.48 0.12 230)` | 5.92 AA |
 
-`.text-sky-deep` resolves to `--link`, so links stay light on a dark page. `.bg-sky-deep` resolves to `--button-fill`, so the same name can still be a dark button with a light label.
+`.text-sky-deep` resolves to `--link`, so links stay luminous on a dark page. `.bg-sky-deep` resolves to `--button-fill`, a luminous sky fill with dark label text.
+
+### Tool accents
+
+Each published tool sets `--tool` from `data-tool`. Light values are dark enough for white icon and button labels. Dark values are luminous, so badges and buttons switch to dark label text.
+
+| Tool | `data-tool` | Light | Dark |
+| --- | --- | --- | --- |
+| CurrenSee | `currensee` | `oklch(0.522 0.148 250)` | `oklch(0.78 0.12 230)` |
+| Chronos | `chronos` | `oklch(0.50 0.10 75)` | `oklch(0.82 0.12 85)` |
+| My Finance Friend | `my-finance-friend` | `oklch(0.50 0.10 165)` | `oklch(0.80 0.11 165)` |
+| SkyCo Grocery Packs | `grocery-packs` | `oklch(0.48 0.14 148)` | `oklch(0.80 0.13 150)` |
+| Float | `float` | `oklch(0.48 0.18 285)` | `oklch(0.74 0.14 290)` |
 
 ### Status
 
@@ -61,7 +71,7 @@ Use these for state. Do not use a green dot to mean "the site is up".
 
 Light tints sit near `oklch(0.94–0.96)` with foregrounds near `oklch(0.32–0.40)`. Dark tints sit near `oklch(0.30–0.32)` with foregrounds near `oklch(0.92–0.93)`. Exact values are the `--status-*` custom properties in `src/styles.css`.
 
-`StatusBadge` shows the short label and puts the honest explanation in an `sr-only` span. The hub also prints the published-versus-uptime sentence in the product grid.
+`StatusBadge` shows the short label and puts the honest explanation in an `sr-only` span. The Status page states that a published route is not continuous uptime monitoring. Hub cards do not repeat that sentence or a Published pill.
 
 ## Typography
 
@@ -69,7 +79,7 @@ The shell uses the existing system font stack. Hierarchy for hub and product pag
 
 | Role | Size | Weight | Line height |
 | --- | --- | --- | --- |
-| Page title | 2.25rem, 2.5rem from 640px | 800 | 1.15 |
+| Page title | 2.5rem, 3.25rem from 640px, tracking -0.04em | 800 | 1.05 |
 | Section title | 1.875rem, 2.25rem from 640px | 800 | 1.25 |
 | Card title | 1.25rem | 700 | 1.35 |
 | Body | 1rem, 1.125rem for introductions | 400 | 1.65 |
@@ -85,9 +95,9 @@ Spacing follows an 8px rhythm: 8, 16, 24, 32, 48, 64. Page gutters are 24px (`px
 
 `--radius` is 0.5rem. Cards and fields use that radius or `rounded-xl`. Pills (primary actions, pair chips) use `rounded-full`.
 
-Borders are 1px, colour `--border`. Do not rely on a border lighter than the 3:1 UI minimum.
+Cards and layout sections use a 1px hairline, `--border` (about 91% lightness in light mode, translucent white in dark mode), plus `--shadow-elevate`. Inputs, selects and textareas use `--input`, which stays at or above 3:1 against the surface behind them. Focus rings stay 2px `--ring` with a 2px offset.
 
-Elevation is a 1px border plus, where a card must lift, `shadow-sm`. The cyan glow utility stays available and is not the default card treatment. Hover does not translate cards; motion is colour and border only.
+Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that movement. The cyan glow utility stays available for primary actions.
 
 ## Components
 
@@ -96,7 +106,7 @@ Elevation is a 1px border plus, where a card must lift, `shadow-sm`. The cyan gl
 | Buttons | `min-h-11` (44px). Primary uses `--button-fill` and `--primary-foreground`. Focus is a 2px `--ring` with 2px offset. Disabled is 50% opacity and not pointer-interactive. |
 | Inputs and textareas | `min-h-11`, 16px type, full width, `min-w-0`. Visible focus ring. Placeholder uses `--muted-foreground`. |
 | Selects | Trigger matches the input height and type size. |
-| Cards | `--card` on `--background`, 1px border, internal padding 20–24px. One action per card on the hub. |
+| Cards | White `--card` on the ice canvas, hairline border, soft shadow, internal padding 20–24px. Hub cards use a per-tool accent on the badge, top rule and action. One action per card. |
 | Badges and alerts | Status tones above. Do not invent a "live" badge without a completed check. |
 | Charts | Plot existing provider points only. Container has a title, a source line, and an empty or unavailable state. No filled-in days. |
 | Date pickers | Chronos keeps UTC-noon parsing and the local calendar construction. Controls are 44px. |
@@ -109,10 +119,10 @@ Elevation is a 1px border plus, where a card must lift, `shadow-sm`. The cyan gl
 
 ## Motion
 
-`prefers-reduced-motion: reduce` turns off smooth scrolling and collapses animation, transition and scroll durations. New motion must stay inside that query. Do not add hover translations.
+`prefers-reduced-motion: reduce` turns off smooth scrolling, collapses animation, transition and scroll durations, and cancels the tool-card hover lift. New motion must stay inside that query.
 
 ## Theme
 
-The header control offers System, Light and Dark. Each option is at least 44px. System removes `data-theme` and follows `prefers-color-scheme`, adding `.dark` only when the operating system is dark so chart series and the dark token block agree. Light sets `data-theme="light"` and removes `.dark`. Dark sets `data-theme="dark"` and adds `.dark`.
+The header control offers System, Light and Dark as a compact icon group. Each option is at least 44px and named for assistive technology. The header is a frosted surface (`backdrop-blur`) once the page scrolls. System removes `data-theme` and follows `prefers-color-scheme`, adding `.dark` only when the operating system is dark so chart series and the dark token block agree. Light sets `data-theme="light"` and removes `.dark`. Dark sets `data-theme="dark"` and adds `.dark`.
 
 A blocking script in the document head reads `skyco.theme` before the stylesheet paints. The stored value is `system`, `light` or `dark`. Blocked storage leaves the page on System for that visit. The Privacy page names that key. Chart containers use `--chart-*`. `ChartStyle` emits the dark series for `.dark`, `data-theme="dark"`, and `prefers-color-scheme: dark` unless the page sets `data-theme="light"`.
