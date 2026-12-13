@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "SkyCo | Small web tools for everyday life" },
       { name: "description", content: `SkyCo is a founder-led studio building focused web tools: ${liveProjects.map((p) => p.name).join(", ")}. Free to open, no account required.`.slice(0, 158) },
       { name: "author", content: "SkyCo" },
-      { name: "theme-color", content: "#124666" },
+      { name: "theme-color", content: "#f4f7fb" },
       { name: "apple-mobile-web-app-title", content: "SkyCo" },
       { name: "color-scheme", content: "light dark" },
       { property: "og:site_name", content: "SkyCo" },

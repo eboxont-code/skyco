@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { THEME_MODES, applyTheme, readStoredTheme, writeStoredTheme, type ThemeMode } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -77,27 +78,29 @@ export function ThemeSwitch({ className }: { className?: string }) {
         role="radiogroup"
         aria-labelledby={labelId}
         onKeyDown={onKeyDown}
-        className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full border border-border bg-card p-1"
+        className="inline-flex max-w-full items-center gap-0.5 rounded-full border border-border bg-card/80 p-1 shadow-[var(--shadow-elevate)] backdrop-blur"
       >
         <span id={labelId} className="sr-only">
           Colour theme
         </span>
         {THEME_MODES.map((option) => {
           const selected = mode === option;
+          const Icon = option === "system" ? Monitor : option === "light" ? Sun : Moon;
           return (
             <button
               key={option}
               type="button"
               role="radio"
               aria-checked={selected}
+              aria-label={labels[option]}
               tabIndex={selected ? 0 : -1}
               onClick={() => choose(option)}
               className={cn(
-                "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 selected ? "bg-sky-deep text-primary-foreground" : "text-foreground hover:bg-section-tint",
               )}
             >
-              {labels[option]}
+              <Icon className="h-4 w-4" aria-hidden="true" />
             </button>
           );
         })}

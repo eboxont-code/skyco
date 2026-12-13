@@ -1,4 +1,4 @@
-import { ArrowDown, Check, ArrowLeft, ArrowLeftRight, CalendarDays, Wallet, ShoppingBasket, NotebookPen, Wrench } from "lucide-react";
+import { ArrowDown, Check, ArrowLeft, ArrowLeftRight, Banknote, CalendarDays, Wallet, ShoppingBasket, NotebookPen, Wrench } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -40,10 +40,10 @@ export function ProductPage({
   if (!project) return null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-background" data-tool={project.slug}>
       <Navbar directory={directory} solid />
       <main id="main-content" tabIndex={-1} className="product-sections flex-1 pt-20 focus:outline-none">
-        <section className="border-b border-sky-bright/15 bg-gradient-to-b from-sky-ice/70 to-background px-6 py-12 md:py-16">
+        <section className="product-hero border-b border-border px-6 py-12 md:py-16">
           <div className="mx-auto max-w-4xl">
             <div>
               <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
@@ -74,7 +74,7 @@ export function ProductPage({
                   id="product-hero-action"
                   href="#use"
                    onClick={() => requestAnimationFrame(() => document.getElementById("use")?.focus())}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-sky-deep px-7 text-sm font-bold text-primary-foreground transition-all hover:bg-sky-azure hover:shadow-glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="tool-cta inline-flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold shadow-glow-cyan transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   Use {project.name} here
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function ProductPage({
                   key={point}
                   className="flex gap-3 rounded-2xl border border-sky-bright/20 bg-card p-5 text-sm leading-relaxed text-muted-foreground"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-bright" aria-hidden="true" />
+                  <Check className="tool-ink mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -147,13 +147,14 @@ export function ProductPage({
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">Every product runs here in your browser.</p>
                 <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {others.map((p) => { const Icon = toolIcons[p.icon]; return (
+                  {others.map((p) => { const Icon = p.slug === "float" ? Banknote : toolIcons[p.icon]; return (
                     <Link
                       key={p.slug}
                       to={p.path ?? "/"}
-                      className="flex min-h-20 items-center gap-4 rounded-lg border border-border bg-card p-5 transition-colors hover:bg-section-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      data-tool={p.slug}
+                      className="tool-card flex min-h-20 items-center gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
-                      <Icon aria-hidden="true" className="h-7 w-7 shrink-0 text-sky-deep" />
+                      <span className="tool-badge" aria-hidden="true"><Icon className="h-5 w-5" /></span>
                       <span className="text-base font-bold text-foreground">{p.name}</span>
                     </Link>
                   ); })}

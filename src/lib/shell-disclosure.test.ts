@@ -16,6 +16,7 @@ const publicSources = [
   "../routes/privacy.tsx",
   "../routes/security.tsx",
   "../components/Hero.tsx",
+  "../components/HeroShowcase.tsx",
   "../components/ToolsGrid.tsx",
   "../components/Mission.tsx",
   "../components/TrustBand.tsx",
@@ -79,11 +80,14 @@ test("published status is labelled without a fake uptime dot", () => {
   const tools = read("../components/ToolsGrid.tsx");
   const product = read("../components/ProductPage.tsx");
   const status = read("../routes/status.tsx");
-  for (const source of [tools, product, status]) {
+  for (const source of [product, status]) {
     assert.match(source, /StatusBadge/);
     assert.doesNotMatch(source, /bg-emerald-500/);
   }
-  assert.match(tools, /not a live uptime light/);
+  assert.doesNotMatch(tools, /bg-emerald-500/);
+  assert.doesNotMatch(tools, /not a live uptime light/);
+  assert.doesNotMatch(read("../components/Hero.tsx"), /Reference rates show their source/);
+  assert.match(status, /not continuous uptime|not a continuous uptime/);
   assert.match(read("../components/StatusBadge.tsx"), /Not a continuous uptime check/);
 });
 
