@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import badge512 from "../assets/skyco-badge-512.webp";
 import { reportClientError } from "../lib/error-reporting";
 import { liveProjects } from "../lib/projects";
+import { organizationScript } from "../lib/seo";
+import { themeBootScript } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -69,13 +71,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Go home
           </a>
@@ -164,25 +166,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: "https://skyco.online",
         }),
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "SkyCo",
-          slogan: "As Above, So Below",
-          description:
-            "SkyCo is a founder-led software studio building focused web tools for everyday tasks.",
-          url: "https://skyco.online",
-          logo: "https://skyco.online/__l5e/assets-v1/4a615c4c-3ced-40e4-a437-0b7ba2d19474/skyco-badge.png",
-          subOrganization: liveProjects.map((p) => ({
-            "@type": "Organization",
-            name: p.name,
-            url: `https://skyco.online${p.path ?? ""}`,
-            description: p.tagline,
-          })),
-        }),
-      },
+      organizationScript(liveProjects),
     ],
     };
   },
@@ -194,8 +178,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <HeadContent />
       </head>
       <body>

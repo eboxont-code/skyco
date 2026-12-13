@@ -4,6 +4,7 @@ import { ProductPage } from "@/components/ProductPage";
 import { ChronosCalendars } from "@/components/experiences/ChronosCalendars";
 import { fallbackDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
+import { UtilityContext } from "@/components/UtilityContext";
 
 const TITLE = "Chronos: one date in seven calendars | SkyCo";
 const DESCRIPTION =
@@ -68,6 +69,7 @@ function ChronosPage() {
         "Works the same on a phone browser as it does on a laptop.",
         "No account, no install, nothing to configure first.",
       ]}
+      after={<UtilityContext slug="chronos" />}
     />
   );
 }

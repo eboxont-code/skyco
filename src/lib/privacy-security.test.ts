@@ -147,6 +147,15 @@ test("source-only mobile scaffold adds no storage or provider SDK disclosure gap
   assert.doesNotMatch(flutterPersistence, /SharedPreferences|sqflite|localStorage/);
 });
 
+test("theme preference key is disclosed and is not described as an account", () => {
+  assert.match(privacy, /skyco\.theme/);
+  assert.match(privacy, /system/);
+  assert.match(privacy, /light/);
+  assert.match(privacy, /dark/);
+  assert.match(security, /skyco\.theme/);
+  assert.match(read("../lib/theme.ts"), /export const THEME_STORAGE_KEY = "skyco\.theme"/);
+});
+
 test("privacy and security copy avoids unsupported blanket claims", () => {
   assert.doesNotMatch(privacy, /Nothing you type\./);
   assert.doesNotMatch(

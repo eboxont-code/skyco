@@ -5,6 +5,7 @@ import { FloatPlanner } from "@/components/float/FloatPlanner";
 import { fallbackDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
 import { FLOAT_PAGES } from "@/lib/float-pages";
+import { UtilityContext } from "@/components/UtilityContext";
 
 const TITLE = "Float | What you can spend this week after bills and BNPL";
 const DESCRIPTION =
@@ -79,6 +80,8 @@ function FloatPage() {
         "Guest mode keeps your numbers in this browser only.",
       ]}
       after={
+        <>
+        <UtilityContext slug="float" />
         <section aria-labelledby="float-faq-heading" className="mx-auto max-w-4xl px-6 pb-12">
           <h2 id="float-faq-heading" className="text-2xl font-extrabold tracking-tight text-foreground">Questions about Float</h2>
           <div className="mt-4 space-y-2">
@@ -96,6 +99,7 @@ function FloatPage() {
             </ul>
           </nav>
         </section>
+        </>
       }
     />
   );

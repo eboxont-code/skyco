@@ -12,6 +12,17 @@ export type ChangeEntry = {
  */
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-13",
+    title: "Theme choice, clearer page descriptions and trust copy",
+    tag: "Improvement",
+    items: [
+      "The header now offers System, Light and Dark. The choice is stored in this browser under skyco.theme, and Privacy names that key.",
+      "The hub, the five tools, and the trust pages keep their own titles, descriptions and canonical addresses. Tool pages state where the data stays.",
+      "Support no longer says the Status page watches every product. Status still offers one manual USD to EUR check.",
+      "Structured data names SkyCo and the free tools. It does not add ratings or reviews.",
+    ],
+  },
+  {
     date: "2026-11-18",
     title: "Clearer rate data disclosure and easier navigation",
     tag: "Improvement",

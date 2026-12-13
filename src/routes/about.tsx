@@ -123,8 +123,10 @@ function AboutPage() {
 
           <h2>Talk to me</h2>
           <p>
-            Ideas, bugs and blunt feedback all go to the same inbox on the{" "}
-            <Link to="/support">Support page</Link>.
+            Ideas, bugs and blunt feedback go to{" "}
+            <a href="mailto:support@skyco.online">support@skyco.online</a>. The{" "}
+            <Link to="/support">Support page</Link> opens that address in your mail app. There is no
+            ticket queue in between.
           </p>
         </Prose>
       </div>

@@ -11,8 +11,12 @@ import { Footer } from "@/components/Footer";
 
 import { fallbackDirectory, splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
-import { listNames } from "@/lib/project-copy";
 import { availabilityAnswer, dataStorageAnswer, fiveToolIntro } from "@/lib/shell-copy";
+
+const DESCRIPTION =
+  "Five free browser tools from SkyCo: CurrenSee, Chronos, My Finance Friend, Grocery Packs and Float. No account.";
+const SOCIAL_DESCRIPTION =
+  "Published SkyCo tools, each doing one job. Free to open, with no account and no ads.";
 
 export const Route = createFileRoute("/")({
   loader: async (): Promise<ResolvedProject[]> => {
@@ -25,29 +29,18 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const directory = loaderData ?? fallbackDirectory;
     const liveProjects = splitDirectory(directory).live;
-    const names = listNames(liveProjects.map((p) => p.name));
-    const detailed = listNames(liveProjects.map((p) => `${p.name} (${p.tagline.toLowerCase()})`));
 
     return {
     meta: [
       { title: "SkyCo | Small web tools for everyday life" },
-      {
-        name: "description",
-        content: `SkyCo is a founder-led studio building focused web tools: ${detailed}.`.slice(
-          0,
-          158,
-        ),
-      },
+      { name: "description", content: DESCRIPTION },
       { property: "og:title", content: "SkyCo | Small web tools for everyday life" },
-      {
-        property: "og:description",
-        content: `Live products from SkyCo: ${names}.`,
-      },
+      { property: "og:description", content: SOCIAL_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skyco.online/" },
       ...shareMeta("home", "SkyCo share card listing CurrenSee, Chronos, My Finance Friend, SkyCo Grocery Packs and Float"),
       { name: "twitter:title", content: "SkyCo | Small web tools for everyday life" },
-      { name: "twitter:description", content: `Live products from SkyCo: ${names}.` },
+      { name: "twitter:description", content: SOCIAL_DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/" }],
     scripts: [

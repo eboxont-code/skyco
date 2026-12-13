@@ -9,6 +9,7 @@ import {
   type ResolvedProject,
 } from "@/lib/projects";
 import { companyLinks, legalLinks } from "@/lib/site-nav";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 
 export function Navbar({
   directory = fallbackDirectory,
@@ -57,7 +58,8 @@ export function Navbar({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setMobileOpen(false); menuToggle.current?.focus(); return; }
       if (event.key !== "Tab") return;
-      const nodes = [menuToggle.current, ...Array.from(mobilePanel.current?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter((node): node is HTMLElement => node !== null);
+      const themeButtons = Array.from(document.querySelectorAll<HTMLElement>("#skyco-theme [role='radio']"));
+      const nodes = [...themeButtons, menuToggle.current, ...Array.from(mobilePanel.current?.querySelectorAll<HTMLElement>("a, button") ?? [])].filter((node): node is HTMLElement => node !== null);
       const first = nodes[0], last = nodes[nodes.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -80,7 +82,7 @@ export function Navbar({
           : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-2">
         <Link to="/" aria-current={pathname === "/" ? "page" : undefined} className="flex min-h-11 min-w-11 items-center gap-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="SkyCo home">
           <img
             src={badge}
@@ -96,7 +98,8 @@ export function Navbar({
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
+        <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Primary">
           <div
             className="relative"
             onMouseEnter={() => setProjectsOpen(true)}
@@ -165,7 +168,7 @@ export function Navbar({
             Get in touch
           </Link>
         </nav>
-
+        <ThemeSwitch />
         <button
           ref={menuToggle}
           aria-controls="skyco-mobile-menu"
@@ -176,6 +179,7 @@ export function Navbar({
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </div>
 
       {mobileOpen && (

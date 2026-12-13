@@ -92,19 +92,76 @@ Applied on 13 December 2026. Each tool keeps its job and calculation path. Fresh
 
 Exit met: each product page has one primary action (convert, read the date, parse the line, tick the list, read the weekly amount), a true empty or error state, and no uptime dot on the figure.
 
-## Phase 4 — Reading and resilience
+## Phase 4 — Reading and resilience (complete)
 
-- Charts stay source-backed. Phase 3 moved chart series onto the shell tokens for both colour schemes.
-- Forms share the label, error and 16px type rules, including Support.
-- Keyboard order on the converter, calendars and planner is checked at 390px and 1280px.
-- Images keep the current `srcSet` behaviour. No new hero weight.
+Applied on 13 December 2026. Calculation engines were not changed.
 
-## Phase 5 — Finish
+### Before
 
-- A light/dark control that sets `data-theme` and remembers it only in optional browser storage.
-- A pass over hub, five tools, and the trust pages for one voice: founder, specific, no unused claims.
-- Only then consider any account, and only as an explicit opt-in. The published tools stay usable without one.
+- Organization structured data pointed its logo at a host asset path rather than `/icons/icon-512.png`.
+- The homepage description was cut at 158 characters, and the social description said "Live products".
+- The CurrenSee document title said "Live currency", which reads like an uptime claim.
+- Support said the Status page checks each product live. Status only lists routes and runs one manual USD to EUR check.
+- Tool pages explained sources inside the tool, with the related-tool list further down. There was no shared below-tool note.
+
+### After
+
+- Hub, five tools, About, FAQ, Support, Status, Privacy, Security, Terms and Changelog keep unique titles, descriptions and canonical URLs. Each of those routes has one `h1`, from `Hero`, `ProductPage` or `PageShell`.
+- Organization JSON-LD uses the first-party icon, `support@skyco.online`, and the five published tools. SoftwareApplication stays on tool pages. FAQPage is built from the same answer text the FAQ shows. No ratings or reviews.
+- Each tool page adds "Before you rely on it" after the tool: three steps, where the data stays, and two related tools.
+- `llms.txt` still says "5 products are live today" because the registry test locks that sentence. In that file, "live" means a shipped route.
+
+Charts stay source-backed. Support and tool forms keep visible labels, `aria-invalid` and `aria-describedby` where a field can fail. Images keep the existing `srcSet` and width/height. No new hero image.
+
+The outline is `docs/design-system/SEO_CONTENT_OUTLINE.md`.
+
+## Phase 5 — Finish (complete)
+
+Applied on 13 December 2026.
+
+### Before
+
+- Colour followed the operating system only. A visitor could not keep light while the device was dark.
+- Privacy did not name a theme key, because the control did not exist.
+- About, FAQ and Status did not show `support@skyco.online` as an address. Support did, lower on the page.
+- Optional accounts were a sentence in the roadmap, not a spec. No login wall existed, and none was added.
+
+### After
+
+- The header control offers System, Light and Dark, each at least 44px, as a radiogroup. A blocking head script reads `skyco.theme` before paint and sets or removes `data-theme` and `.dark`.
+- System follows `prefers-color-scheme` and adds `.dark` when the device is dark. Light forces light. Dark forces dark. A blocked write keeps the choice for the visit and says so in a polite live region.
+- Privacy and Security name `skyco.theme` and the three values. The updated date on both pages is 13 December 2026.
+- About, FAQ, Support, Status, Privacy and Security show `support@skyco.online`.
+- Optional accounts and soft sustainability are specified in `docs/design-system/OPTIONAL_ACCOUNTS_AND_SUSTAINABILITY.md`. The published tools still open with no account.
+- The checklists are in `docs/design-system/TESTING_MATRIX.md`.
+
+## Preserved versus changed
+
+### Preserved
+
+- Free core use, no account, no sign-up wall, no ads, no paywall on the five tools.
+- The five jobs, paths and engines: rates, calendars, the trade parser, grocery lists, Float totals.
+- Browser storage for CurrenSee, Grocery Packs and Float guest data. Page memory for Chronos comparison and date of birth, and for My Finance Friend.
+- Base64 share links are still not encryption. Float still asks before creating one.
+- Published is still not continuous uptime monitoring. Fresh is still only a current rate payload.
+- Historical changelog wording, including entries that say "four tools".
+- `llms.txt` "5 products are live today".
+
+### Changed in Phases 4–5
+
+- Theme preference, documented and optional.
+- Titles, descriptions, Organization logo URL, below-tool notes, and the false Status sentence on Support.
+- CurrenSee's public tagline now says "reference converter" rather than "Live currency".
+- Trust pages name the support address in the first screen of each.
+
+## Next
+
+1. Leave accounts unbuilt until a real cross-device job is chosen. Favourites, grocery checks and Float guest entries are the only candidates, and each must stay usable with storage blocked.
+2. Do not add a site-wide uptime badge. A green light still needs a real check.
+3. The Android client still needs a documented versioned HTTP adapter before it calls rates. `getRate` remains a server function.
+4. Do not describe Float share links as encrypted, and do not send guest entries to a server without a reviewed design and an explicit opt-in.
+5. iOS is outside this milestone.
 
 ## Rollback
 
-Revert the Phase 1–2 commit for the shell, and revert the Phase 3 commit for the tool surfaces. Tokens, shell copy, badges and product presentation move with those commits. Product calculation files are untouched, so a revert does not migrate or delete visitor data.
+Revert the Phase 4–5 commit for the theme control, SEO copy, trust wording and design-system docs. Revert the Phase 1–2 commit for the shell, and the Phase 3 commit for the tool surfaces. Product calculation files stay untouched, so a revert does not migrate or delete visitor data. `skyco.theme` is a single localStorage value; leaving it behind is harmless, and clearing site data removes it.

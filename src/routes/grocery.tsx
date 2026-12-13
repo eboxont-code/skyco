@@ -4,6 +4,7 @@ import { ProductPage } from "@/components/ProductPage";
 import { GroceryPackPreview, GROCERY_PACK_IDS } from "@/components/experiences/GroceryPackPreview";
 import { fallbackDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
+import { UtilityContext } from "@/components/UtilityContext";
 
 const TITLE = "Grocery Packs: ready shopping lists | SkyCo";
 const DESCRIPTION =
@@ -63,6 +64,7 @@ function GroceryPage() {
         "Two clearly labelled sample packs, with no shop or supplier involved.",
         "No account needed to open a pack.",
       ]}
+      after={<UtilityContext slug="grocery-packs" />}
     />
   );
 }

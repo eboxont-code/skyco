@@ -21,10 +21,13 @@ const publicSources = [
   "../components/TrustBand.tsx",
   "../components/HelpSection.tsx",
   "../components/Navbar.tsx",
+  "../components/ThemeSwitch.tsx",
+  "../components/UtilityContext.tsx",
   "../components/Footer.tsx",
   "../components/ProductPage.tsx",
   "../components/PageShell.tsx",
   "../lib/shell-copy.ts",
+  "../lib/tool-context.ts",
   "../lib/projects.ts",
 ];
 
@@ -60,6 +63,9 @@ test("shell navigation exposes status, support and every legal link", () => {
   assert.match(navbar, /legalLinks/);
   assert.match(navbar, /l\.to === "\/status"/);
   assert.match(navbar, /to="\/support"/);
+  assert.match(navbar, /ThemeSwitch/);
+  assert.match(read("../components/ThemeSwitch.tsx"), /Colour theme/);
+  assert.match(read("../lib/theme.ts"), /skyco\.theme/);
   assert.match(footer, /SUPPORT_EMAIL/);
   assert.match(footer, /trustStrip/);
   assert.match(trust, /trustStrip/);
