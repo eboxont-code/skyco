@@ -1,6 +1,5 @@
-name: Flutter source checks (unverified)
+name: Flutter source checks
 
-# Source configuration added 18 November 2026. No hosted run has passed yet.
 on:
   pull_request:
     branches:
@@ -18,7 +17,7 @@ concurrency:
 
 jobs:
   test:
-    name: Flutter analyze and test (not yet verified)
+    name: Flutter analyze and test
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
