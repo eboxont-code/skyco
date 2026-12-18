@@ -7,7 +7,7 @@ class GroceryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const ProductPlaceholderScreen(
-        productName: 'SkyCo Grocery Packs',
-        singleJob: 'Size a sample grocery pack and keep a practical shopping list.',
-      );
+    productName: 'SkyCo Grocery Packs',
+    singleJob: 'Size a sample grocery pack and keep a practical shopping list.',
+  );
 }

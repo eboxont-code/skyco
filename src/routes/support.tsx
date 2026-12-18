@@ -8,7 +8,10 @@ import { ContactForm } from "@/components/ContactForm";
 import { ProductFaqs } from "@/components/ProductFaqs";
 
 export const Route = createFileRoute("/support")({
-  validateSearch: (search: Record<string, unknown>): { product?: string; topic?: string } => ({ product: typeof search.product === "string" ? search.product : undefined, topic: typeof search.topic === "string" ? search.topic : undefined }),
+  validateSearch: (search: Record<string, unknown>): { product?: string; topic?: string } => ({
+    product: typeof search.product === "string" ? search.product : undefined,
+    topic: typeof search.topic === "string" ? search.topic : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "SkyCo support: report a problem or ask a question" },
@@ -26,10 +29,21 @@ export const Route = createFileRoute("/support")({
       { property: "og:url", content: "https://skyco.online/support" },
       ...shareMeta("support", "SkyCo Support page share card"),
       { name: "twitter:title", content: "SkyCo support: report a problem or ask a question" },
-      { name: "twitter:description", content: "Get help with a SkyCo product, report a bug or ask a privacy question." },
+      {
+        name: "twitter:description",
+        content: "Get help with a SkyCo product, report a bug or ask a privacy question.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/support" }],
-    scripts: [breadcrumbScript([{ name: "Support", path: "/support" }]), pageScript("ContactPage", "SkyCo Support", "/support", "Support page for SkyCo, a founder-led studio of small web tools.")],
+    scripts: [
+      breadcrumbScript([{ name: "Support", path: "/support" }]),
+      pageScript(
+        "ContactPage",
+        "SkyCo Support",
+        "/support",
+        "Support page for SkyCo, a founder-led studio of small web tools.",
+      ),
+    ],
   }),
   component: SupportPage,
 });
@@ -95,8 +109,26 @@ function SupportPage() {
       </div>
 
       <ProductFaqs />
-      <p className="mt-8 text-sm text-muted-foreground"><strong className="text-foreground">Before you write:</strong> the <Link to="/faq" className="text-sky-deep underline">common questions</Link>, <Link to="/status" className="text-sky-deep underline">product status</Link> and <Link to="/security" className="text-sky-deep underline">data handling</Link> pages may have the answer.</p>
-      <ContactForm key={`${Route.useSearch().product}-${Route.useSearch().topic}`} initialProduct={Route.useSearch().product} initialTopic={Route.useSearch().topic} />
+      <p className="mt-8 text-sm text-muted-foreground">
+        <strong className="text-foreground">Before you write:</strong> the{" "}
+        <Link to="/faq" className="text-sky-deep underline">
+          common questions
+        </Link>
+        ,{" "}
+        <Link to="/status" className="text-sky-deep underline">
+          product status
+        </Link>{" "}
+        and{" "}
+        <Link to="/security" className="text-sky-deep underline">
+          data handling
+        </Link>{" "}
+        pages may have the answer.
+      </p>
+      <ContactForm
+        key={`${Route.useSearch().product}-${Route.useSearch().topic}`}
+        initialProduct={Route.useSearch().product}
+        initialTopic={Route.useSearch().topic}
+      />
 
       <div className="mt-10">
         <Prose>
@@ -109,9 +141,9 @@ function SupportPage() {
           <h2>Before you write</h2>
           <ul>
             <li>
-              A missing rate is not a monitored outage. The{" "}
-              <Link to="/status">Status page</Link> lists published routes and can run one manual USD
-              to EUR check. It does not watch every product continuously.
+              A missing rate is not a monitored outage. The <Link to="/status">Status page</Link>{" "}
+              lists published routes and can run one manual USD to EUR check. It does not watch
+              every product continuously.
             </li>
             <li>
               Common questions about accounts, data and accuracy are answered on the{" "}

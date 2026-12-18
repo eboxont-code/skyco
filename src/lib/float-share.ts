@@ -1,7 +1,14 @@
 // Moved from the Float app (src/lib/peek-share.ts): encodes numbers into a short ?d= link.
 import type { Frequency } from "@/lib/float";
 
-export type ShareEntry = { name: string; amount: number; date: string; frequency: Frequency; originalAmount?: number | null; dealEndsOn?: string | null };
+export type ShareEntry = {
+  name: string;
+  amount: number;
+  date: string;
+  frequency: Frequency;
+  originalAmount?: number | null;
+  dealEndsOn?: string | null;
+};
 export type SharePayload = { income: ShareEntry[]; bills: ShareEntry[]; bnpl: ShareEntry[] };
 
 const FREQUENCIES: Frequency[] = ["weekly", "fortnightly", "monthly"];
@@ -9,7 +16,14 @@ type Tuple = [string, number, string, number, number | null, string | null];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 function toTuple(e: ShareEntry): Tuple {
-  return [e.name.slice(0, 40), Math.round(e.amount * 100) / 100, e.date, Math.max(0, FREQUENCIES.indexOf(e.frequency)), e.originalAmount ?? null, e.dealEndsOn ?? null];
+  return [
+    e.name.slice(0, 40),
+    Math.round(e.amount * 100) / 100,
+    e.date,
+    Math.max(0, FREQUENCIES.indexOf(e.frequency)),
+    e.originalAmount ?? null,
+    e.dealEndsOn ?? null,
+  ];
 }
 
 function fromTuple(raw: unknown): ShareEntry | null {
@@ -23,7 +37,8 @@ function fromTuple(raw: unknown): ShareEntry | null {
     amount: Number(amount),
     date,
     frequency: FREQUENCIES[Number(freq)] ?? "monthly",
-    originalAmount: original !== null && Number.isFinite(Number(original)) ? Number(original) : null,
+    originalAmount:
+      original !== null && Number.isFinite(Number(original)) ? Number(original) : null,
     dealEndsOn: typeof ends === "string" && ISO.test(ends) ? ends : null,
   };
 }
@@ -41,14 +56,17 @@ function decode(value: string): string {
 }
 
 export function encodeFloatShare(p: SharePayload): string {
-  return encode(JSON.stringify({ i: p.income.map(toTuple), b: p.bills.map(toTuple), p: p.bnpl.map(toTuple) }));
+  return encode(
+    JSON.stringify({ i: p.income.map(toTuple), b: p.bills.map(toTuple), p: p.bnpl.map(toTuple) }),
+  );
 }
 
 export function decodeFloatShare(value: string | undefined | null): SharePayload | null {
   if (!value) return null;
   try {
     const parsed = JSON.parse(decode(value)) as { i?: unknown[]; b?: unknown[]; p?: unknown[] };
-    const list = (rows: unknown[] | undefined) => (Array.isArray(rows) ? rows : []).map(fromTuple).filter((r): r is ShareEntry => r !== null);
+    const list = (rows: unknown[] | undefined) =>
+      (Array.isArray(rows) ? rows : []).map(fromTuple).filter((r): r is ShareEntry => r !== null);
     const payload = { income: list(parsed.i), bills: list(parsed.b), bnpl: list(parsed.p) };
     return payload.income.length || payload.bills.length || payload.bnpl.length ? payload : null;
   } catch {

@@ -100,9 +100,12 @@ export function getSavedConversions(): SavedConversion[] {
         typeof (s as SavedConversion).amount === "number" &&
         typeof (s as SavedConversion).result === "number" &&
         typeof (s as SavedConversion).rate === "number" &&
-        Number.isFinite((s as SavedConversion).amount) && (s as SavedConversion).amount > 0 &&
-        Number.isFinite((s as SavedConversion).result) && (s as SavedConversion).result >= 0 &&
-        Number.isFinite((s as SavedConversion).rate) && (s as SavedConversion).rate > 0 &&
+        Number.isFinite((s as SavedConversion).amount) &&
+        (s as SavedConversion).amount > 0 &&
+        Number.isFinite((s as SavedConversion).result) &&
+        (s as SavedConversion).result >= 0 &&
+        Number.isFinite((s as SavedConversion).rate) &&
+        (s as SavedConversion).rate > 0 &&
         typeof (s as SavedConversion).asOf === "string" &&
         typeof (s as SavedConversion).source === "string" &&
         typeof (s as SavedConversion).at === "string",

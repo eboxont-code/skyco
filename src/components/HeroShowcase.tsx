@@ -12,7 +12,15 @@ const PAIRS = [
   { from: "AUD", to: "NPR", label: "AUD to NPR" },
 ] as const;
 
-const SYSTEMS = ["Gregorian", "Bikram Sambat", "Hijri", "Hebrew", "Chinese", "Persian", "Indian Saka"];
+const SYSTEMS = [
+  "Gregorian",
+  "Bikram Sambat",
+  "Hijri",
+  "Hebrew",
+  "Chinese",
+  "Persian",
+  "Indian Saka",
+];
 
 const GROCERY_SECTIONS = [
   { name: "Produce", count: 5 },
@@ -52,7 +60,9 @@ export function HeroShowcase({ tools }: { tools: ResolvedProject[] }) {
       <div className="hero-glow" aria-hidden="true" />
       <div className="hero-panel min-w-0 overflow-hidden rounded-3xl p-4 sm:p-5">
         <div role="tablist" aria-labelledby={labelId} className="flex flex-wrap gap-2">
-          <p id={labelId} className="sr-only">Preview a SkyCo tool</p>
+          <p id={labelId} className="sr-only">
+            Preview a SkyCo tool
+          </p>
           {tools.map((tool) => {
             const Icon = icons[tool.slug as keyof typeof icons] ?? ArrowLeftRight;
             const selected = tool.slug === current.slug;
@@ -69,9 +79,11 @@ export function HeroShowcase({ tools }: { tools: ResolvedProject[] }) {
                 onKeyDown={(event) => {
                   const index = tools.findIndex((item) => item.slug === current.slug);
                   const next =
-                    event.key === "ArrowRight" ? (index + 1) % tools.length
-                    : event.key === "ArrowLeft" ? (index - 1 + tools.length) % tools.length
-                    : -1;
+                    event.key === "ArrowRight"
+                      ? (index + 1) % tools.length
+                      : event.key === "ArrowLeft"
+                        ? (index - 1 + tools.length) % tools.length
+                        : -1;
                   if (next < 0) return;
                   event.preventDefault();
                   const slug = tools[next]?.slug;
@@ -134,7 +146,9 @@ function RatePreview() {
 
   return (
     <div>
-      <label htmlFor="hero-amount" className="text-xs font-semibold text-muted-foreground">Amount</label>
+      <label htmlFor="hero-amount" className="text-xs font-semibold text-muted-foreground">
+        Amount
+      </label>
       <input
         id="hero-amount"
         inputMode="decimal"
@@ -155,13 +169,24 @@ function RatePreview() {
           </button>
         ))}
       </div>
-      <p className="mt-4 text-3xl font-bold tabular-nums tracking-tight text-foreground" aria-live="polite">
-        {converted !== null ? money(converted, pair.to) : query.isError ? "Rate unavailable" : "Fetching"}
+      <p
+        className="mt-4 text-3xl font-bold tabular-nums tracking-tight text-foreground"
+        aria-live="polite"
+      >
+        {converted !== null
+          ? money(converted, pair.to)
+          : query.isError
+            ? "Rate unavailable"
+            : "Fetching"}
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
-        {!mounted || query.isFetching && !query.data ? "Asking for the reference rate." : null}
-        {query.isError ? "No reference rate just now. Open CurrenSee to try the full converter." : null}
-        {query.data ? `${query.data.source} · ${query.data.asOf}${query.data.stale || query.data.approximate ? " · labelled, not a fresh market quote" : ""}` : null}
+        {!mounted || (query.isFetching && !query.data) ? "Asking for the reference rate." : null}
+        {query.isError
+          ? "No reference rate just now. Open CurrenSee to try the full converter."
+          : null}
+        {query.data
+          ? `${query.data.source} · ${query.data.asOf}${query.data.stale || query.data.approximate ? " · labelled, not a fresh market quote" : ""}`
+          : null}
       </p>
     </div>
   );
@@ -176,12 +201,19 @@ function DatePreview() {
     setDay(`${now.getFullYear()}-${month}-${date}`);
   }, []);
   const label = day
-    ? new Intl.DateTimeFormat("en", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${day}T12:00:00`))
+    ? new Intl.DateTimeFormat("en", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(`${day}T12:00:00`))
     : "Choose a day";
 
   return (
     <div>
-      <label htmlFor="hero-date" className="text-xs font-semibold text-muted-foreground">Gregorian day</label>
+      <label htmlFor="hero-date" className="text-xs font-semibold text-muted-foreground">
+        Gregorian day
+      </label>
       <input
         id="hero-date"
         type="date"
@@ -192,10 +224,17 @@ function DatePreview() {
       <p className="mt-3 text-lg font-bold text-foreground">{label}</p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {SYSTEMS.map((system) => (
-          <li key={system} className="rounded-full bg-background px-3 py-1 text-xs font-semibold text-foreground">{system}</li>
+          <li
+            key={system}
+            className="rounded-full bg-background px-3 py-1 text-xs font-semibold text-foreground"
+          >
+            {system}
+          </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-muted-foreground">Open Chronos to read this day in all seven.</p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Open Chronos to read this day in all seven.
+      </p>
     </div>
   );
 }
@@ -207,7 +246,9 @@ function TradePreview() {
 
   return (
     <div>
-      <label htmlFor="hero-trade" className="text-xs font-semibold text-muted-foreground">Plain-English trade</label>
+      <label htmlFor="hero-trade" className="text-xs font-semibold text-muted-foreground">
+        Plain-English trade
+      </label>
       <input
         id="hero-trade"
         value={line}
@@ -222,7 +263,9 @@ function TradePreview() {
           {parsed.price !== null ? ` at ${money(parsed.price, "USD")}` : ""}
         </p>
       ) : (
-        <p className="mt-3 text-sm text-muted-foreground">Enter one action, one ticker and one quantity.</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Enter one action, one ticker and one quantity.
+        </p>
       )}
       <p className="mt-2 text-sm text-muted-foreground">Preview only. Nothing is saved.</p>
     </div>
@@ -232,12 +275,16 @@ function TradePreview() {
 function GroceryPreview() {
   return (
     <div>
-      <p className="text-sm font-semibold text-foreground">Easy Week sample, grouped by store section.</p>
+      <p className="text-sm font-semibold text-foreground">
+        Easy Week sample, grouped by store section.
+      </p>
       <ul className="mt-3 grid grid-cols-2 gap-2">
         {GROCERY_SECTIONS.map((section) => (
           <li key={section.name} className="rounded-xl bg-background px-3 py-2">
             <span className="block text-sm font-bold text-foreground">{section.name}</span>
-            <span className="text-xs tabular-nums text-muted-foreground">{section.count} items</span>
+            <span className="text-xs tabular-nums text-muted-foreground">
+              {section.count} items
+            </span>
           </li>
         ))}
       </ul>
@@ -256,7 +303,10 @@ function FloatPreview() {
       <p className="text-sm text-muted-foreground">Sample that opens on the Float page.</p>
       <ul className="mt-3 space-y-2">
         {rows.map(([name, cadence, amount]) => (
-          <li key={name} className="flex items-center justify-between gap-3 rounded-xl bg-background px-3 py-2">
+          <li
+            key={name}
+            className="flex items-center justify-between gap-3 rounded-xl bg-background px-3 py-2"
+          >
             <span>
               <span className="block text-sm font-bold text-foreground">{name}</span>
               <span className="text-xs text-muted-foreground">{cadence}</span>
@@ -265,7 +315,9 @@ function FloatPreview() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-muted-foreground">Open Float to see what is left this week.</p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Open Float to see what is left this week.
+      </p>
     </div>
   );
 }

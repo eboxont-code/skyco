@@ -49,7 +49,12 @@ test("homepage, FAQ and about use the shared five-tool disclosure", () => {
   const about = read("../routes/about.tsx");
   assert.match(home, /fiveToolIntro/);
   assert.match(home, /TrustBand/);
-  assert.match(read("../components/Hero.tsx") + read("../components/HelpSection.tsx") + read("../components/TrustBand.tsx"), /support@skyco\.online|SUPPORT_EMAIL/);
+  assert.match(
+    read("../components/Hero.tsx") +
+      read("../components/HelpSection.tsx") +
+      read("../components/TrustBand.tsx"),
+    /support@skyco\.online|SUPPORT_EMAIL/,
+  );
   assert.match(faq, /fiveToolIntro/);
   assert.match(faq, /dataStorageAnswer/);
   assert.match(faq, /availabilityAnswer/);
@@ -71,7 +76,10 @@ test("shell navigation exposes status, support and every legal link", () => {
   assert.match(footer, /trustStrip/);
   assert.match(trust, /trustStrip/);
   for (const link of legalLinks) {
-    assert.ok(trustStrip.some((item) => item.to === link.to), link.to);
+    assert.ok(
+      trustStrip.some((item) => item.to === link.to),
+      link.to,
+    );
   }
   assert.equal(SUPPORT_EMAIL, "support@skyco.online");
 });
@@ -100,7 +108,15 @@ test("public shell copy avoids cookery language and Lovable branding", () => {
 test("design tokens cover status, tabular numbers, focus and reduced motion", () => {
   const css = read("../styles.css");
   const button = read("../components/ui/button.tsx");
-  for (const token of ["--status-live", "--status-stale", "--status-warning", "--status-error", "--status-unavailable", "--link", "--button-fill"]) {
+  for (const token of [
+    "--status-live",
+    "--status-stale",
+    "--status-warning",
+    "--status-error",
+    "--status-unavailable",
+    "--link",
+    "--button-fill",
+  ]) {
     assert.match(css, new RegExp(token));
   }
   assert.match(css, /prefers-reduced-motion:\s*reduce/);

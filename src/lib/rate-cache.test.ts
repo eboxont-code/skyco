@@ -3,13 +3,25 @@ import assert from "node:assert/strict";
 import { createRateCache } from "./rate-cache";
 
 // Synthetic fixtures only; these values are never served as provider rates.
-const fixture = (from = "USD", to = "EUR") => ({ from, to, rate: 2, asOf: "2026-11-05", fetchedAt: "2026-11-06T01:00:00Z", source: "fixture" });
-const outage = async (): Promise<ReturnType<typeof fixture>> => { throw new Error("outage"); };
+const fixture = (from = "USD", to = "EUR") => ({
+  from,
+  to,
+  rate: 2,
+  asOf: "2026-11-05",
+  fetchedAt: "2026-11-06T01:00:00Z",
+  source: "fixture",
+});
+const outage = async (): Promise<ReturnType<typeof fixture>> => {
+  throw new Error("outage");
+};
 
 test("fresh pair snapshots carry the provider date and false stale flag without refetching before expiry", async () => {
   let calls = 0;
   const load = createRateCache(3, () => 0);
-  const fetchResult = async () => { calls++; return fixture(); };
+  const fetchResult = async () => {
+    calls++;
+    return fixture();
+  };
   const fresh = await load("USD", "EUR", fetchResult);
   assert.deepEqual(fresh, { ...fixture(), stale: false });
   assert.deepEqual(await load("USD", "EUR", fetchResult), fresh);
@@ -44,7 +56,13 @@ test("invalid provider rates and dates cannot replace the last good result", asy
   const load = createRateCache(3, () => time);
   await load("USD", "EUR", async () => fixture());
   time = 60_000;
-  for (const invalid of [{ rate: NaN }, { rate: 0 }, { rate: Infinity }, { asOf: "invalid" }, { to: "GBP" }]) {
+  for (const invalid of [
+    { rate: NaN },
+    { rate: 0 },
+    { rate: Infinity },
+    { asOf: "invalid" },
+    { to: "GBP" },
+  ]) {
     const result = await load("USD", "EUR", async () => ({ ...fixture(), ...invalid }));
     assert.equal(result.rate, 2);
     assert.equal(result.asOf, "2026-11-05");
@@ -58,7 +76,11 @@ test("successful recovery replaces the stale rate and clears the stale flag", as
   await load("USD", "EUR", async () => fixture());
   time = 60_000;
   await load("USD", "EUR", outage);
-  const recovered = await load("USD", "EUR", async () => ({ ...fixture(), rate: 3, asOf: "2026-11-06" }));
+  const recovered = await load("USD", "EUR", async () => ({
+    ...fixture(),
+    rate: 3,
+    asOf: "2026-11-06",
+  }));
   assert.equal(recovered.rate, 3);
   assert.equal(recovered.asOf, "2026-11-06");
   assert.equal(recovered.stale, false);

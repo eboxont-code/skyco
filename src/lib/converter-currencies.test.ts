@@ -11,7 +11,8 @@ for (const slug of ["chf-to-npr", "cny-to-npr", "npr-to-gbp", "npr-to-eur"]) {
 
 test("all five new NPR pair currencies remain selectable without duplicates", () => {
   const codes = converterCurrencies(["CAD", "SGD", "NPR", "HKD"]);
-  for (const code of ["CAD", "SGD", "KWD", "BHD", "HKD"]) assert.equal(codes.filter(value => value === code).length, 1);
+  for (const code of ["CAD", "SGD", "KWD", "BHD", "HKD"])
+    assert.equal(codes.filter((value) => value === code).length, 1);
 });
 
 test("OMR uses NRB and the requested five salary amounts", () => {

@@ -1,16 +1,33 @@
-export type NrbDay = { date: string; rates: { currency: { iso3: string; name?: string; unit: number }; buy: string; sell: string }[] };
+export type NrbDay = {
+  date: string;
+  rates: { currency: { iso3: string; name?: string; unit: number }; buy: string; sell: string }[];
+};
 type NrbPayload = { days: NrbDay[]; fallback: boolean };
 
 // Keep only provider-published, usable rows. Never substitute a peg or a made-up rate.
 function publishedDays(json: unknown, today: string): NrbDay[] {
   const payload = (json as { data?: { payload?: unknown } } | null)?.data?.payload;
   if (!Array.isArray(payload)) return [];
-  return payload.flatMap((day: NrbDay) => {
-    if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || day.date > today || !Array.isArray(day.rates)) return [];
-    const rates = day.rates.filter(row => row?.currency && /^[A-Z]{3}$/.test(row.currency.iso3) &&
-      [Number(row.buy), Number(row.sell), Number(row.currency.unit)].every(value => Number.isFinite(value) && value > 0));
-    return rates.length ? [{ date: day.date, rates }] : [];
-  }).sort((a, b) => a.date.localeCompare(b.date));
+  return payload
+    .flatMap((day: NrbDay) => {
+      if (
+        !day ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(day.date) ||
+        day.date > today ||
+        !Array.isArray(day.rates)
+      )
+        return [];
+      const rates = day.rates.filter(
+        (row) =>
+          row?.currency &&
+          /^[A-Z]{3}$/.test(row.currency.iso3) &&
+          [Number(row.buy), Number(row.sell), Number(row.currency.unit)].every(
+            (value) => Number.isFinite(value) && value > 0,
+          ),
+      );
+      return rates.length ? [{ date: day.date, rates }] : [];
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function createNrbLoader(request: typeof fetch = fetch, now: () => number = Date.now) {
@@ -23,7 +40,10 @@ export function createNrbLoader(request: typeof fetch = fetch, now: () => number
     const base = "https://www.nrb.org.np/api/forex/v1/rates";
     let days: NrbDay[] = [];
     let fallback = false;
-    for (const url of [ `${base}?page=1&per_page=100&from=${from}&to=${today}`, `${base}?page=1&per_page=1` ]) {
+    for (const url of [
+      `${base}?page=1&per_page=100&from=${from}&to=${today}`,
+      `${base}?page=1&per_page=1`,
+    ]) {
       try {
         const response = await request(url, { signal: AbortSignal.timeout(5000) });
         if (!response.ok) throw new Error("NRB unavailable");

@@ -35,7 +35,10 @@ export function readStoredTheme(storage: Pick<ThemeStorage, "getItem"> | null): 
 }
 
 /** Returns false when storage is missing or blocked. The caller can still apply the choice for this visit. */
-export function writeStoredTheme(storage: Pick<ThemeStorage, "setItem"> | null, mode: ThemeMode): boolean {
+export function writeStoredTheme(
+  storage: Pick<ThemeStorage, "setItem"> | null,
+  mode: ThemeMode,
+): boolean {
   try {
     if (!storage) return false;
     storage.setItem(THEME_STORAGE_KEY, mode);

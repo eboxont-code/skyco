@@ -7,7 +7,7 @@ class ChronosScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const ProductPlaceholderScreen(
-        productName: 'Chronos',
-        singleJob: 'Read one selected date across seven calendar systems.',
-      );
+    productName: 'Chronos',
+    singleJob: 'Read one selected date across seven calendar systems.',
+  );
 }

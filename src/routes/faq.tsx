@@ -38,16 +38,17 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   {
     q: "What is SkyCo?",
     text: fiveToolIntro,
-    a: (
-      <>
-        {fiveToolIntro} Each product does one job and runs in the browser.
-      </>
-    ),
+    a: <>{fiveToolIntro} Each product does one job and runs in the browser.</>,
   },
   {
     q: "Do the products cost anything?",
     text: "No. Everything currently listed on SkyCo is free to open and use, with no trial and no card details.",
-    a: <>No. Everything currently listed on SkyCo is free to open and use, with no trial and no card details.</>,
+    a: (
+      <>
+        No. Everything currently listed on SkyCo is free to open and use, with no trial and no card
+        details.
+      </>
+    ),
   },
   {
     q: "Do I need an account?",
@@ -56,7 +57,8 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
       <>
         No. The five tools currently running on SkyCo can be used without an account. My Finance
         Friend currently provides a parser preview and does not save a portfolio. Details are in{" "}
-        <Link to="/security">Security and data handling</Link>. <Link to="/finance-friend">Use My Finance Friend</Link>.
+        <Link to="/security">Security and data handling</Link>.{" "}
+        <Link to="/finance-friend">Use My Finance Friend</Link>.
       </>
     ),
   },
@@ -86,7 +88,8 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
     a: (
       <>
         They come from third-party market data providers and can be delayed. They are indicative
-        reference prices, not dealable quotes, and should not be the only source for a transaction. <Link to="/currensee">Use CurrenSee</Link>.
+        reference prices, not dealable quotes, and should not be the only source for a transaction.{" "}
+        <Link to="/currensee">Use CurrenSee</Link>.
       </>
     ),
   },
@@ -97,7 +100,8 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
       <>
         Conversions follow published calculation rules for each calendar system. Real-world
         observance can differ, particularly for lunar calendars where a local sighting or ruling
-        sets the date. Treat the result as a reference, not a religious ruling. <Link to="/chronos">Use Chronos</Link>.
+        sets the date. Treat the result as a reference, not a religious ruling.{" "}
+        <Link to="/chronos">Use Chronos</Link>.
       </>
     ),
   },
@@ -136,8 +140,15 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
     text: "Yes. Email support@skyco.online. Ideas that solve a repeated chore have the best chance of being built.",
     a: (
       <>
-        Yes. Email <a href="mailto:support@skyco.online" className="font-semibold text-sky-deep underline underline-offset-2">support@skyco.online</a> or use the <Link to="/support">Support page</Link>. Ideas that solve a
-        repeated chore have the best chance of being built.
+        Yes. Email{" "}
+        <a
+          href="mailto:support@skyco.online"
+          className="font-semibold text-sky-deep underline underline-offset-2"
+        >
+          support@skyco.online
+        </a>{" "}
+        or use the <Link to="/support">Support page</Link>. Ideas that solve a repeated chore have
+        the best chance of being built.
       </>
     ),
   },
@@ -165,7 +176,8 @@ const faqs: { q: string; text: string; a: React.ReactNode }[] = [
 
 function FaqPage() {
   const [query, setQuery] = useState("");
-  const matches = (faq: typeof faqs[number]) => `${faq.q} ${faq.text}`.toLowerCase().includes(query.trim().toLowerCase());
+  const matches = (faq: (typeof faqs)[number]) =>
+    `${faq.q} ${faq.text}`.toLowerCase().includes(query.trim().toLowerCase());
   const matchCount = faqs.filter(matches).length;
   return (
     <PageShell
@@ -173,15 +185,71 @@ function FaqPage() {
       title="Frequently asked questions"
       intro="The questions I get most, answered plainly. If yours is not here, email support@skyco.online."
     >
-      <label htmlFor="faq-search" className="block font-semibold text-foreground">Search questions</label>
-      <input id="faq-search" type="search" value={query} maxLength={200} onChange={event => setQuery(event.target.value)} aria-describedby="faq-match-count" className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring" />
-      <p id="faq-match-count" role="status" aria-live="polite" className="mb-6 mt-2 text-sm text-muted-foreground">{matchCount} {matchCount === 1 ? "question matches" : "questions match"}{query.trim() ? " your search" : ""}.</p>
-      <nav aria-label="On this page" className="mb-8"><p className="font-semibold text-foreground">On this page</p><ul className="flex flex-wrap gap-5">{["General", "Privacy and data", "Products"].map(name => <li key={name}><a href={`#${name.toLowerCase().replaceAll(" ", "-")}`} className="inline-flex min-h-11 items-center text-sky-deep underline focus-visible:ring-2 focus-visible:ring-ring">{name}</a></li>)}</ul></nav>
-      {[{ name: "General", indices: [0, 1, 9, 10, 11] }, { name: "Privacy and data", indices: [2, 3, 4, 12] }, { name: "Products", indices: [5, 6, 7, 8] }].map(group => <section key={group.name} className="mb-8"><h2 id={group.name.toLowerCase().replaceAll(" ", "-")} className="scroll-mt-24 text-xl font-bold text-foreground">{group.name}</h2><QuestionAnswers items={group.indices.flatMap(index => { const faq = faqs[index]; return faq && matches(faq) ? [{ id: `question-${index}`, question: faq.q, answer: faq.a }] : []; })} /></section>)}
+      <label htmlFor="faq-search" className="block font-semibold text-foreground">
+        Search questions
+      </label>
+      <input
+        id="faq-search"
+        type="search"
+        value={query}
+        maxLength={200}
+        onChange={(event) => setQuery(event.target.value)}
+        aria-describedby="faq-match-count"
+        className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      />
+      <p
+        id="faq-match-count"
+        role="status"
+        aria-live="polite"
+        className="mb-6 mt-2 text-sm text-muted-foreground"
+      >
+        {matchCount} {matchCount === 1 ? "question matches" : "questions match"}
+        {query.trim() ? " your search" : ""}.
+      </p>
+      <nav aria-label="On this page" className="mb-8">
+        <p className="font-semibold text-foreground">On this page</p>
+        <ul className="flex flex-wrap gap-5">
+          {["General", "Privacy and data", "Products"].map((name) => (
+            <li key={name}>
+              <a
+                href={`#${name.toLowerCase().replaceAll(" ", "-")}`}
+                className="inline-flex min-h-11 items-center text-sky-deep underline focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {[
+        { name: "General", indices: [0, 1, 9, 10, 11] },
+        { name: "Privacy and data", indices: [2, 3, 4, 12] },
+        { name: "Products", indices: [5, 6, 7, 8] },
+      ].map((group) => (
+        <section key={group.name} className="mb-8">
+          <h2
+            id={group.name.toLowerCase().replaceAll(" ", "-")}
+            className="scroll-mt-24 text-xl font-bold text-foreground"
+          >
+            {group.name}
+          </h2>
+          <QuestionAnswers
+            items={group.indices.flatMap((index) => {
+              const faq = faqs[index];
+              return faq && matches(faq)
+                ? [{ id: `question-${index}`, question: faq.q, answer: faq.a }]
+                : [];
+            })}
+          />
+        </section>
+      ))}
 
       <p className="mt-8 text-sm text-muted-foreground">
         Still stuck? Email{" "}
-        <a href="mailto:support@skyco.online" className="font-semibold text-sky-deep underline underline-offset-2">
+        <a
+          href="mailto:support@skyco.online"
+          className="font-semibold text-sky-deep underline underline-offset-2"
+        >
           support@skyco.online
         </a>{" "}
         or use the{" "}

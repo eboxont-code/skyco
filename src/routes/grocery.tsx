@@ -12,7 +12,10 @@ const DESCRIPTION =
 const URL = "https://skyco.online/grocery";
 
 export const Route = createFileRoute("/grocery")({
-  validateSearch: (search: Record<string, unknown>): { pack?: string } => (typeof search.pack === "string" && GROCERY_PACK_IDS.includes(search.pack) ? { pack: search.pack } : {}),
+  validateSearch: (search: Record<string, unknown>): { pack?: string } =>
+    typeof search.pack === "string" && GROCERY_PACK_IDS.includes(search.pack)
+      ? { pack: search.pack }
+      : {},
   loader: async (): Promise<ResolvedProject[]> => {
     try {
       return await getProjectDirectory();
@@ -40,7 +43,10 @@ export const Route = createFileRoute("/grocery")({
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [
-      breadcrumbScript([{ name: "Products", path: "/#tools" }, { name: "SkyCo Grocery Packs", path: "/grocery" }]),
+      breadcrumbScript([
+        { name: "Products", path: "/#tools" },
+        { name: "SkyCo Grocery Packs", path: "/grocery" },
+      ]),
       productAppScript("SkyCo Grocery Packs", "/grocery", DESCRIPTION, "LifestyleApplication"),
     ],
   }),
@@ -52,7 +58,21 @@ function GroceryPage() {
     <ProductPage
       slug="grocery-packs"
       directory={Route.useLoaderData()}
-      experience={<><GroceryPackPreview initialPack={Route.useSearch().pack} /><section className="mt-8" aria-labelledby="how-it-works"><h2 id="how-it-works" className="text-xl font-bold text-foreground">How it works</h2><ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted-foreground"><li>Choose a sample pack and household size.</li><li>Tick items off as you shop.</li><li>Print or share the list when you need it.</li></ol></section></>}
+      experience={
+        <>
+          <GroceryPackPreview initialPack={Route.useSearch().pack} />
+          <section className="mt-8" aria-labelledby="how-it-works">
+            <h2 id="how-it-works" className="text-xl font-bold text-foreground">
+              How it works
+            </h2>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
+              <li>Choose a sample pack and household size.</li>
+              <li>Tick items off as you shop.</li>
+              <li>Print or share the list when you need it.</li>
+            </ol>
+          </section>
+        </>
+      }
       experienceTitle="Choose a sample pack and read the sorted list"
       intro="Choose and print a sample shopping list for two or four people."
       headline="Choose one of my sample packs and the shopping is grouped by store section, with quantities for two or four. Print it or read it at the shelf."

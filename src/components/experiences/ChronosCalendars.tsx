@@ -90,7 +90,16 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             try {
               if (s.system === "nepali")
                 return `${s.label}: ${formatCalendar("nepali", new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12))}`;
-              return `${s.label}: ${new Intl.DateTimeFormat(`${s.locale}-u-ca-${s.calendar}`, { day: "numeric", month: "long", year: "numeric", era: s.calendar === "gregory" ? undefined : "short", timeZone: "UTC" }).format(date)}`;
+              const reading = new Intl.DateTimeFormat(s.locale + "-u-ca-" + s.calendar, {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                era: s.calendar === "gregory" ? undefined : "short",
+                timeZone: "UTC",
+              })
+                .format(date)
+                .replace(/\bSaka\b/, "Śaka");
+              return `${s.label}: ${reading}`;
             } catch {
               return `${s.label}: Not available in this browser`;
             }
@@ -148,7 +157,9 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
                 year: "numeric",
                 era: s.calendar === "gregory" ? undefined : "short",
                 timeZone: "UTC",
-              }).format(date);
+              })
+                .format(date)
+                .replace(/\bSaka\b/, "Śaka");
       } catch {
         /* keep the fallback text */
       }
@@ -300,8 +311,9 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
       </div>
       <p id="calendar-help" className="mt-1 text-xs text-muted-foreground">
         Hijri uses the Umm al-Qura arithmetic method, so a local moon sighting can move a date by
-        one day.         Dashain, Tihar, Shivaratri and other Nepali lunar festivals are computed from the
-        tithi at sunrise in Kathmandu, so a local panchang can differ by a day. {chronosBoundaryNote}
+        one day. Dashain, Tihar, Shivaratri and other Nepali lunar festivals are computed from the
+        tithi at sunrise in Kathmandu, so a local panchang can differ by a day.{" "}
+        {chronosBoundaryNote}
       </p>
       <p className="mt-2 text-xs text-muted-foreground">{chronosPageMemoryNote}</p>
 
@@ -309,26 +321,26 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
         {dateIsValid ? `Readings updated for ${weekday}, ${value}` : "Choose a valid date."}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        disabled={!dateIsValid}
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(
-              rows.map((r) => `${r.label}: ${r.text}`).join("\n"),
-            );
-            setCopyStatus("Copied");
-          } catch {
-            setCopyStatus("Copy unavailable. Select the readings to copy them.");
-          }
-        }}
-        className="min-h-11 rounded-full border border-border px-4 text-sm text-sky-deep focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        Copy readings
-      </button>
-      <span role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        {copyStatus}
-      </span>
+        <button
+          type="button"
+          disabled={!dateIsValid}
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(
+                rows.map((r) => `${r.label}: ${r.text}`).join("\n"),
+              );
+              setCopyStatus("Copied");
+            } catch {
+              setCopyStatus("Copy unavailable. Select the readings to copy them.");
+            }
+          }}
+          className="min-h-11 rounded-full border border-border px-4 text-sm text-sky-deep focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Copy readings
+        </button>
+        <span role="status" aria-live="polite" className="text-sm text-muted-foreground">
+          {copyStatus}
+        </span>
       </div>
       <dl
         className="mt-3 grid gap-3 sm:grid-cols-2"
@@ -339,7 +351,10 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             <dt className="text-[11px] font-bold uppercase tracking-wider text-sky-deep">
               {r.label}
             </dt>
-            <dd className="mt-0.5 break-words text-sm font-semibold tabular-nums text-foreground" suppressHydrationWarning>
+            <dd
+              className="mt-0.5 break-words text-sm font-semibold tabular-nums text-foreground"
+              suppressHydrationWarning
+            >
               {r.text}
               {hydrated && r.native && (
                 <span

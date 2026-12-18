@@ -17,7 +17,9 @@ const currenSeeStore = read("./currensee-store.ts");
 const groceryPreview = read("../components/experiences/GroceryPackPreview.tsx");
 const rateApiRoute = read("../routes/api/v1/rates.ts");
 const flutterPubspec = read("../../apps/skyco_app/pubspec.yaml");
-const flutterPersistence = read("../../apps/skyco_app/lib/services/persistence/local_persistence.dart");
+const flutterPersistence = read(
+  "../../apps/skyco_app/lib/services/persistence/local_persistence.dart",
+);
 
 test("privacy coverage follows all five shipped registry products", () => {
   const coverage =
@@ -119,7 +121,12 @@ test("Chronos and Finance Friend URL and page-memory boundaries stay documented"
 });
 
 test("third-party providers and unverified hosting retention remain disclosed", () => {
-  for (const provider of ["Frankfurter", "CoinGecko", "Nepal Rastra Bank", "Our hosting and development providers"]) {
+  for (const provider of [
+    "Frankfurter",
+    "CoinGecko",
+    "Nepal Rastra Bank",
+    "Our hosting and development providers",
+  ]) {
     assert.ok(privacy.includes(provider), "Missing provider disclosure: " + provider);
   }
 

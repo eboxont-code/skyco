@@ -19,7 +19,7 @@ const CALENDAR_SYSTEMS = [
   "Indian Saka",
 ];
 
-const chronosBlock = projectsSource.match(/slug: "chronos",[\s\S]*?\n  },/)?.[0];
+const chronosBlock = projectsSource.match(/slug: "chronos",[\s\S]*?\n\s+\},/)?.[0];
 
 test("Chronos registry describes all seven supported calendar systems", () => {
   assert.ok(chronosBlock, "Chronos must remain in the product registry");

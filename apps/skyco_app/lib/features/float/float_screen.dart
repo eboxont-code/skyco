@@ -7,7 +7,7 @@ class FloatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const ProductPlaceholderScreen(
-        productName: 'Float',
-        singleJob: 'Plan income, bills and instalments across a selected period.',
-      );
+    productName: 'Float',
+    singleJob: 'Plan income, bills and instalments across a selected period.',
+  );
 }

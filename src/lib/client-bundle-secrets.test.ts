@@ -6,7 +6,13 @@ import { join } from "node:path";
 // Scans the built browser bundle (dist/client) for server-only key names.
 // Run after `bun run build`; skipped when no build output exists.
 const CLIENT_DIR = join(process.cwd(), "dist", "client");
-const FORBIDDEN = ["SUPABASE_SERVICE_ROLE_KEY", "service_role", "COINGECKO_API_KEY", "FRANKFURTER_API_KEY", "NRB_API_KEY"];
+const FORBIDDEN = [
+  "SUPABASE_SERVICE_ROLE_KEY",
+  "service_role",
+  "COINGECKO_API_KEY",
+  "FRANKFURTER_API_KEY",
+  "NRB_API_KEY",
+];
 // The client library checks the "sb_secret_" prefix as a literal, so only flag an actual key value.
 const SECRET_VALUE = /sb_secret_[A-Za-z0-9_-]{10,}/;
 

@@ -32,9 +32,7 @@ function findJsxElement(name: string): ts.JsxElement | undefined {
 function getAttributeExpression(element: ts.JsxOpeningLikeElement, name: string): string {
   const attribute = element.attributes.properties.find(
     (property): property is ts.JsxAttribute =>
-      ts.isJsxAttribute(property) &&
-      ts.isIdentifier(property.name) &&
-      property.name.text === name,
+      ts.isJsxAttribute(property) && ts.isIdentifier(property.name) && property.name.text === name,
   );
   const initializer = attribute?.initializer;
   return initializer && ts.isJsxExpression(initializer)

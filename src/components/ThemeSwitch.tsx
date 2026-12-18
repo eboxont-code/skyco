@@ -1,6 +1,12 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { THEME_MODES, applyTheme, readStoredTheme, writeStoredTheme, type ThemeMode } from "@/lib/theme";
+import {
+  THEME_MODES,
+  applyTheme,
+  readStoredTheme,
+  writeStoredTheme,
+  type ThemeMode,
+} from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const labels: Record<ThemeMode, string> = {
@@ -97,7 +103,9 @@ export function ThemeSwitch({ className }: { className?: string }) {
               onClick={() => choose(option)}
               className={cn(
                 "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                selected ? "bg-sky-deep text-primary-foreground" : "text-foreground hover:bg-section-tint",
+                selected
+                  ? "bg-sky-deep text-primary-foreground"
+                  : "text-foreground hover:bg-section-tint",
               )}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />

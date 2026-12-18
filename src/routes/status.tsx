@@ -27,16 +27,29 @@ export const Route = createFileRoute("/status")({
       { property: "og:title", content: "SkyCo product status: published and planned tools" },
       {
         property: "og:description",
-        content: "See which SkyCo tools have a published route and which are planned. Published status is not continuous uptime monitoring.",
+        content:
+          "See which SkyCo tools have a published route and which are planned. Published status is not continuous uptime monitoring.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skyco.online/status" },
       ...shareMeta("status", "SkyCo Status page share card"),
       { name: "twitter:title", content: "SkyCo product status: published and planned tools" },
-      { name: "twitter:description", content: "See which SkyCo tools have a published route and which are planned. Published status is not continuous uptime monitoring." },
+      {
+        name: "twitter:description",
+        content:
+          "See which SkyCo tools have a published route and which are planned. Published status is not continuous uptime monitoring.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/status" }],
-    scripts: [breadcrumbScript([{ name: "Status", path: "/status" }]), pageScript("WebPage", "SkyCo Status", "/status", "Published and planned SkyCo product routes; published status is not continuous uptime monitoring.")],
+    scripts: [
+      breadcrumbScript([{ name: "Status", path: "/status" }]),
+      pageScript(
+        "WebPage",
+        "SkyCo Status",
+        "/status",
+        "Published and planned SkyCo product routes; published status is not continuous uptime monitoring.",
+      ),
+    ],
   }),
   component: StatusPage,
 });
@@ -53,10 +66,16 @@ function StatusPage() {
       intro="This page shows which products have a published route on the SkyCo hub and which are still planned. Published status is not a continuous uptime check."
       wide
     >
-      {changelog[0] && <p className="mb-4 text-sm text-muted-foreground">Last updated <time dateTime={changelog[0].date}>{formatDate(changelog[0].date)}</time></p>}
+      {changelog[0] && (
+        <p className="mb-4 text-sm text-muted-foreground">
+          Last updated <time dateTime={changelog[0].date}>{formatDate(changelog[0].date)}</time>
+        </p>
+      )}
       <div
         className={`rounded-2xl border p-5 ${
-          hasPublishedProducts ? "border-sky-bright/30 bg-sky-ice/50" : "border-destructive/30 bg-destructive/5"
+          hasPublishedProducts
+            ? "border-sky-bright/30 bg-sky-ice/50"
+            : "border-destructive/30 bg-destructive/5"
         }`}
       >
         <p className="text-sm font-bold text-foreground">
@@ -80,7 +99,13 @@ function StatusPage() {
                 <StatusBadge tone="published" />
               </div>
               <p className="mt-1.5 text-sm text-muted-foreground">{project.tagline}</p>
-              <p className="mt-1 text-sm text-muted-foreground">Data sources: {project.dataSources?.length ? project.dataSources.join(" and ") : "None, runs in your browser"}.</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Data sources:{" "}
+                {project.dataSources?.length
+                  ? project.dataSources.join(" and ")
+                  : "None, runs in your browser"}
+                .
+              </p>
             </div>
 
             {project.path && (
@@ -129,7 +154,13 @@ function StatusPage() {
           </p>
           <h2>What each product depends on</h2>
           <ul>
-            {live.map(p => <li key={p.slug}>{p.name}: {p.dataSources?.length ? p.dataSources.join(" and ") : "None, runs in your browser"}.</li>)}
+            {live.map((p) => (
+              <li key={p.slug}>
+                {p.name}:{" "}
+                {p.dataSources?.length ? p.dataSources.join(" and ") : "None, runs in your browser"}
+                .
+              </li>
+            ))}
           </ul>
           <p>I do not publish uptime percentages because I do not run continuous monitoring.</p>
           <h2>Seeing something this page does not?</h2>
@@ -153,7 +184,9 @@ function RateCheck() {
     setMessage("Checking USD to EUR...");
     try {
       const result = await getRate({ data: { from: "USD", to: "EUR" } });
-      setMessage(`Rates are answering: 1 USD = ${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 4 }).format(result.rate)} EUR from ${result.source}, reference date ${result.asOf}.`);
+      setMessage(
+        `Rates are answering: 1 USD = ${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 4 }).format(result.rate)} EUR from ${result.source}, reference date ${result.asOf}.`,
+      );
     } catch {
       setMessage("The rate check did not get an answer just now. Try again in a minute.");
     } finally {
@@ -162,8 +195,23 @@ function RateCheck() {
   };
   return (
     <div className="mt-6 rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6">
-      <button type="button" onClick={check} disabled={busy} aria-describedby="rate-check-status" className="min-h-11 rounded-full bg-sky-deep px-5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60">Check rates now</button>
-      <p role="status" id="rate-check-status" aria-live="polite" className="mt-3 text-sm text-muted-foreground">{message}</p>
+      <button
+        type="button"
+        onClick={check}
+        disabled={busy}
+        aria-describedby="rate-check-status"
+        className="min-h-11 rounded-full bg-sky-deep px-5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+      >
+        Check rates now
+      </button>
+      <p
+        role="status"
+        id="rate-check-status"
+        aria-live="polite"
+        className="mt-3 text-sm text-muted-foreground"
+      >
+        {message}
+      </p>
     </div>
   );
 }

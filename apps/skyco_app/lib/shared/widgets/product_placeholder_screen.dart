@@ -20,7 +20,10 @@ class ProductPlaceholderScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(BrandTokens.spaceLarge),
           children: [
-            Text(productName, style: Theme.of(context).textTheme.headlineMedium),
+            Text(
+              productName,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
             const SizedBox(height: BrandTokens.spaceSmall),
             Text(singleJob, style: Theme.of(context).textTheme.bodyLarge),
             const SizedBox(height: BrandTokens.spaceLarge),

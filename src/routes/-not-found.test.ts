@@ -3,16 +3,13 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const rootSource = readFileSync(new URL("./__root.tsx", import.meta.url), "utf8");
-const projectsSource = readFileSync(
-  new URL("../lib/projects.ts", import.meta.url),
-  "utf8",
-);
+const projectsSource = readFileSync(new URL("../lib/projects.ts", import.meta.url), "utf8");
 const notFoundSource = rootSource.match(
   /function NotFoundComponent\(\) \{([\s\S]*?)\n\}\n\nfunction ErrorComponent/,
 )?.[1];
 
 function getRegistryEntry(registry: string, slug: string): string {
-  const start = registry.indexOf("slug: \"" + slug + "\",");
+  const start = registry.indexOf('slug: "' + slug + '",');
   assert.notEqual(start, -1, "expected " + slug + " in the product registry");
   const end = registry.indexOf("\n  },", start);
   assert.notEqual(end, -1, "expected " + slug + " registry entry to close");
@@ -21,10 +18,7 @@ function getRegistryEntry(registry: string, slug: string): string {
 
 test("404 recovery links are generated from the live product registry", () => {
   assert.ok(notFoundSource, "expected the root 404 component");
-  assert.match(
-    rootSource,
-    /import \{ liveProjects \} from "\.\.\/lib\/projects";/,
-  );
+  assert.match(rootSource, /import \{ liveProjects \} from "\.\.\/lib\/projects";/);
   assert.match(notFoundSource, /\{liveProjects\.map\(\(project\) => \(/);
   assert.match(notFoundSource, /key=\{project\.slug\}/);
   assert.match(notFoundSource, /to=\{project\.path \?\? "\/"\}/);
@@ -40,9 +34,7 @@ test("the registry exposes five live routes and excludes planned products", () =
   )?.[1];
   assert.ok(registry, "expected the shared project registry");
 
-  const shippedPaths = [...registry.matchAll(/^\s+path: "(\/[^"]+)",$/gm)].map(
-    ([, path]) => path,
-  );
+  const shippedPaths = [...registry.matchAll(/^\s+path: "(\/[^"]+)",$/gm)].map(([, path]) => path);
   assert.deepEqual(shippedPaths, [
     "/currensee",
     "/chronos",

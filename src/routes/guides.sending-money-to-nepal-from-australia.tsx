@@ -71,8 +71,18 @@ export const Route = createFileRoute("/guides/sending-money-to-nepal-from-austra
           mainEntityOfPage: URL,
           datePublished: DATE_PUBLISHED,
           dateModified: DATE_MODIFIED,
-          author: { "@type": "Organization", name: "SkyCo", url: "https://skyco.online", logo: LOGO },
-          publisher: { "@type": "Organization", name: "SkyCo", url: "https://skyco.online", logo: LOGO },
+          author: {
+            "@type": "Organization",
+            name: "SkyCo",
+            url: "https://skyco.online",
+            logo: LOGO,
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "SkyCo",
+            url: "https://skyco.online",
+            logo: LOGO,
+          },
           image: "https://skyco.online/og/guide-nepal.jpg",
         }),
       },
@@ -98,64 +108,117 @@ function GuidePage() {
   const { directory, audRate } = Route.useLoaderData();
   const worked = audRate ? audRate.rate * 500 : null;
   const fmtNpr = (n: number) =>
-    new Intl.NumberFormat("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+    new Intl.NumberFormat("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
+      n,
+    );
 
   return (
     <PageShell eyebrow="Guide" title="Sending money to Nepal from Australia" directory={directory}>
       <Prose>
-        <p>Last updated <time dateTime={DATE_MODIFIED}>24 October 2026</time>.</p>
+        <p>
+          Last updated <time dateTime={DATE_MODIFIED}>24 October 2026</time>.
+        </p>
         <section>
           <h2>Compare the rupees received, not the fee alone</h2>
-          <p>A low or zero fee can hide a weaker exchange rate. Ask each service how many Nepalese rupees will arrive for the same amount of Australian dollars, and compare that final number.</p>
+          <p>
+            A low or zero fee can hide a weaker exchange rate. Ask each service how many Nepalese
+            rupees will arrive for the same amount of Australian dollars, and compare that final
+            number.
+          </p>
         </section>
         <section>
           <h2>Check the offered rate against today's reference rate</h2>
-          <p>Look up today's reference rate on <Link to="/currensee/$pair" params={{ pair: "aud-to-npr" }}>AUD to NPR</Link> before you send. This is the midpoint of Nepal Rastra Bank's published buy and sell rates, adjusted for the currency unit, not a transfer quote. The difference from a provider's quote does not show its profit or the full cost by itself. The <Link to="/currensee/rates">full list of NPR rates today</Link> shows the published buy, sell and midpoint values.</p>
+          <p>
+            Look up today's reference rate on{" "}
+            <Link to="/currensee/$pair" params={{ pair: "aud-to-npr" }}>
+              AUD to NPR
+            </Link>{" "}
+            before you send. This is the midpoint of Nepal Rastra Bank's published buy and sell
+            rates, adjusted for the currency unit, not a transfer quote. The difference from a
+            provider's quote does not show its profit or the full cost by itself. The{" "}
+            <Link to="/currensee/rates">full list of NPR rates today</Link> shows the published buy,
+            sell and midpoint values.
+          </p>
         </section>
         <section>
           <h2>Ways the money can arrive</h2>
           <ul>
-            <li><strong>Bank deposit.</strong> The money lands in the recipient's Nepali bank account. The recipient needs an account and you need the account name, number and branch exactly as the bank holds them.</li>
-            <li><strong>Cash pickup.</strong> The recipient collects cash from an agent location. They need a valid ID and the transfer reference number, and pickup points keep their own hours.</li>
-            <li><strong>Mobile wallet.</strong> The money arrives in a wallet on the recipient's phone. The recipient needs a wallet registered to their mobile number.</li>
+            <li>
+              <strong>Bank deposit.</strong> The money lands in the recipient's Nepali bank account.
+              The recipient needs an account and you need the account name, number and branch
+              exactly as the bank holds them.
+            </li>
+            <li>
+              <strong>Cash pickup.</strong> The recipient collects cash from an agent location. They
+              need a valid ID and the transfer reference number, and pickup points keep their own
+              hours.
+            </li>
+            <li>
+              <strong>Mobile wallet.</strong> The money arrives in a wallet on the recipient's
+              phone. The recipient needs a wallet registered to their mobile number.
+            </li>
           </ul>
         </section>
         <section>
           <h2>How long it usually takes</h2>
-          <p>It depends on the service, the delivery method and the checks involved. Identity verification, weekends and bank holidays in either country can all add time. Ask the service for its estimate before you pay rather than relying on a general promise, and keep the reference number until the money has arrived.</p>
+          <p>
+            It depends on the service, the delivery method and the checks involved. Identity
+            verification, weekends and bank holidays in either country can all add time. Ask the
+            service for its estimate before you pay rather than relying on a general promise, and
+            keep the reference number until the money has arrived.
+          </p>
         </section>
         <section>
           <h2>A worked example</h2>
           {audRate && worked !== null ? (
             <p>
-              At the Nepal Rastra Bank reference rate for <time dateTime={audRate.asOf}>{audRate.asOf}</time>,
-              1 AUD is about {fmtNpr(audRate.rate)} NPR, so 500 AUD works out to about {fmtNpr(worked)} NPR
-              before any fees or margins. The amount that actually arrives will usually be lower once the
+              At the Nepal Rastra Bank reference rate for{" "}
+              <time dateTime={audRate.asOf}>{audRate.asOf}</time>, 1 AUD is about{" "}
+              {fmtNpr(audRate.rate)} NPR, so 500 AUD works out to about {fmtNpr(worked)} NPR before
+              any fees or margins. The amount that actually arrives will usually be lower once the
               service applies its own rate and charges.
             </p>
           ) : (
             <p>
-              Today's reference rate is not available here right now. Check the current figure on the{" "}
-              <Link to="/currensee/$pair" params={{ pair: "aud-to-npr" }}>AUD to NPR page</Link> and multiply
-              it by the amount you plan to send to see the reference value before fees and margins.
+              Today's reference rate is not available here right now. Check the current figure on
+              the{" "}
+              <Link to="/currensee/$pair" params={{ pair: "aud-to-npr" }}>
+                AUD to NPR page
+              </Link>{" "}
+              and multiply it by the amount you plan to send to see the reference value before fees
+              and margins.
             </p>
           )}
         </section>
         <section>
           <h2>Ask what both ends charge and how the money arrives</h2>
-          <p>Some services charge when you send and the receiving bank or agent may charge again. Ask how the money is received: a bank deposit, cash pickup or a mobile wallet. Each can come with different costs and limits.</p>
+          <p>
+            Some services charge when you send and the receiving bank or agent may charge again. Ask
+            how the money is received: a bank deposit, cash pickup or a mobile wallet. Each can come
+            with different costs and limits.
+          </p>
         </section>
         <section>
           <h2>Get the recipient's details exactly right</h2>
-          <p>Use the recipient's name and account details exactly as their bank holds them. A small spelling difference can delay the transfer or send it back.</p>
+          <p>
+            Use the recipient's name and account details exactly as their bank holds them. A small
+            spelling difference can delay the transfer or send it back.
+          </p>
         </section>
         <section>
           <h2>Expect identity checks and keep your receipts</h2>
-          <p>Licensed services are required to verify who you are, so have your ID ready. Keep every receipt and reference number until the money has arrived.</p>
+          <p>
+            Licensed services are required to verify who you are, so have your ID ready. Keep every
+            receipt and reference number until the money has arrived.
+          </p>
         </section>
         <section>
           <h2>Compare quotes on the same basis</h2>
-          <p>Use the same total AUD payment, delivery method and quote time. Confirm the final NPR received, any receiving charges and the expected arrival date before accepting. Check the reference date too: a daily bank reference can lag the current market.</p>
+          <p>
+            Use the same total AUD payment, delivery method and quote time. Confirm the final NPR
+            received, any receiving charges and the expected arrival date before accepting. Check
+            the reference date too: a daily bank reference can lag the current market.
+          </p>
         </section>
         <section aria-labelledby="guide-questions">
           <h2 id="guide-questions">Questions</h2>

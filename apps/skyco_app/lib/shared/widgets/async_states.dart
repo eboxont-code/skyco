@@ -9,15 +9,15 @@ class LoadingState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: BrandTokens.spaceMedium),
-            Text(message, textAlign: TextAlign.center),
-          ],
-        ),
-      );
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const CircularProgressIndicator(),
+        const SizedBox(height: BrandTokens.spaceMedium),
+        Text(message, textAlign: TextAlign.center),
+      ],
+    ),
+  );
 }
 
 class EmptyState extends StatelessWidget {
@@ -27,11 +27,11 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(BrandTokens.spaceLarge),
-          child: Text(message, textAlign: TextAlign.center),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(BrandTokens.spaceLarge),
+      child: Text(message, textAlign: TextAlign.center),
+    ),
+  );
 }
 
 class OfflineState extends StatelessWidget {
@@ -42,10 +42,10 @@ class OfflineState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _MessageWithRetry(
-        icon: Icons.cloud_off_outlined,
-        message: message,
-        onRetry: onRetry,
-      );
+    icon: Icons.cloud_off_outlined,
+    message: message,
+    onRetry: onRetry,
+  );
 }
 
 class ErrorState extends StatelessWidget {
@@ -56,10 +56,10 @@ class ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _MessageWithRetry(
-        icon: Icons.error_outline,
-        message: message,
-        onRetry: onRetry,
-      );
+    icon: Icons.error_outline,
+    message: message,
+    onRetry: onRetry,
+  );
 }
 
 class RetryButton extends StatelessWidget {
@@ -69,17 +69,24 @@ class RetryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilledButton.icon(
-        onPressed: onPressed,
-        icon: const Icon(Icons.refresh),
-        label: const Text('Try again'),
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(BrandTokens.minimumTapTarget, BrandTokens.minimumTapTarget),
-        ),
-      );
+    onPressed: onPressed,
+    icon: const Icon(Icons.refresh),
+    label: const Text('Try again'),
+    style: FilledButton.styleFrom(
+      minimumSize: const Size(
+        BrandTokens.minimumTapTarget,
+        BrandTokens.minimumTapTarget,
+      ),
+    ),
+  );
 }
 
 class _MessageWithRetry extends StatelessWidget {
-  const _MessageWithRetry({required this.icon, required this.message, this.onRetry});
+  const _MessageWithRetry({
+    required this.icon,
+    required this.message,
+    this.onRetry,
+  });
 
   final IconData icon;
   final String message;
@@ -87,20 +94,20 @@ class _MessageWithRetry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(BrandTokens.spaceLarge),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon),
-              const SizedBox(height: BrandTokens.spaceMedium),
-              Text(message, textAlign: TextAlign.center),
-              if (onRetry != null) ...[
-                const SizedBox(height: BrandTokens.spaceMedium),
-                RetryButton(onPressed: onRetry!),
-              ],
-            ],
-          ),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(BrandTokens.spaceLarge),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon),
+          const SizedBox(height: BrandTokens.spaceMedium),
+          Text(message, textAlign: TextAlign.center),
+          if (onRetry != null) ...[
+            const SizedBox(height: BrandTokens.spaceMedium),
+            RetryButton(onPressed: onRetry!),
+          ],
+        ],
+      ),
+    ),
+  );
 }

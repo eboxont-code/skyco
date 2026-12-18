@@ -14,20 +14,40 @@ void main() {
   });
 
   test('missing rate is unavailable, never a number', () {
-    final c = convert(from: 'USD', to: 'NPR', amount: 10, rate: null, stale: false);
+    final c = convert(
+      from: 'USD',
+      to: 'NPR',
+      amount: 10,
+      rate: null,
+      stale: false,
+    );
     expect(c.result, isNull);
     expect(c.state, RateState.unavailable);
   });
 
   test('provider error without cached rate', () {
-    final c = convert(from: 'USD', to: 'EUR', amount: 1, rate: null, stale: false, providerError: true);
+    final c = convert(
+      from: 'USD',
+      to: 'EUR',
+      amount: 1,
+      rate: null,
+      stale: false,
+      providerError: true,
+    );
     expect(c.state, RateState.providerError);
   });
 
   test('stale rate keeps its labels', () {
     final c = convert(
-        from: 'USD', to: 'EUR', amount: 2, rate: 0.5, stale: true,
-        source: 'Frankfurter', referenceDate: '2026-11-18', fetchedAt: '2026-11-18T10:00:00Z');
+      from: 'USD',
+      to: 'EUR',
+      amount: 2,
+      rate: 0.5,
+      stale: true,
+      source: 'Frankfurter',
+      referenceDate: '2026-11-18',
+      fetchedAt: '2026-11-18T10:00:00Z',
+    );
     expect(c.result, 1);
     expect(c.state, RateState.stale);
     expect(c.referenceDate, '2026-11-18');

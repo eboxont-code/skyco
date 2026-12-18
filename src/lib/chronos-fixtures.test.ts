@@ -8,9 +8,15 @@ const file = componentSource("../components/experiences/ChronosCalendars.tsx");
 const rows = hookCallbacks(file, "useMemo")[0];
 if (!rows) throw new Error("Chronos reading callback missing");
 export function chronosReading(date: string) {
-  return evaluate<unknown[]>(`${declaration(file, "SYSTEMS")} return (${rows})();`, { readingDate: date, formatCalendar, nativeCalendarLabel });
+  return evaluate<unknown[]>(`${declaration(file, "SYSTEMS")} return (${rows})();`, {
+    readingDate: date,
+    formatCalendar,
+    nativeCalendarLabel,
+  });
 }
-const fixtures = JSON.parse(readFileSync(new URL("./__fixtures__/chronos/readings.json", import.meta.url), "utf8")) as {
+const fixtures = JSON.parse(
+  readFileSync(new URL("./__fixtures__/chronos/readings.json", import.meta.url), "utf8"),
+) as {
   cases: { date: string; reason: string; readings: unknown[] }[];
   boundaries: { instant: string; selectedDate: string; zone: string; localDay: string }[];
 };
@@ -18,8 +24,16 @@ const fixtures = JSON.parse(readFileSync(new URL("./__fixtures__/chronos/reading
 test("Chronos golden records contain at least twelve dates and all seven readings", () => {
   assert.ok(fixtures.cases.length >= 12);
   for (const fixture of fixtures.cases) {
-    const labels = (fixture.readings as { label: string }[]).map(row => row.label);
-    assert.deepEqual(labels, ["Gregorian", "Nepali (Bikram Sambat)", "Hijri", "Hebrew", "Chinese", "Persian", "Indian Saka"]);
+    const labels = (fixture.readings as { label: string }[]).map((row) => row.label);
+    assert.deepEqual(labels, [
+      "Gregorian",
+      "Nepali (Bikram Sambat)",
+      "Hijri",
+      "Hebrew",
+      "Chinese",
+      "Persian",
+      "Indian Saka",
+    ]);
   }
 });
 for (const fixture of fixtures.cases) {
@@ -33,11 +47,19 @@ for (const boundary of fixtures.boundaries) {
     try {
       process.env.TZ = boundary.zone;
       const instant = new Date(boundary.instant);
-      const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: boundary.zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(instant);
+      const localDay = new Intl.DateTimeFormat("en-CA", {
+        timeZone: boundary.zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(instant);
       assert.equal(localDay, boundary.localDay);
-      const golden = fixtures.cases.find(row => row.date === boundary.selectedDate);
+      const golden = fixtures.cases.find((row) => row.date === boundary.selectedDate);
       assert.ok(golden);
-      assert.deepEqual(JSON.parse(JSON.stringify(chronosReading(boundary.selectedDate))), golden.readings);
+      assert.deepEqual(
+        JSON.parse(JSON.stringify(chronosReading(boundary.selectedDate))),
+        golden.readings,
+      );
     } finally {
       if (previous === undefined) delete process.env.TZ;
       else process.env.TZ = previous;

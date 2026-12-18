@@ -6,9 +6,7 @@ import { buildLlmsContent, resolveLlmsDirectory } from "./llms-content.ts";
 
 test("the generated Projects section lists all five shipped products at first-party paths", () => {
   const body = buildLlmsContent(fallbackDirectory, companyLinks, legalLinks);
-  const projects = body
-    .split("## Projects\n\n")[1]
-    ?.split("\n## Planned — not live yet")[0];
+  const projects = body.split("## Projects\n\n")[1]?.split("\n## Planned — not live yet")[0];
 
   assert.match(body, /5 products are live today\./);
   assert.ok(projects);
@@ -31,9 +29,7 @@ test("planned products appear only in the planned section and never receive live
   for (const project of fallbackDirectory.filter((entry) => !entry.live)) {
     assert.ok(planned.includes(`- ${project.name}: ${project.description}`));
     assert.ok(
-      !body.includes(
-        `${project.name}: ${project.job ?? project.tagline} https://skyco.online`,
-      ),
+      !body.includes(`${project.name}: ${project.job ?? project.tagline} https://skyco.online`),
     );
   }
   assert.doesNotMatch(body, /https:\/\/skyco\.online\/(budget|notes)(?:\s|$)/);
@@ -44,9 +40,7 @@ test("the generated document retains every shared company and legal navigation l
 
   for (const page of [...companyLinks, ...legalLinks]) {
     const description = page.description ?? `${page.label} information for SkyCo.`;
-    assert.ok(
-      body.includes(`- [${page.label}](https://skyco.online${page.to}): ${description}`),
-    );
+    assert.ok(body.includes(`- [${page.label}](https://skyco.online${page.to}): ${description}`));
   }
 });
 
@@ -59,12 +53,9 @@ test("the planned section is omitted when every supplied product is live", () =>
 });
 
 test("the static registry is used when project discovery fails", async () => {
-  const resolved = await resolveLlmsDirectory(
-    () => {
-      throw new Error("discovery unavailable");
-    },
-    fallbackDirectory,
-  );
+  const resolved = await resolveLlmsDirectory(() => {
+    throw new Error("discovery unavailable");
+  }, fallbackDirectory);
 
   assert.strictEqual(resolved, fallbackDirectory);
   assert.match(buildLlmsContent(resolved, [], []), /5 products are live today\./);
@@ -76,7 +67,6 @@ test("a successful discovery snapshot is preferred over the static fallback", as
 
   assert.strictEqual(resolved, discovered);
 });
-
 
 test("the Status link describes published routes without promising uptime monitoring", () => {
   const status = companyLinks.find((page) => page.to === "/status");

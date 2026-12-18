@@ -69,7 +69,12 @@ const NEPALI_FIXED: Record<string, string> = {
 };
 
 // Nepali festivals that follow the lunar month: BS month, paksha and tithi.
-const NEPALI_LUNAR: { month: number; paksha: "shukla" | "krishna"; tithi: number; label: string }[] = [
+const NEPALI_LUNAR: {
+  month: number;
+  paksha: "shukla" | "krishna";
+  tithi: number;
+  label: string;
+}[] = [
   { month: 1, paksha: "shukla", tithi: 15, label: "Buddha Jayanti" },
   { month: 4, paksha: "shukla", tithi: 15, label: "Janai Purnima / Rakshya Bandhan" },
   { month: 5, paksha: "krishna", tithi: 8, label: "Krishna Janmashtami" },
@@ -148,7 +153,7 @@ function lunarLongitude(jd: number): number {
 function elongationAtSunrise(day: Date): number {
   // Sunrise in Nepal is roughly 06:00 NPT = 00:15 UTC.
   const jd = julianDay(new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate(), 0, 15)));
-  return ((lunarLongitude(jd) - solarLongitude(jd)) % 360 + 360) % 360;
+  return (((lunarLongitude(jd) - solarLongitude(jd)) % 360) + 360) % 360;
 }
 
 export function tithiAtSunrise(day: Date): { paksha: "shukla" | "krishna"; tithi: number } {
@@ -198,7 +203,8 @@ export function observancesForMonth(system: CalendarSystem, anchor: Date): Obser
     } else if (system === "hijri") {
       const [, hm, hd] = gregorianToHijri(y, m, d);
       const label = HIJRI_FIXED[`${hm}-${hd}`];
-      if (label) out.push({ date: day, label, note: "Local moon sighting may shift this by a day." });
+      if (label)
+        out.push({ date: day, label, note: "Local moon sighting may shift this by a day." });
     } else if (system === "persian") {
       const [, jm, jd] = gregorianToJalali(y, m, d);
       const label = PERSIAN_FIXED[`${jm}-${jd}`];

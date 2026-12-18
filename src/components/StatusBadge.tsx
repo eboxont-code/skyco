@@ -1,6 +1,14 @@
 import { cn } from "@/lib/utils";
 
-export const statusTones = ["published", "planned", "live", "stale", "warning", "error", "unavailable"] as const;
+export const statusTones = [
+  "published",
+  "planned",
+  "live",
+  "stale",
+  "warning",
+  "error",
+  "unavailable",
+] as const;
 
 export type StatusTone = (typeof statusTones)[number];
 

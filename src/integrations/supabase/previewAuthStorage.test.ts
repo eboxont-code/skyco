@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { test } from "node:test";
 import { brokeredPreviewStorage } from "./previewAuthStorage.ts";
 
 const PROJECT_ID = "123e4567-e89b-12d3-a456-426614174000";
@@ -127,79 +127,69 @@ test("does not derive a project id from a user-controlled preview hostname", () 
   }
 });
 
-test(
-  "accepts a session reply only from the trusted editor origin with the matching request id",
-  async () => {
-    const env = installEnvironment({
-      hostname: `project--${PROJECT_ID}.lovableproject.com`,
-      ancestorOrigin: "https://untrusted.example",
-      onPostMessage: (message, _targetOrigin, dispatch) => {
-        const requestId = String(message.requestId);
-        queueMicrotask(() => {
-          dispatch("https://untrusted.example", reply(requestId, "untrusted-session"));
-          dispatch("https://lovable.dev", reply("different-request", "stale-session"));
-          dispatch("https://lovable.dev", reply(requestId, "trusted-session"));
-        });
-      },
-    });
-    try {
-      const storage = brokeredPreviewStorage();
-      assert.ok(storage);
-      assert.equal(await storage.getItem(KEY), "trusted-session");
-      assert.equal(env.posted.length, 1);
-      assert.equal(env.posted[0].targetOrigin, "https://lovable.dev");
-      assert.equal(env.posted[0].message.projectId, PROJECT_ID);
-      assert.equal(env.values.get(KEY), "trusted-session");
-    } finally {
-      env.restore();
-    }
-  },
-);
-
-test(
-  "falls back to local storage when the editor has no session and clears a logout tombstone",
-  async (t: TestContext) => {
-    await t.test("keeps the local value when the broker has no value", async () => {
-      const env = installEnvironment({
-        hostname: `project--${PROJECT_ID}.lovableproject.com`,
-        initialStorage: { [KEY]: "local-session" },
-        onPostMessage: (message, _targetOrigin, dispatch) => {
-          queueMicrotask(() =>
-            dispatch("https://lovable.dev", reply(String(message.requestId), null, false)),
-          );
-        },
+test("accepts a session reply only from the trusted editor origin with the matching request id", async () => {
+  const env = installEnvironment({
+    hostname: `project--${PROJECT_ID}.lovableproject.com`,
+    ancestorOrigin: "https://untrusted.example",
+    onPostMessage: (message, _targetOrigin, dispatch) => {
+      const requestId = String(message.requestId);
+      queueMicrotask(() => {
+        dispatch("https://untrusted.example", reply(requestId, "untrusted-session"));
+        dispatch("https://lovable.dev", reply("different-request", "stale-session"));
+        dispatch("https://lovable.dev", reply(requestId, "trusted-session"));
       });
-      try {
-        const storage = brokeredPreviewStorage();
-        assert.ok(storage);
-        assert.equal(await storage.getItem(KEY), "local-session");
-        assert.equal(env.values.get(KEY), "local-session");
-      } finally {
-        env.restore();
-      }
-    });
+    },
+  });
+  try {
+    const storage = brokeredPreviewStorage();
+    assert.ok(storage);
+    assert.equal(await storage.getItem(KEY), "trusted-session");
+    assert.equal(env.posted.length, 1);
+    assert.equal(env.posted[0].targetOrigin, "https://lovable.dev");
+    assert.equal(env.posted[0].message.projectId, PROJECT_ID);
+    assert.equal(env.values.get(KEY), "trusted-session");
+  } finally {
+    env.restore();
+  }
+});
 
-    await t.test("removes a stale local token when the broker returns the logout tombstone", async () => {
-      const env = installEnvironment({
-        hostname: `project--${PROJECT_ID}.lovableproject.com`,
-        initialStorage: { [KEY]: "stale-session" },
-        onPostMessage: (message, _targetOrigin, dispatch) => {
-          queueMicrotask(() =>
-            dispatch("https://lovable.dev", reply(String(message.requestId), "")),
-          );
-        },
-      });
-      try {
-        const storage = brokeredPreviewStorage();
-        assert.ok(storage);
-        assert.equal(await storage.getItem(KEY), null);
-        assert.equal(env.values.has(KEY), false);
-      } finally {
-        env.restore();
-      }
-    });
-  },
-);
+test("falls back to local storage when the editor has no session", async () => {
+  const env = installEnvironment({
+    hostname: `project--${PROJECT_ID}.lovableproject.com`,
+    initialStorage: { [KEY]: "local-session" },
+    onPostMessage: (message, _targetOrigin, dispatch) => {
+      queueMicrotask(() =>
+        dispatch("https://lovable.dev", reply(String(message.requestId), null, false)),
+      );
+    },
+  });
+  try {
+    const storage = brokeredPreviewStorage();
+    assert.ok(storage);
+    assert.equal(await storage.getItem(KEY), "local-session");
+    assert.equal(env.values.get(KEY), "local-session");
+  } finally {
+    env.restore();
+  }
+});
+
+test("clears a stale local token when the broker returns the logout tombstone", async () => {
+  const env = installEnvironment({
+    hostname: `project--${PROJECT_ID}.lovableproject.com`,
+    initialStorage: { [KEY]: "stale-session" },
+    onPostMessage: (message, _targetOrigin, dispatch) => {
+      queueMicrotask(() => dispatch("https://lovable.dev", reply(String(message.requestId), "")));
+    },
+  });
+  try {
+    const storage = brokeredPreviewStorage();
+    assert.ok(storage);
+    assert.equal(await storage.getItem(KEY), null);
+    assert.equal(env.values.has(KEY), false);
+  } finally {
+    env.restore();
+  }
+});
 
 test("keeps local writes and sends set/remove requests only to the trusted editor", async () => {
   const env = installEnvironment({

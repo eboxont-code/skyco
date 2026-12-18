@@ -1,5 +1,9 @@
 // Moved from the Float app (src/lib/float.ts). Subscription helpers removed.
-export const AUD = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", minimumFractionDigits: 2 });
+export const AUD = new Intl.NumberFormat("en-AU", {
+  style: "currency",
+  currency: "AUD",
+  minimumFractionDigits: 2,
+});
 
 export function formatAud(amount: number): string {
   return AUD.format(amount);
@@ -27,7 +31,9 @@ export function parseIso(iso: string): Date {
   const date = new Date(0);
   date.setFullYear(y, m - 1, d);
   date.setHours(0, 0, 0, 0);
-  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : new Date(NaN);
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d
+    ? date
+    : new Date(NaN);
 }
 
 function startOfDay(date: Date): Date {
@@ -36,7 +42,11 @@ function startOfDay(date: Date): Date {
 
 export function formatDayShort(iso: string): string {
   const date = parseIso(iso);
-  return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "short" }).format(date) : "Invalid date";
+  return Number.isFinite(date.getTime())
+    ? new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "short" }).format(
+        date,
+      )
+    : "Invalid date";
 }
 
 export function formatRange(start: Date, end: Date): string {
@@ -47,13 +57,24 @@ export function formatRange(start: Date, end: Date): string {
 export type Frequency = "weekly" | "fortnightly" | "monthly";
 export type Period = "week" | "fortnight" | "month";
 
-export const PERIOD_LABELS: Record<Period, string> = { week: "This week", fortnight: "Fortnight", month: "Month" };
-export const FREQUENCY_LABELS: Record<Frequency, string> = { weekly: "Weekly", fortnightly: "Fortnightly", monthly: "Monthly" };
+export const PERIOD_LABELS: Record<Period, string> = {
+  week: "This week",
+  fortnight: "Fortnight",
+  month: "Month",
+};
+export const FREQUENCY_LABELS: Record<Frequency, string> = {
+  weekly: "Weekly",
+  fortnightly: "Fortnightly",
+  monthly: "Monthly",
+};
 
 /** Start/end (inclusive) for the selected window. */
 export function periodRange(period: Period, from: Date = new Date()): { start: Date; end: Date } {
   if (period === "month") {
-    return { start: new Date(from.getFullYear(), from.getMonth(), 1), end: new Date(from.getFullYear(), from.getMonth() + 1, 0) };
+    return {
+      start: new Date(from.getFullYear(), from.getMonth(), 1),
+      end: new Date(from.getFullYear(), from.getMonth() + 1, 0),
+    };
   }
   const { start } = weekRange(from);
   const end = new Date(start);
@@ -70,14 +91,20 @@ function addMonthsClamped(base: Date, months: number): Date {
 }
 
 /** Every date a repeating item lands on inside [start, end]. */
-export function occurrencesInRange(iso: string, frequency: Frequency, start: Date, end: Date): string[] {
+export function occurrencesInRange(
+  iso: string,
+  frequency: Frequency,
+  start: Date,
+  end: Date,
+): string[] {
   const anchor = startOfDay(parseIso(iso));
   const from = startOfDay(start);
   const to = startOfDay(end);
   const out: string[] = [];
-  if (![anchor, from, to].every(date => Number.isFinite(date.getTime()))) return out;
+  if (![anchor, from, to].every((date) => Number.isFinite(date.getTime()))) return out;
   if (frequency === "monthly") {
-    const monthsApart = (from.getFullYear() - anchor.getFullYear()) * 12 + (from.getMonth() - anchor.getMonth());
+    const monthsApart =
+      (from.getFullYear() - anchor.getFullYear()) * 12 + (from.getMonth() - anchor.getMonth());
     for (let i = monthsApart - 1; i <= monthsApart + 2; i += 1) {
       const hit = addMonthsClamped(anchor, i);
       if (hit >= anchor && hit >= from && hit <= to) out.push(toIsoDate(hit));
@@ -106,6 +133,8 @@ export function savings(original: number | null | undefined, amount: number): nu
 export function dealDaysLeft(dealEndsOn: string | null | undefined): number | null {
   if (!dealEndsOn) return null;
   if (!Number.isFinite(parseIso(dealEndsOn).getTime())) return null;
-  const days = Math.round((startOfDay(parseIso(dealEndsOn)).getTime() - startOfDay(new Date()).getTime()) / 86_400_000);
+  const days = Math.round(
+    (startOfDay(parseIso(dealEndsOn)).getTime() - startOfDay(new Date()).getTime()) / 86_400_000,
+  );
   return days < 0 ? null : days;
 }
