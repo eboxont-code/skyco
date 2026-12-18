@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseHolding } from "../components/experiences/FinanceParser";
+import { parseHolding } from "../components/experiences/FinanceParser.logic";
 
 const fixtures = JSON.parse(
   readFileSync(new URL("./__fixtures__/finance/parser.json", import.meta.url), "utf8"),

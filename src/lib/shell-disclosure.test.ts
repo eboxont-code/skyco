@@ -107,7 +107,7 @@ test("public shell copy avoids cookery language and Lovable branding", () => {
 
 test("design tokens cover status, tabular numbers, focus and reduced motion", () => {
   const css = read("../styles.css");
-  const button = read("../components/ui/button.tsx");
+  const buttonStyles = read("../components/ui/button-variants.ts");
   for (const token of [
     "--status-live",
     "--status-stale",
@@ -122,6 +122,6 @@ test("design tokens cover status, tabular numbers, focus and reduced motion", ()
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /font-variant-numeric:\s*tabular-nums/);
   assert.match(css, /prefers-color-scheme:\s*dark/);
-  assert.match(button, /min-h-11/);
-  assert.match(button, /focus-visible:ring-2/);
+  assert.match(buttonStyles, /min-h-11/);
+  assert.match(buttonStyles, /focus-visible:ring-2/);
 });

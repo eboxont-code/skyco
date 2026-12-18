@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { holdingTotal } from "./FinanceParser";
+import { holdingTotal } from "./FinanceParser.logic";
 
 test("saved total sums quantity times price without assigning a missing price", () => {
   assert.equal(

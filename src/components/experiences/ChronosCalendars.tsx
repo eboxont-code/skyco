@@ -379,7 +379,7 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
   );
 }
 
-export function ageText(birth: string, on: string) {
+function ageText(birth: string, on: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(birth)) return "Enter a date of birth.";
   const [by, bm, bd] = birth.split("-").map(Number) as [number, number, number];
   const [oy, om, od] = on.split("-").map(Number) as [number, number, number];

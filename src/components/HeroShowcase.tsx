@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeftRight, Banknote, CalendarDays, ShoppingBasket, Wallet } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { parseHolding } from "@/components/experiences/FinanceParser";
+import { parseHolding } from "@/components/experiences/FinanceParser.logic";
 import { getRate, type RateResult } from "@/lib/rates.functions";
 import type { ResolvedProject } from "@/lib/projects";
 
