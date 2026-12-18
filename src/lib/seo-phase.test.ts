@@ -152,5 +152,5 @@ test("support copy does not claim the status page checks every product continuou
   const support = read("../routes/support.tsx");
   assert.match(support, /support@skyco\.online/);
   assert.doesNotMatch(support, /checks each product live/);
-  assert.match(support, /does not watch every product continuously/);
+  assert.match(support, /does not watch\s+every product continuously/);
 });
