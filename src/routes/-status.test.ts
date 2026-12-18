@@ -11,9 +11,7 @@ test("status page renders the resolved published products", () => {
 });
 
 test("planned products have a separate labelled section without unavailable links", () => {
-  const plannedSection = statusSource.match(
-    /\{upcoming\.length > 0 && \(([\s\S]*?)\n\s+\)\}/,
-  )?.[1];
+  const plannedSection = statusSource.match(/\{upcoming\.length > 0 && \(([\s\S]*?)\n\s+\)\}/)?.[1];
   assert.ok(plannedSection, "expected a conditional planned-products section");
   assert.match(plannedSection, /aria-labelledby="planned-products-heading"/);
   assert.match(plannedSection, /id="planned-products-heading"/);
