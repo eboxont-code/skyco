@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class BrandTokens {
   static const Color skyIce = Color(0xFFF0FAFD);

@@ -151,7 +151,7 @@ export function CurrenSeeConverter({
       /* Storage is optional. */
     }
     setStorageReady(true);
-  }, []);
+  }, [initialAmount, initialFrom, initialTo]);
   useEffect(() => {
     if (!storageReady) return;
     setRecent((previous) => {
