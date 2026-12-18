@@ -7,7 +7,8 @@ class FinanceFriendScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const ProductPlaceholderScreen(
-        productName: 'My Finance Friend',
-        singleJob: 'Turn a plain-English trade description into an inspectable preview.',
-      );
+    productName: 'My Finance Friend',
+    singleJob:
+        'Turn a plain-English trade description into an inspectable preview.',
+  );
 }

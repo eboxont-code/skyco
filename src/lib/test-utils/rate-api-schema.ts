@@ -77,9 +77,7 @@ export function rateApiValidationErrors(
   if (current.type === "array") {
     if (!Array.isArray(value)) return [`${path} must be an array`];
     return value.flatMap((entry, index) =>
-      current.items
-        ? rateApiValidationErrors(entry, current.items, root, `${path}[${index}]`)
-        : [],
+      current.items ? rateApiValidationErrors(entry, current.items, root, `${path}[${index}]`) : [],
     );
   }
   if (current.type === "string") {

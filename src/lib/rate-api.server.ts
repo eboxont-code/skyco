@@ -163,7 +163,10 @@ function classifyFailure(error: unknown, from: string, to: string): RateApiError
       return new RateApiError("NRB_UNAVAILABLE");
     }
   }
-  if (error instanceof Error && /rate source unavailable|Reference rates unavailable/.test(error.message)) {
+  if (
+    error instanceof Error &&
+    /rate source unavailable|Reference rates unavailable/.test(error.message)
+  ) {
     return new RateApiError("MALFORMED_UPSTREAM_PAYLOAD");
   }
   return new RateApiError("PROVIDER_UNAVAILABLE");

@@ -1,4 +1,11 @@
-type DatedRate = { from: string; to: string; rate: number; asOf: string; fetchedAt: string; stale?: boolean };
+type DatedRate = {
+  from: string;
+  to: string;
+  rate: number;
+  asOf: string;
+  fetchedAt: string;
+  stale?: boolean;
+};
 
 /** Bounded, optional in-memory snapshots. Expiry triggers refresh, not deletion. */
 export function createRateCache<T extends DatedRate>(limit: number, now = Date.now) {
@@ -9,7 +16,14 @@ export function createRateCache<T extends DatedRate>(limit: number, now = Date.n
     if (cached && cached.expires > now()) return { ...cached.result };
     try {
       const result = await fetchResult();
-      if (result.from !== from || result.to !== to || !Number.isFinite(result.rate) || result.rate <= 0 || !Number.isFinite(Date.parse(result.asOf)) || !Number.isFinite(Date.parse(result.fetchedAt))) {
+      if (
+        result.from !== from ||
+        result.to !== to ||
+        !Number.isFinite(result.rate) ||
+        result.rate <= 0 ||
+        !Number.isFinite(Date.parse(result.asOf)) ||
+        !Number.isFinite(Date.parse(result.fetchedAt))
+      ) {
         throw new Error("Reference rates unavailable");
       }
       const snapshot = { ...result, stale: result.stale === true };

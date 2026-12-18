@@ -19,7 +19,12 @@ export function shareMeta(slug: string, alt: string) {
 
 type Crumb = { name: string; path: string };
 
-export function productAppScript(name: string, path: string, description: string, category: string) {
+export function productAppScript(
+  name: string,
+  path: string,
+  description: string,
+  category: string,
+) {
   return {
     type: "application/ld+json",
     children: JSON.stringify({
@@ -119,7 +124,13 @@ export function aboutScript() {
       "@type": "AboutPage",
       name: "About SkyCo",
       url: `${SITE}/about`,
-      mainEntity: { "@type": "Organization", name: "SkyCo", url: SITE, logo: ORGANIZATION_LOGO, email: "support@skyco.online" },
+      mainEntity: {
+        "@type": "Organization",
+        name: "SkyCo",
+        url: SITE,
+        logo: ORGANIZATION_LOGO,
+        email: "support@skyco.online",
+      },
     }),
   };
 }

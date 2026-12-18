@@ -8,7 +8,12 @@ enum RateState { fresh, stale, approximate, unavailable, providerError }
 
 /// One NRB published row: buying and selling rates in NPR for [unit] units.
 class NrbRow {
-  const NrbRow({required this.iso3, required this.buy, required this.sell, required this.unit});
+  const NrbRow({
+    required this.iso3,
+    required this.buy,
+    required this.sell,
+    required this.unit,
+  });
   final String iso3;
   final double buy;
   final double sell;
@@ -69,12 +74,12 @@ Conversion convert({
   final state = providerError && !valid
       ? RateState.providerError
       : !valid
-          ? RateState.unavailable
-          : stale
-              ? RateState.stale
-              : approximate
-                  ? RateState.approximate
-                  : RateState.fresh;
+      ? RateState.unavailable
+      : stale
+      ? RateState.stale
+      : approximate
+      ? RateState.approximate
+      : RateState.fresh;
   return Conversion(
     from: from,
     to: to,

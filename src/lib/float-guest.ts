@@ -10,7 +10,15 @@ export function readGuest(): SharePayload | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<SharePayload>;
     const pick = (rows: unknown) =>
-      Array.isArray(rows) ? rows.filter((r) => r && typeof r.name === "string" && Number.isFinite(Number(r.amount)) && typeof r.date === "string") : [];
+      Array.isArray(rows)
+        ? rows.filter(
+            (r) =>
+              r &&
+              typeof r.name === "string" &&
+              Number.isFinite(Number(r.amount)) &&
+              typeof r.date === "string",
+          )
+        : [];
     return { income: pick(parsed.income), bills: pick(parsed.bills), bnpl: pick(parsed.bnpl) };
   } catch {
     return null;

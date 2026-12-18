@@ -12,14 +12,24 @@ const DESCRIPTION =
   "Add your pay, bills and Afterpay or BNPL instalments and Float shows what is left to spend this week, fortnight or month in AUD. Free, no account.";
 const URL = "https://skyco.online/float";
 const FAQS: [string, string][] = [
-  ["Do I need an account to use Float?", "No. Float works without an account. Guest mode keeps your numbers in this browser only."],
-  ["Does Float connect to my bank or Afterpay?", "No. Float never asks for bank or BNPL logins. You type in your pay, bills and instalments yourself."],
-  ["How is the spend number worked out?", "Float adds the pay landing in the chosen week, fortnight or month, then takes away the bills and BNPL instalments due in that same window."],
+  [
+    "Do I need an account to use Float?",
+    "No. Float works without an account. Guest mode keeps your numbers in this browser only.",
+  ],
+  [
+    "Does Float connect to my bank or Afterpay?",
+    "No. Float never asks for bank or BNPL logins. You type in your pay, bills and instalments yourself.",
+  ],
+  [
+    "How is the spend number worked out?",
+    "Float adds the pay landing in the chosen week, fortnight or month, then takes away the bills and BNPL instalments due in that same window.",
+  ],
 ];
 const IMAGE = "https://skyco.online/og/float.jpg";
 
 export const Route = createFileRoute("/float")({
-  validateSearch: (search: Record<string, unknown>): { d?: string } => (typeof search.d === "string" && search.d ? { d: search.d } : {}),
+  validateSearch: (search: Record<string, unknown>): { d?: string } =>
+    typeof search.d === "string" && search.d ? { d: search.d } : {},
   loader: async (): Promise<ResolvedProject[]> => {
     try {
       return await getProjectDirectory();
@@ -47,14 +57,21 @@ export const Route = createFileRoute("/float")({
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [
-      breadcrumbScript([{ name: "Products", path: "/#tools" }, { name: "Float", path: "/float" }]),
+      breadcrumbScript([
+        { name: "Products", path: "/#tools" },
+        { name: "Float", path: "/float" },
+      ]),
       productAppScript("Float", "/float", DESCRIPTION, "FinanceApplication"),
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+          mainEntity: FAQS.map(([q, a]) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
         }),
       },
     ],
@@ -81,24 +98,47 @@ function FloatPage() {
       ]}
       after={
         <>
-        <UtilityContext slug="float" />
-        <section aria-labelledby="float-faq-heading" className="mx-auto max-w-4xl px-6 pb-12">
-          <h2 id="float-faq-heading" className="text-2xl font-extrabold tracking-tight text-foreground">Questions about Float</h2>
-          <div className="mt-4 space-y-2">
-            {FAQS.map(([q, a], i) => (
-              <details key={q} id={`float-faq-${i + 1}`} className="rounded-lg border border-sky-bright/15 px-4 py-3">
-                <summary className="min-h-11 cursor-pointer break-words py-2 text-sm font-semibold text-foreground">{q}</summary>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a}</p>
-              </details>
-            ))}
-          </div>
-          <nav aria-labelledby="float-ways-heading" className="mt-8">
-            <h2 id="float-ways-heading" className="text-2xl font-extrabold text-foreground">Ways to use Float</h2>
-            <ul className="mt-3 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-              {FLOAT_PAGES.map(page => <li key={page.slug}><Link to="/float/$slug" params={{ slug: page.slug }} className="inline-flex min-h-11 items-center text-sm font-semibold text-sky-deep underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring">{page.h1}</Link></li>)}
-            </ul>
-          </nav>
-        </section>
+          <UtilityContext slug="float" />
+          <section aria-labelledby="float-faq-heading" className="mx-auto max-w-4xl px-6 pb-12">
+            <h2
+              id="float-faq-heading"
+              className="text-2xl font-extrabold tracking-tight text-foreground"
+            >
+              Questions about Float
+            </h2>
+            <div className="mt-4 space-y-2">
+              {FAQS.map(([q, a], i) => (
+                <details
+                  key={q}
+                  id={`float-faq-${i + 1}`}
+                  className="rounded-lg border border-sky-bright/15 px-4 py-3"
+                >
+                  <summary className="min-h-11 cursor-pointer break-words py-2 text-sm font-semibold text-foreground">
+                    {q}
+                  </summary>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a}</p>
+                </details>
+              ))}
+            </div>
+            <nav aria-labelledby="float-ways-heading" className="mt-8">
+              <h2 id="float-ways-heading" className="text-2xl font-extrabold text-foreground">
+                Ways to use Float
+              </h2>
+              <ul className="mt-3 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                {FLOAT_PAGES.map((page) => (
+                  <li key={page.slug}>
+                    <Link
+                      to="/float/$slug"
+                      params={{ slug: page.slug }}
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-sky-deep underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {page.h1}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </section>
         </>
       }
     />

@@ -8,15 +8,21 @@ export function Hero({ directory }: { directory: ResolvedProject[] }) {
   const featured = live.find((project) => project.slug === "currensee");
 
   return (
-    <section aria-labelledby="home-heading" className="relative overflow-hidden bg-hero-gradient px-6 pt-24 pb-12 md:pt-32 md:pb-20">
+    <section
+      aria-labelledby="home-heading"
+      className="relative overflow-hidden bg-hero-gradient px-6 pt-24 pb-12 md:pt-32 md:pb-20"
+    >
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="min-w-0 break-words text-center lg:text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">As Above, So Below</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
+            As Above, So Below
+          </p>
           <h1 id="home-heading" className="mt-3 font-extrabold text-foreground">
             Clear answers for an ordinary day.
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
-            {countWord(live.length)} free tools. One job each. Open one, get the result, and leave. No account and no ads.
+            {countWord(live.length)} free tools. One job each. Open one, get the result, and leave.
+            No account and no ads.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             {featured && (

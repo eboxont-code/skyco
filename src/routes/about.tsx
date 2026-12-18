@@ -29,7 +29,10 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: "https://skyco.online/about" },
       ...shareMeta("about", "SkyCo About page share card"),
       { name: "twitter:title", content: "About SkyCo | A studio for small, useful web tools" },
-      { name: "twitter:description", content: "A founder-led studio building small web tools that each do one job well." },
+      {
+        name: "twitter:description",
+        content: "A founder-led studio building small web tools that each do one job well.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/about" }],
     scripts: [breadcrumbScript([{ name: "About", path: "/about" }]), aboutScript()],
@@ -55,15 +58,19 @@ function AboutPage() {
         </p>
 
         <h2>How I build</h2>
-        <p>The five published tools are free to use and do not ask you to sign in. Your entries stay in this browser, except the rate lookups <Link to="/currensee">CurrenSee</Link> makes to Frankfurter, CoinGecko and Nepal Rastra Bank.</p>
+        <p>
+          The five published tools are free to use and do not ask you to sign in. Your entries stay
+          in this browser, except the rate lookups <Link to="/currensee">CurrenSee</Link> makes to
+          Frankfurter, CoinGecko and Nepal Rastra Bank.
+        </p>
         <ul>
           <li>
             <strong>Browser first.</strong> Nothing to install, works on a phone, shareable as a
             link.
           </li>
           <li>
-            <strong>No account for the published tools.</strong> Nothing currently running asks you to
-            sign in. A future tool would have to earn an account before one existed.
+            <strong>No account for the published tools.</strong> Nothing currently running asks you
+            to sign in. A future tool would have to earn an account before one existed.
           </li>
           <li>
             <strong>Fast over flashy.</strong> Pages are kept light so the first useful screen
@@ -90,9 +97,19 @@ function AboutPage() {
 
       <ul className="mt-5 space-y-3">
         {live.map((p) => (
-          <li key={p.slug} className="rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6">
+          <li
+            key={p.slug}
+            className="rounded-2xl border border-sky-bright/25 bg-card p-5 shadow-lg sm:p-6"
+          >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-base font-bold text-foreground"><Link to={p.path ?? "/"} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring">{p.name}</Link></h3>
+              <h3 className="text-base font-bold text-foreground">
+                <Link
+                  to={p.path ?? "/"}
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {p.name}
+                </Link>
+              </h3>
               <Link
                 to={p.path ?? "/"}
                 className="inline-flex min-h-11 items-center text-sm font-bold text-sky-deep underline underline-offset-2"
@@ -108,8 +125,17 @@ function AboutPage() {
       </ul>
 
       <section aria-labelledby="upcoming-heading" className="mt-10">
-        <h2 id="upcoming-heading" className="text-2xl font-bold text-foreground">On the way</h2>
-        <ul className="mt-4 space-y-3">{upcoming.map(p => <li key={p.slug}><h3 className="font-semibold text-foreground">{p.name}</h3><p className="text-sm text-muted-foreground">{p.description}</p></li>)}</ul>
+        <h2 id="upcoming-heading" className="text-2xl font-bold text-foreground">
+          On the way
+        </h2>
+        <ul className="mt-4 space-y-3">
+          {upcoming.map((p) => (
+            <li key={p.slug}>
+              <h3 className="font-semibold text-foreground">{p.name}</h3>
+              <p className="text-sm text-muted-foreground">{p.description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <div className="mt-10">

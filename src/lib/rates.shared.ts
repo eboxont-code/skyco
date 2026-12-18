@@ -34,7 +34,11 @@ export type RateResult = {
   from: string;
   to: string;
   rate: number;
-  source: "Frankfurter" | "CoinGecko" | "Nepal Rastra Bank" | "Derived from INR at the official 1.6 peg";
+  source:
+    | "Frankfurter"
+    | "CoinGecko"
+    | "Nepal Rastra Bank"
+    | "Derived from INR at the official 1.6 peg";
   asOf: string;
   fetchedAt: string;
   series: { date: string; value: number }[];

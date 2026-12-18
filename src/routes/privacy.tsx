@@ -215,9 +215,9 @@ function PrivacyPage() {
           Checked items are stored per pack in this browser's local storage. The selected household
           size is also stored there. The list validates saved checked-item data and supports
           migration from legacy and unversioned saved checks into version 2 per-pack records. These
-          settings remain until you reset them or clear site data. If browser storage is blocked, the list still works for the current
-          visit. If you choose Copy or Share, the list is handed to your clipboard or your device's
-          share sheet.
+          settings remain until you reset them or clear site data. If browser storage is blocked,
+          the list still works for the current visit. If you choose Copy or Share, the list is
+          handed to your clipboard or your device's share sheet.
         </p>
 
         <h3>In Float</h3>
@@ -292,7 +292,7 @@ function PrivacyPage() {
           The product tools do not require a sign-in session. The features described above use
           browser local storage or session storage in a few places; that storage is separate from
           cookies. Some tool state also appears in URL query strings: CurrenSee's pair and amount
-          when you copy a link, and Chronos's selected date as you change it.           These values are
+          when you copy a link, and Chronos's selected date as you change it. These values are
           visible in the address bar and can be included in links you copy or share.
         </p>
         <h3>Theme preference</h3>
@@ -316,10 +316,10 @@ function PrivacyPage() {
           you submit the form to open your email app.
         </p>
         <p>
-          Float waitlist submissions are stored by our hosting and development providers. The application code does not
-          specify an automatic expiry or retention period for those rows. Hosting and database
-          backup retention are controlled by the relevant provider settings, which have not been
-          verified in this repository.
+          Float waitlist submissions are stored by our hosting and development providers. The
+          application code does not specify an automatic expiry or retention period for those rows.
+          Hosting and database backup retention are controlled by the relevant provider settings,
+          which have not been verified in this repository.
         </p>
 
         <h2 id="children" className="scroll-mt-24">

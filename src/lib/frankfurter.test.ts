@@ -55,10 +55,7 @@ test("latest payload omits missing, invalid and unsupported rate values", () => 
 });
 
 test("malformed latest payloads fail closed", () => {
-  assert.throws(
-    () => parseFrankfurterLatest({ rates: { AUD: 1.6 } }),
-    /rate source unavailable/,
-  );
+  assert.throws(() => parseFrankfurterLatest({ rates: { AUD: 1.6 } }), /rate source unavailable/);
   assert.throws(
     () => parseFrankfurterLatest({ date: "not-a-date", rates: { AUD: 1.6 } }),
     /rate source unavailable/,

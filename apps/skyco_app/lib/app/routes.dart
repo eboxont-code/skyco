@@ -14,10 +14,10 @@ abstract final class AppRoutes {
   static const String float = '/float';
 
   static Map<String, WidgetBuilder> get productRoutes => {
-        currensee: (_) => const CurrenSeeScreen(),
-        chronos: (_) => const ChronosScreen(),
-        financeFriend: (_) => const FinanceFriendScreen(),
-        grocery: (_) => const GroceryScreen(),
-        float: (_) => const FloatScreen(),
-      };
+    currensee: (_) => const CurrenSeeScreen(),
+    chronos: (_) => const ChronosScreen(),
+    financeFriend: (_) => const FinanceFriendScreen(),
+    grocery: (_) => const GroceryScreen(),
+    float: (_) => const FloatScreen(),
+  };
 }

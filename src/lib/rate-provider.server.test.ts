@@ -51,7 +51,10 @@ test("Frankfurter provider path returns a dated fiat cross-rate and only publish
   ]);
   assert.equal(result.approximate, false);
   assert.equal(urls.length, 2);
-  assert.equal(urls.some((url) => url.includes("coingecko")), false);
+  assert.equal(
+    urls.some((url) => url.includes("coingecko")),
+    false,
+  );
 });
 
 test("CoinGecko provider path converts crypto to fiat and marks cross-currency history approximate", async () => {

@@ -18,8 +18,7 @@ const latestFiat = () => ({
 const noNrb = async () => {
   throw new Error("NRB unavailable");
 };
-const request = (query: string) =>
-  new Request(`https://skyco.online/api/v1/rates${query}`);
+const request = (query: string) => new Request(`https://skyco.online/api/v1/rates${query}`);
 
 async function responseBody(response: Response) {
   const body: unknown = await response.json();
@@ -53,9 +52,7 @@ test("GET success normalizes currencies, calculates the amount and filters sourc
       });
     }),
   });
-  const response = await handler(
-    request("?from=aud&to=eur&amount=100&history=7d"),
-  );
+  const response = await handler(request("?from=aud&to=eur&amount=100&history=7d"));
   const body = await responseBody(response);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Cache-Control"), "no-store");
@@ -187,9 +184,7 @@ test("other provider outages return PROVIDER_UNAVAILABLE when the cache is cold"
 test("empty history is a schema-valid partial success with HISTORY_UNAVAILABLE", async () => {
   const handler = createRateApiHandler({
     provider: fiatProvider(async (input) =>
-      String(input).includes("/latest?")
-        ? jsonResponse(latestFiat())
-        : jsonResponse({}, 503),
+      String(input).includes("/latest?") ? jsonResponse(latestFiat()) : jsonResponse({}, 503),
     ),
   });
   const response = await handler(request("?from=AUD&to=EUR"));

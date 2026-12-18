@@ -17,11 +17,15 @@ export function ExpiryAlerts({ items }: { items: Entry[] }) {
       </h3>
       <ul className="mt-3 grid gap-2">
         {ending.map(({ item, days }) => (
-          <li key={`${item.id}-${item.dealEndsOn}`} className="flex flex-wrap justify-between gap-x-3 break-words text-sm">
+          <li
+            key={`${item.id}-${item.dealEndsOn}`}
+            className="flex flex-wrap justify-between gap-x-3 break-words text-sm"
+          >
             <span className="min-w-0 break-words text-foreground">
               {item.name}
               <span className="text-muted-foreground">
-                {", "}{days === 0 ? "ends today" : `ends in ${days} ${days === 1 ? "day" : "days"}`}
+                {", "}
+                {days === 0 ? "ends today" : `ends in ${days} ${days === 1 ? "day" : "days"}`}
                 {item.dealEndsOn ? ` (${formatDayShort(item.dealEndsOn)})` : ""}
               </span>
             </span>
@@ -29,7 +33,9 @@ export function ExpiryAlerts({ items }: { items: Entry[] }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-muted-foreground">Check the price before it rolls over, then update the amount here once you know the new one.</p>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Check the price before it rolls over, then update the amount here once you know the new one.
+      </p>
     </section>
   );
 }

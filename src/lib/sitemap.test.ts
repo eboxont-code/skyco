@@ -26,8 +26,14 @@ test("sitemap entries are unique canonical HTTPS URLs on the SkyCo domain", () =
   assert.ok(urls.length > 0, "sitemap should contain at least one URL");
   assert.equal(entries.length, urls.length, "every url element must contain a location");
   assert.equal(new Set(urls).size, urls.length, "sitemap URLs must not be duplicated");
-  assert.ok(urls.every((url) => url.startsWith(`${SITE}/`)), "every URL must use the canonical HTTPS host");
-  assert.ok(urls.every((url) => !url.includes("?") && !url.includes("#")), "sitemap URLs must be clean canonical paths");
+  assert.ok(
+    urls.every((url) => url.startsWith(`${SITE}/`)),
+    "every URL must use the canonical HTTPS host",
+  );
+  assert.ok(
+    urls.every((url) => !url.includes("?") && !url.includes("#")),
+    "sitemap URLs must be clean canonical paths",
+  );
 });
 
 test("sitemap includes all shipped products and excludes planned products", () => {
@@ -38,8 +44,14 @@ test("sitemap includes all shipped products and excludes planned products", () =
     .filter((project) => !project.path)
     .map((project) => `${SITE}/${project.slug}`);
 
-  assert.deepEqual(shippedUrls.filter((url) => !urls.includes(url)), []);
-  assert.deepEqual(plannedUrls.filter((url) => urls.includes(url)), []);
+  assert.deepEqual(
+    shippedUrls.filter((url) => !urls.includes(url)),
+    [],
+  );
+  assert.deepEqual(
+    plannedUrls.filter((url) => urls.includes(url)),
+    [],
+  );
   assert.ok(!urls.includes(`${SITE}/finance`), "legacy redirect must not be indexed");
 });
 

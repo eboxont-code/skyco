@@ -61,8 +61,7 @@ export function createRateProvider(options: RateProviderOptions = {}) {
   async function cryptoUsd(codes: string[]): Promise<Record<string, number>> {
     if (codes.length === 0) return {};
     const ids = codes.map((code) => CRYPTO[code]).join(",");
-    const url =
-      "https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd";
+    const url = "https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd";
     const response = await request(url);
     if (!response.ok) throw new Error("crypto source unavailable");
     const json = (await response.json()) as Record<string, { usd: number }>;
@@ -112,10 +111,7 @@ export function createRateProvider(options: RateProviderOptions = {}) {
           const usd = table.USD;
           if (!usd) throw new Error("Reference rates unavailable");
           for (const [code, perNpr] of Object.entries(table)) fiat[code] = perNpr / usd;
-          if (
-            (!(from in CRYPTO) && !fiat[from]) ||
-            (!(to in CRYPTO) && !fiat[to])
-          ) {
+          if ((!(from in CRYPTO) && !fiat[from]) || (!(to in CRYPTO) && !fiat[to])) {
             throw new Error("Reference rates unavailable");
           }
           asOf = latest.date;
@@ -139,8 +135,7 @@ export function createRateProvider(options: RateProviderOptions = {}) {
 
       const cryptoCodes = [from, to].filter((code) => code in CRYPTO);
       const crypto = await cryptoUsd([...new Set(cryptoCodes)]);
-      const usdPer = (code: string) =>
-        code in CRYPTO ? crypto[code] ?? 0 : fiat[code] ?? 0;
+      const usdPer = (code: string) => (code in CRYPTO ? (crypto[code] ?? 0) : (fiat[code] ?? 0));
       const rate = usdPer(from) / usdPer(to);
       if (!Number.isFinite(rate) || rate <= 0) {
         throw new Error("Reference rates unavailable");
@@ -155,9 +150,7 @@ export function createRateProvider(options: RateProviderOptions = {}) {
               const table = nprTable(day);
               const fromValue = table[from];
               const toValue = table[to];
-              return fromValue && toValue
-                ? [{ date: day.date, value: fromValue / toValue }]
-                : [];
+              return fromValue && toValue ? [{ date: day.date, value: fromValue / toValue }] : [];
             })
             .sort((a, b) => a.date.localeCompare(b.date));
         } else if (cryptoCodes.length === 0) {
@@ -178,11 +171,7 @@ export function createRateProvider(options: RateProviderOptions = {}) {
       }
 
       return {
-        source: needsNrb
-          ? nrbSource
-          : cryptoCodes.length
-            ? "CoinGecko"
-            : "Frankfurter",
+        source: needsNrb ? nrbSource : cryptoCodes.length ? "CoinGecko" : "Frankfurter",
         from,
         to,
         rate,

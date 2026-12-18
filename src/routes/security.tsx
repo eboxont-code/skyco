@@ -306,9 +306,9 @@ function SecurityPage() {
               settings are not established by this repository review.
             </li>
             <li>
-              Our hosting and development providers receive only the selected product, email and optional name when a
-              visitor submits the Float waitlist form. The planner's guest records are not uploaded
-              to it.
+              Our hosting and development providers receive only the selected product, email and
+              optional name when a visitor submits the Float waitlist form. The planner's guest
+              records are not uploaded to it.
             </li>
             <li>
               CurrenSee's server-side rate requests go to Frankfurter, CoinGecko or Nepal Rastra

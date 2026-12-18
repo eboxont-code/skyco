@@ -7,7 +7,8 @@ class CurrenSeeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const ProductPlaceholderScreen(
-        productName: 'CurrenSee',
-        singleJob: 'Convert between supported currencies with a dated reference rate.',
-      );
+    productName: 'CurrenSee',
+    singleJob:
+        'Convert between supported currencies with a dated reference rate.',
+  );
 }

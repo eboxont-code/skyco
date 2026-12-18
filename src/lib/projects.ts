@@ -7,13 +7,7 @@
  * Shipped products live at paths on skyco.online. The optional candidates list
  * remains only for checking a future project before its hub route ships.
  */
-export type ProjectIcon =
-  | "converter"
-  | "calendar"
-  | "wallet"
-  | "grocery"
-  | "notes"
-  | "default";
+export type ProjectIcon = "converter" | "calendar" | "wallet" | "grocery" | "notes" | "default";
 
 export type SkyCoProject = {
   slug: string;
@@ -42,7 +36,6 @@ export type ResolvedProject = SkyCoProject & {
   live: boolean;
 };
 
-
 export const projectRegistry: SkyCoProject[] = [
   {
     slug: "currensee",
@@ -56,7 +49,8 @@ export const projectRegistry: SkyCoProject[] = [
     dataSources: ["Frankfurter", "CoinGecko", "Nepal Rastra Bank"],
     demo: "Open it and USD to EUR is already on screen with a current reference rate and a 30 day chart.",
     why: "Checking a rate usually means an ad-heavy page or a search result that is already out of date.",
-    example: "Open it and USD to EUR is already on screen with a 30 day chart and a last updated stamp.",
+    example:
+      "Open it and USD to EUR is already on screen with a 30 day chart and a last updated stamp.",
     account: "No account needed.",
     candidates: [],
   },
@@ -72,7 +66,8 @@ export const projectRegistry: SkyCoProject[] = [
     dataSources: [],
     demo: "Pick one day and read it in seven calendars in about ten seconds.",
     why: "Families and teams that live across two or three calendar systems end up converting dates by hand.",
-    example: "Pick one day and read it as Gregorian, Nepali Bikram Sambat, Hijri, Hebrew, Chinese, Persian and Indian Saka at once.",
+    example:
+      "Pick one day and read it as Gregorian, Nepali Bikram Sambat, Hijri, Hebrew, Chinese, Persian and Indian Saka at once.",
     account: "No account needed.",
     candidates: [],
   },
@@ -88,7 +83,8 @@ export const projectRegistry: SkyCoProject[] = [
     dataSources: [],
     demo: "Type what you bought in plain English and check the parsed entry without saving it.",
     why: "Portfolio trackers ask for a spreadsheet import before they show you anything useful.",
-    example: 'Type "bought 50 shares of NVDA today at $145" and review the parsed entry. The preview is not saved.',
+    example:
+      'Type "bought 50 shares of NVDA today at $145" and review the parsed entry. The preview is not saved.',
     account: "The in-page preview needs no account and stores nothing.",
     candidates: [],
   },
@@ -104,7 +100,8 @@ export const projectRegistry: SkyCoProject[] = [
     dataSources: [],
     demo: "Open a pack and the week's shopping is already sorted by store section.",
     why: "Most weeks the hard part is deciding what to buy before you get to the shop.",
-    example: "Open the Easy Week starter pack and it is already sorted by store section with quantities filled in.",
+    example:
+      "Open the Easy Week starter pack and it is already sorted by store section with quantities filled in.",
     account: "No account needed.",
     candidates: [],
   },
@@ -120,7 +117,8 @@ export const projectRegistry: SkyCoProject[] = [
     dataSources: [],
     demo: "Open it and a sample week is already worked out: pay in, bills and BNPL out, and what is left.",
     why: "Pay, bills and Afterpay instalments land on different days, so the bank balance rarely tells you what is safe to spend this week.",
-    example: "Add a fortnightly pay, weekly rent and an Afterpay instalment, and Float shows what is left for this week in Australian dollars.",
+    example:
+      "Add a fortnightly pay, weekly rent and an Afterpay instalment, and Float shows what is left for this week in Australian dollars.",
     account: "No account needed. Guest mode keeps your numbers in this browser only.",
     candidates: [],
   },
@@ -138,8 +136,7 @@ export const projectRegistry: SkyCoProject[] = [
     slug: "notes",
     name: "Daily Notes",
     tagline: "One quiet place for a thought",
-    description:
-      "Somewhere to drop a note without it turning into another app to manage.",
+    description: "Somewhere to drop a note without it turning into another app to manage.",
     icon: "notes",
     candidates: [],
   },

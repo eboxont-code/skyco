@@ -12,7 +12,15 @@ export function MobileActionBar({ project }: { project: ResolvedProject }) {
       const action = document.getElementById("product-hero-action");
       const footer = document.querySelector("footer");
       const editing = document.activeElement?.matches("input, textarea, select");
-      setVisible(Boolean(action && action.getBoundingClientRect().bottom < 0 && (!footer || footer.getBoundingClientRect().top > window.innerHeight) && !editing && !document.getElementById("skyco-mobile-menu")));
+      setVisible(
+        Boolean(
+          action &&
+          action.getBoundingClientRect().bottom < 0 &&
+          (!footer || footer.getBoundingClientRect().top > window.innerHeight) &&
+          !editing &&
+          !document.getElementById("skyco-mobile-menu"),
+        ),
+      );
     };
     const observer = new MutationObserver(update);
     observer.observe(document.body, { childList: true, subtree: true });
@@ -21,7 +29,13 @@ export function MobileActionBar({ project }: { project: ResolvedProject }) {
     document.addEventListener("focusin", update);
     document.addEventListener("focusout", update);
     update();
-    return () => { observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); document.removeEventListener("focusin", update); document.removeEventListener("focusout", update); };
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", update);
+    };
   }, [project.slug]);
   if (!project.live || !visible) return null;
 

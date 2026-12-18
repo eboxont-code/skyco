@@ -7,13 +7,7 @@
 
 import NepaliDate from "nepali-date-converter";
 
-export type CalendarSystem =
-  | "gregorian"
-  | "hijri"
-  | "chinese"
-  | "persian"
-  | "nepali"
-  | "hebrew";
+export type CalendarSystem = "gregorian" | "hijri" | "chinese" | "persian" | "nepali" | "hebrew";
 
 // Ordered by how many people live by each system day to day.
 export const SYSTEM_ORDER: CalendarSystem[] = [
@@ -79,11 +73,13 @@ export function gregorianToJalali(gy: number, gm: number, gd: number): [number, 
   const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
   const gy2 = gm > 2 ? gy + 1 : gy;
   let days =
-    355666 + 365 * gy +
+    355666 +
+    365 * gy +
     Math.floor((gy2 + 3) / 4) -
     Math.floor((gy2 + 99) / 100) +
     Math.floor((gy2 + 399) / 400) +
-    gd + g_d_m[gm - 1];
+    gd +
+    g_d_m[gm - 1];
   let jy = -1595 + 33 * Math.floor(days / 12053);
   days %= 12053;
   jy += 4 * Math.floor(days / 1461);
@@ -98,29 +94,49 @@ export function gregorianToJalali(gy: number, gm: number, gd: number): [number, 
 }
 
 const PERSIAN_MONTHS = [
-  "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
-  "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand",
+  "Farvardin",
+  "Ordibehesht",
+  "Khordad",
+  "Tir",
+  "Mordad",
+  "Shahrivar",
+  "Mehr",
+  "Aban",
+  "Azar",
+  "Dey",
+  "Bahman",
+  "Esfand",
 ];
 
 /* ---------- Hijri (Umm al-Qura arithmetic approximation) ---------- */
 export function gregorianToHijri(gy: number, gm: number, gd: number): [number, number, number] {
   let jd: number;
   if (gy > 1582 || (gy === 1582 && gm > 10) || (gy === 1582 && gm === 10 && gd > 14)) {
-    jd = Math.floor((1461 * (gy + 4800 + Math.floor((gm - 14) / 12))) / 4) +
+    jd =
+      Math.floor((1461 * (gy + 4800 + Math.floor((gm - 14) / 12))) / 4) +
       Math.floor((367 * (gm - 2 - 12 * Math.floor((gm - 14) / 12))) / 12) -
       Math.floor((3 * Math.floor((gy + 4900 + Math.floor((gm - 14) / 12)) / 100)) / 4) +
-      gd - 32075;
+      gd -
+      32075;
   } else {
-    jd = 367 * gy - Math.floor((7 * (gy + 5001 + Math.floor((gm - 9) / 7))) / 4) +
-      Math.floor((275 * gm) / 9) + gd + 1729777;
+    jd =
+      367 * gy -
+      Math.floor((7 * (gy + 5001 + Math.floor((gm - 9) / 7))) / 4) +
+      Math.floor((275 * gm) / 9) +
+      gd +
+      1729777;
   }
   const l = jd - 1948440 + 10632;
   const n = Math.floor((l - 1) / 10631);
   const l2 = l - 10631 * n + 354;
-  const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) +
+  const j =
+    Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) +
     Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
-  const l3 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
-    Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+  const l3 =
+    l2 -
+    Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
+    Math.floor(j / 16) * Math.floor((15238 * j) / 43) +
+    29;
   const hm = Math.floor((24 * l3) / 709);
   const hd = l3 - Math.floor((709 * hm) / 24);
   const hy = 30 * n + j - 30;
@@ -128,15 +144,34 @@ export function gregorianToHijri(gy: number, gm: number, gd: number): [number, n
 }
 
 const HIJRI_MONTHS = [
-  "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani",
-  "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
-  "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah",
+  "Muharram",
+  "Safar",
+  "Rabi al-Awwal",
+  "Rabi al-Thani",
+  "Jumada al-Awwal",
+  "Jumada al-Thani",
+  "Rajab",
+  "Sha'ban",
+  "Ramadan",
+  "Shawwal",
+  "Dhu al-Qi'dah",
+  "Dhu al-Hijjah",
 ];
 
 /* ---------- Chinese lunisolar (uses the runtime's own calendar data) ---------- */
 const ZODIAC = [
-  "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
-  "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig",
+  "Rat",
+  "Ox",
+  "Tiger",
+  "Rabbit",
+  "Dragon",
+  "Snake",
+  "Horse",
+  "Goat",
+  "Monkey",
+  "Rooster",
+  "Dog",
+  "Pig",
 ];
 
 const CN_DIGITS = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
@@ -188,8 +223,18 @@ export function hebrewParts(date: Date) {
 
 /* ---------- Nepali (Bikram Sambat) ---------- */
 export const NEPALI_MONTHS = [
-  "Baishakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin",
-  "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra",
+  "Baishakh",
+  "Jestha",
+  "Ashadh",
+  "Shrawan",
+  "Bhadra",
+  "Ashwin",
+  "Kartik",
+  "Mangsir",
+  "Poush",
+  "Magh",
+  "Falgun",
+  "Chaitra",
 ];
 
 export function nepaliParts(date: Date) {

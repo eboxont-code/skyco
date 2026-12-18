@@ -24,7 +24,10 @@ test("rate tone is Fresh only for a current payload", () => {
 
 test("trade preview distinguishes empty, warning, error and a ready reading", () => {
   assert.equal(tradePreviewState("  ", null), "empty");
-  assert.equal(tradePreviewState("bought two things", { status: "ambiguous", message: "x" }), "ambiguous");
+  assert.equal(
+    tradePreviewState("bought two things", { status: "ambiguous", message: "x" }),
+    "ambiguous",
+  );
   assert.equal(tradePreviewState("hello", null), "unrecognised");
   assert.equal(tradePreviewState("bought 1 AAA", { action: "Buy" }), "ready");
   assert.match(tradePreviewCopy.empty, /Type one trade/);

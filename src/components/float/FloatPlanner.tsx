@@ -192,7 +192,9 @@ export function FloatPlanner({
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-2xl overflow-x-hidden">
-      <div className={`flex flex-col gap-3 rounded-xl border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between ${guest ? "border-border bg-muted text-muted-foreground" : "status-warning"}`}>
+      <div
+        className={`flex flex-col gap-3 rounded-xl border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between ${guest ? "border-border bg-muted text-muted-foreground" : "status-warning"}`}
+      >
         <p role="status" className="min-w-0 break-words">
           {guest
             ? "Guest mode: your numbers are kept in this browser only. Nothing is sent to SkyCo."
@@ -240,75 +242,93 @@ export function FloatPlanner({
           </p>
         )}
         {spendable < 0 ? (
-          <p role="status" className="status-error mx-auto mt-3 max-w-md rounded-md border px-3 py-2 text-sm">
+          <p
+            role="status"
+            className="status-error mx-auto mt-3 max-w-md rounded-md border px-3 py-2 text-sm"
+          >
             Bills and BNPL are higher than pay in this window.
           </p>
         ) : null}
         <p className="print-only mx-auto mt-3 max-w-md text-sm">{summaryText}</p>
         <div className="no-print">
-        <AlertDialog
-          onOpenChange={(open) => {
-            if (open) setShareState("idle");
-          }}
-        >
-          <AlertDialogTrigger asChild>
-            <Button
-              variant="ghost"
-              className="mt-2 h-auto min-h-11 whitespace-normal"
-              aria-label="Share these numbers with a link"
-            >
-              {shareState === "copied" ? (
-                <Check className="size-4" aria-hidden="true" />
-              ) : (
-                <Share2 className="size-4" aria-hidden="true" />
-              )}
-              {shareState === "copied" ? "Link copied" : "Share these numbers"}
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] overflow-y-auto rounded-lg">
-            <AlertDialogHeader>
-              <AlertDialogTitle>Share these figures?</AlertDialogTitle>
-              <AlertDialogDescription className="space-y-3 text-left" asChild>
-                <div>
-                  <p>
-                    The link will contain the selected income, bills and BNPL figures: names,
-                    amounts, dates, recurrence, and any optional original amounts or deal-end dates.
-                    This includes sample figures if you are using sample mode.
-                  </p>
-                  <p>
-                    The payload uses Base64 URL-safe encoding, not encryption. Anyone with the link
-                    can read those details and copy or forward it.
-                  </p>
-                  <p>If opened, the URL may appear in browser history or server logs.</p>
-                  <p>
-                    Continue to create the link and open your device's share sheet, or copy it if
-                    sharing is unavailable.
-                  </p>
-                </div>
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel className="min-h-11">Cancel</AlertDialogCancel>
-              <AlertDialogAction className="min-h-11 h-auto whitespace-normal" onClick={share}>
-                I understand, create link
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-        <p className="mx-auto mt-2 max-w-md text-xs text-muted-foreground">
-          Share links contain your income, bills and BNPL figures. Base64 is not encryption. Anyone
-          with the link can read them, copy or forward it; opened links may be logged.
-        </p>
-        {shareState === "failed" ? (
-          <p className="status-error mx-auto mt-2 max-w-md rounded-md border px-3 py-2 text-sm" role="alert">
-            The link could not be copied. Please try again.
+          <AlertDialog
+            onOpenChange={(open) => {
+              if (open) setShareState("idle");
+            }}
+          >
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                className="mt-2 h-auto min-h-11 whitespace-normal"
+                aria-label="Share these numbers with a link"
+              >
+                {shareState === "copied" ? (
+                  <Check className="size-4" aria-hidden="true" />
+                ) : (
+                  <Share2 className="size-4" aria-hidden="true" />
+                )}
+                {shareState === "copied" ? "Link copied" : "Share these numbers"}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] overflow-y-auto rounded-lg">
+              <AlertDialogHeader>
+                <AlertDialogTitle>Share these figures?</AlertDialogTitle>
+                <AlertDialogDescription className="space-y-3 text-left" asChild>
+                  <div>
+                    <p>
+                      The link will contain the selected income, bills and BNPL figures: names,
+                      amounts, dates, recurrence, and any optional original amounts or deal-end
+                      dates. This includes sample figures if you are using sample mode.
+                    </p>
+                    <p>
+                      The payload uses Base64 URL-safe encoding, not encryption. Anyone with the
+                      link can read those details and copy or forward it.
+                    </p>
+                    <p>If opened, the URL may appear in browser history or server logs.</p>
+                    <p>
+                      Continue to create the link and open your device's share sheet, or copy it if
+                      sharing is unavailable.
+                    </p>
+                  </div>
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="min-h-11">Cancel</AlertDialogCancel>
+                <AlertDialogAction className="min-h-11 h-auto whitespace-normal" onClick={share}>
+                  I understand, create link
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <p className="mx-auto mt-2 max-w-md text-xs text-muted-foreground">
+            Share links contain your income, bills and BNPL figures. Base64 is not encryption.
+            Anyone with the link can read them, copy or forward it; opened links may be logged.
           </p>
-        ) : null}
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <Button variant="outline" className="min-h-11" onClick={() => { void copySummary(); }}>Copy summary</Button>
-          <Button variant="outline" className="min-h-11" onClick={() => window.print()}>Print summary</Button>
-        </div>
-        <p role="status" aria-live="polite" className="mt-2 text-sm text-muted-foreground">{summaryStatus}</p>
+          {shareState === "failed" ? (
+            <p
+              className="status-error mx-auto mt-2 max-w-md rounded-md border px-3 py-2 text-sm"
+              role="alert"
+            >
+              The link could not be copied. Please try again.
+            </p>
+          ) : null}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <Button
+              variant="outline"
+              className="min-h-11"
+              onClick={() => {
+                void copySummary();
+              }}
+            >
+              Copy summary
+            </Button>
+            <Button variant="outline" className="min-h-11" onClick={() => window.print()}>
+              Print summary
+            </Button>
+          </div>
+          <p role="status" aria-live="polite" className="mt-2 text-sm text-muted-foreground">
+            {summaryStatus}
+          </p>
         </div>
       </section>
 
