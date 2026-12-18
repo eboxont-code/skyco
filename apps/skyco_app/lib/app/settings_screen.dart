@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart' show RadioGroup;
 import 'package:material_ui/material_ui.dart';
 
 import 'brand_tokens.dart';
