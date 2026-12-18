@@ -22,7 +22,7 @@ test("stale summary and detailed date labels match both converter and pair page"
   for (const source of [converter, pairPage]) {
     assert.match(
       source,
-      /<strong>Stale rate\.<\/strong> Last updated: <time dateTime=\{(?:data|rate)\.asOf\}>\{(?:data|rate)\.asOf\}<\/time>\. I could not confirm a newer rate\./,
+      /<strong>Stale rate\.<\/strong> Last updated:(?:\{" "\})?\s*<time dateTime=\{(?:data|rate)\.asOf\}>\{(?:data|rate)\.asOf\}<\/time>\. I could not confirm a newer rate\./,
     );
   }
 });
@@ -46,7 +46,7 @@ test("provider-error and unavailable labels match the converter source", () => {
       "I could not reach the rate service just now. No previously retrieved rate is available for this pair.",
     ),
   );
-  assert.match(converter, />Try again<\/Button>/);
+  assert.match(converter, />\s*Try again\s*<\/Button>/);
 });
 
 test("pair and NRB table outages have explicit unavailable labels", () => {
