@@ -90,7 +90,14 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
             try {
               if (s.system === "nepali")
                 return `${s.label}: ${formatCalendar("nepali", new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12))}`;
-              return `${s.label}: ${new Intl.DateTimeFormat(`${s.locale}-u-ca-${s.calendar}`, { day: "numeric", month: "long", year: "numeric", era: s.calendar === "gregory" ? undefined : "short", timeZone: "UTC" }).format(date)}`;
+              const reading = new Intl.DateTimeFormat(s.locale + "-u-ca-" + s.calendar, {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                era: s.calendar === "gregory" ? undefined : "short",
+                timeZone: "UTC",
+              }).format(date).replace(/\bSaka\b/, "Śaka");
+              return `${s.label}: ${reading}`;
             } catch {
               return `${s.label}: Not available in this browser`;
             }
@@ -148,7 +155,7 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
                 year: "numeric",
                 era: s.calendar === "gregory" ? undefined : "short",
                 timeZone: "UTC",
-              }).format(date);
+              }).format(date).replace(/\bSaka\b/, "Śaka");
       } catch {
         /* keep the fallback text */
       }
