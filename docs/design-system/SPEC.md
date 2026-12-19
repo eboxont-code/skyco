@@ -75,7 +75,7 @@ Light tints sit near `oklch(0.94–0.96)` with foregrounds near `oklch(0.32–0.
 
 ## Typography
 
-The shell uses a local-first premium sans stack: Inter when already available, followed by SF Pro Display, the operating-system UI font and platform sans fallbacks. No remote font request is added. Hierarchy for hub and product pages:
+The shell uses a local-first premium sans stack: Inter when already available, followed by SF Pro Display, the operating-system UI font and platform sans fallbacks. No remote font request is added. The shared type tokens are `--type-display` (`clamp(2.5rem, 6vw, 4.5rem)`), `--type-heading` (`clamp(1.875rem, 4vw, 2.5rem)`), `--type-card-title` (1.25rem), `--type-lead` (1.125rem), `--type-body` (1rem) and `--type-meta` (0.875rem). Use the matching `.skyco-display`, `.skyco-heading`, `.skyco-card-title`, `.skyco-lead`, `.skyco-body` and `.skyco-meta` classes instead of inventing near-duplicate type styles. Hierarchy for hub and product pages:
 
 | Role          | Size                                         | Weight  | Line height |
 | ------------- | -------------------------------------------- | ------- | ----------- |
@@ -91,7 +91,7 @@ Do not set type below 12px. The stylesheet already lifts 10px and 11px utilities
 
 ## Space, radius, border, elevation
 
-Spacing uses a 4px base with an 8px major rhythm: 8, 16, 24, 32, 48, 64. The shared page gutter is `clamp(1.25rem, 4vw, 2.5rem)`; the main content maximum is 76rem and reading measure is 48rem. Section rhythm is `clamp(3.5rem, 7vw, 6rem)`. The `.skyco-container`, `.skyco-reading` and `.skyco-section` primitives centralise these values for upcoming page work.
+Spacing uses a 4px base with an 8px major rhythm: 8, 16, 24, 32, 48, 64. The shared page gutter is `clamp(1.25rem, 4vw, 2.5rem)`; the main content maximum is 76rem and reading measure is 48rem. Section rhythm is `clamp(3.5rem, 7vw, 6rem)`. The `.skyco-container`, `.skyco-reading` and `.skyco-section` primitives centralise these values. Product captures use `.skyco-preview-frame` so genuine screenshots and interface captures share one restrained border, radius and elevation treatment; never substitute a concept image for a real working interface.
 
 `--radius` is 0.75rem. Shared cards use a 1rem–1.25rem radius; controls use a consistent 0.75rem radius. Reserve full pills for compact chips and status labels rather than making every surface or action a pill.
 
@@ -104,8 +104,8 @@ Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that 
 | Piece                | Rule                                                                                                                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Buttons              | `min-h-11` (44px). Primary uses `--button-fill` and `--primary-foreground`. Focus is a 2px `--ring` with 2px offset. Disabled is 50% opacity and not pointer-interactive.         |
-| Inputs and textareas | `min-h-11`, 16px type, full width, `min-w-0`. Visible focus ring. Placeholder uses `--muted-foreground`.                                                                          |
-| Selects              | Trigger matches the input height and type size.                                                                                                                                   |
+| Inputs and textareas | `min-h-11`, 16px type, full width, `min-w-0`, consistent `rounded-xl` corners, no decorative shadow. Visible 2px focus ring. Placeholder uses `--muted-foreground`.                                                                          |
+| Selects              | Trigger matches the input height and type size. Menu items retain a 44px minimum target.                                                                                                                                   |
 | Cards                | Warm-white `--card` on the porcelain canvas, warm hairline border, restrained shadow, internal padding 20–24px. Product identity accents stay local to an icon, badge or small data cue; shared navigation and primary actions use the single SkyCo blue. One primary action per card. |
 | Badges and alerts    | Status tones above. Product identity accents are secondary and must not compete with the SkyCo accent. Do not invent a "live" badge without a completed check. |
 | Charts               | Plot existing provider points only. Container has a title, a source line, and an empty or unavailable state. No filled-in days.                                                   |
@@ -115,7 +115,7 @@ Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that 
 | Error                | Say the check failed and how to retry. Do not show a previous number as if it were current.                                                                                       |
 | Unavailable          | Say there is no usable value. This is distinct from planned (no route) and stale (old value, labelled).                                                                           |
 | Icons                | Use the existing Lucide family consistently. Decorative icons are `aria-hidden`. A control with only an icon has an accessible name and a 44px target. |
-| Forms                | Every field has a visible label. Errors sit with the field. Support mail is `mailto:support@skyco.online` and is not sent until the visitor sends it from their mail app.         |
+| Forms                | Every field has a visible label. Checkbox and radio controls provide a 44px pointer target while keeping a compact visual indicator. Errors sit with their field, set `aria-invalid` and are referenced by `aria-describedby`. Support mail is `mailto:support@skyco.online` and is not sent until the visitor sends it from their mail app.         |
 
 ## Responsive layout
 
