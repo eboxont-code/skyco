@@ -112,15 +112,15 @@ function SupportPage() {
       <ProductFaqs />
       <p className="mt-8 text-sm text-muted-foreground">
         <strong className="text-foreground">Before you write:</strong> the{" "}
-        <Link to="/faq" className="text-sky-deep underline">
+        <Link to="/faq" className="inline-flex min-h-11 items-center text-sky-deep underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           common questions
         </Link>
         ,{" "}
-        <Link to="/status" className="text-sky-deep underline">
+        <Link to="/status" className="inline-flex min-h-11 items-center text-sky-deep underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           product status
         </Link>{" "}
         and{" "}
-        <Link to="/security" className="text-sky-deep underline">
+        <Link to="/security" className="inline-flex min-h-11 items-center text-sky-deep underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           data handling
         </Link>{" "}
         pages may have the answer.
