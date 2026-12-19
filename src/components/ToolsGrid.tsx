@@ -78,7 +78,6 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
                 key={project.slug}
                 to={project.path ?? "/"}
                 data-tool={project.slug}
-                aria-labelledby={`tool-name-${project.slug}`}
                 className="app-tool-card group flex min-h-36 min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-40 sm:p-5"
               >
                 <span className="app-tool-card__icon tool-badge shrink-0" aria-hidden="true">
