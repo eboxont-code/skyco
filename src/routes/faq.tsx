@@ -33,7 +33,7 @@ export const Route = createFileRoute("/faq")({
       { name: "twitter:description", content: "Answers about SkyCo tools, mobile use, privacy and data handling." },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/faq" }],
-    scripts: [breadcrumbScript([{ name: "FAQ", path: "/faq" }]), faqPageScript(faqs.map(({ q, text }) => ({ q, text })))],
+    scripts: [breadcrumbScript([{ name: "FAQ", path: "/faq" }]), faqPageScript(faqs)],
   }),
   component: FaqPage,
 });

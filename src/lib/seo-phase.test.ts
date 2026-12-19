@@ -51,7 +51,7 @@ test("organization structured data contains only current first-party products", 
   assert.equal(schema["@type"], "Organization");
   assert.equal(schema.email, "support@skyco.online");
   assert.equal(schema.logo, ORGANIZATION_LOGO);
-  assert.deepEqual(schema.subOrganization.map((item: { name: string }) => item.name), ["Chronos", "SkyCo Grocery Packs", "Float"]);
+  assert.deepEqual(schema.subOrganization.map((item: { name: string }) => item.name), ["Chronos", "Grocery Packs", "Float"]);
   assert.equal(schema.aggregateRating, undefined);
   assert.equal(schema.review, undefined);
   const root = read("../routes/__root.tsx");

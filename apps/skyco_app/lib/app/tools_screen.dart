@@ -8,7 +8,11 @@ class ToolsScreen extends StatelessWidget {
 
   static const _tools = [
     ('Chronos', AppRoutes.chronos, 'Seven calendar systems in one view.'),
-    ('Grocery Packs', AppRoutes.grocery, 'A practical shopping list, already sorted.'),
+    (
+      'Grocery Packs',
+      AppRoutes.grocery,
+      'A practical shopping list, already sorted.',
+    ),
     ('Float', AppRoutes.float, 'See what is left after pay and bills.'),
   ];
 

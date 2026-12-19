@@ -35,7 +35,7 @@ export const projectRegistry: SkyCoProject[] = [
       "Gregorian, Nepali Bikram Sambat, Hijri, Hebrew, Chinese, Persian and Indian Saka calendar readings in one view.",
     icon: "calendar",
     path: "/chronos",
-    demo: "Choose one date and read it across seven calendar systems.",
+    demo: "Choose one date and read it across seven calendars.",
     why: "When family, work and observances use different calendars, matching dates should not mean manual conversion.",
     example:
       "Choose one day and compare Gregorian, Nepali Bikram Sambat, Hijri, Hebrew, Chinese, Persian and Indian Saka.",

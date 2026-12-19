@@ -24,7 +24,7 @@ export const Route = createFileRoute("/privacy")({
       { name: "twitter:title", content: "Privacy policy for SkyCo web tools" },
       {
         name: "twitter:description",
-        content: "What SkyCo stores, what it does not, and how each product handles your data.",
+        content: "What SkyCo stores, what it does not, and how its three tools handle your data.",
       },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/privacy" }],

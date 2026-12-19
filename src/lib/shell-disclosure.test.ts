@@ -19,11 +19,12 @@ test("the shared product summary names the three published tools", () => {
 
 test("homepage is a launch surface with discoverable visible and structured answers", () => {
   const home = read("../routes/index.tsx");
+  const root = read("../routes/__root.tsx");
   assert.match(home, /<Hero \/>/);
   assert.match(home, /<ToolsGrid directory=\{directory\} \/>/);
   assert.match(home, /faqPageScript\(HOME_FAQS\)/);
   assert.match(home, /<QuestionAnswers/);
-  assert.match(home, /<MobileTabBar/);
+  assert.match(root, /<MobileTabBar\s*\/>/);
   assert.doesNotMatch(home, /currency pair|rate shortcuts|converter/i);
 });
 

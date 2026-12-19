@@ -45,15 +45,9 @@ const ChronosRoute = ChronosRouteImport.update({
   path: '/chronos',
   getParentRoute: () => rootRouteImport,
 } as any)
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-  getParentRoute: () => rootRouteImport,
-} as any)
   getParentRoute: () => rootRouteImport,
 } as any)
 const FloatRoute = FloatRouteImport.update({
@@ -96,21 +90,16 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-  getParentRoute: () => rootRouteImport,
-} as any)
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FloatSlugRoute = FloatSlugRouteImport.update({
   id: '/float_/$slug',
   path: '/float/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuidesBudgetingInAustraliaForNewArrivalsRoute =
-  GuidesBudgetingInAustraliaForNewArrivalsRouteImport.update({
-    id: '/guides/budgeting-in-australia-for-new-arrivals',
-    path: '/guides/budgeting-in-australia-for-new-arrivals',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const GuidesBudgetingInAustraliaForNewArrivalsRoute = GuidesBudgetingInAustraliaForNewArrivalsRouteImport.update({
+  id: '/guides/budgeting-in-australia-for-new-arrivals',
+  path: '/guides/budgeting-in-australia-for-new-arrivals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
