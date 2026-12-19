@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import badge from "@/assets/skyco-badge-96.webp";
 import { fallbackDirectory, splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { footerCompanyLinks, footerHelpLinks, trustStrip, SUPPORT_EMAIL } from "@/lib/site-nav";
+import { BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
 export function Footer({ directory = fallbackDirectory }: { directory?: ResolvedProject[] }) {
   const liveProjects = splitDirectory(directory).live;
@@ -32,7 +33,7 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
               As Above, So Below
             </p>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Small, focused web tools. One job each, free to open, no clutter.
+              {BRAND_SHORT_DESCRIPTION}
             </p>
           </div>
 
