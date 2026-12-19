@@ -4,7 +4,7 @@
 
 **Supersedes:** The previous roadmap, previous master plan, brand-expansion plan and the duplicate experience-upgrade roadmap are obsolete and are removed from the active repository. They must not be recreated as competing plans or task lists.
 
-**Planning and delivery status:** This document establishes direction and acceptance requirements; it is not, by itself, evidence of implementation or release. P1 is closed. P2 is complete and merged in PR #40 (main commit `7b6dd102`) with production and acceptance verification recorded. P3–P9 remain planned. A stage is complete only when its work and evidence have been checked.
+**Planning and delivery status:** This document establishes direction and acceptance requirements; it is not, by itself, evidence of implementation or release. P1 is closed. P2 is complete and merged in PR #40 (main commit `7b6dd102`) with production and acceptance verification recorded. P3 is implemented, merged in PR #41 (main commit `c145b6203f8f0371433c23140d95e514b632b7c6`) and deployed through Vercel production deployment `dpl_AcXC71RezeUzsMVhxg62gEkUb8jS`, which reached READY with `skyco.online` and `www.skyco.online` assigned. Post-merge GitHub CI and Flutter checks passed. Preview browser QA and route smoke-test evidence are recorded in PR #41; a public crawler recheck returned a pre-release snapshot, so no fresh production HTML assertion is made here. P4–P9 remain planned. A stage is complete only when its work and evidence have been checked.
 
 ---
 
@@ -150,6 +150,8 @@ A documented, reusable system governs the header, navigation, typography, colour
 ## P3 — Rebuild the homepage as a premium product showroom
 
 **Objective:** Turn the homepage from a directory of links into a carefully composed product showroom that communicates brand, value, product quality, trust and action.
+
+**Delivery status (20 December 2026):** Implementation complete and squash-merged in PR #41 as `c145b6203f8f0371433c23140d95e514b632b7c6`. Post-merge GitHub CI passed ESLint, TypeScript unit tests and the production build; Flutter formatting, analysis, unit and widget tests also passed. PR #41 records browser QA across 320, 360, 390, 768, 1024 and 1440px, no horizontal overflow, working keyboard/pointer navigation and demos, reduced-motion behaviour, zero axe-core WCAG 2.0/2.1/2.2 A/AA violations, and seven preview routes returning HTTP 200. Vercel production deployment `dpl_AcXC71RezeUzsMVhxg62gEkUb8jS` is READY with both production domains assigned. The external public crawler returned a pre-release homepage snapshot during the release check; treat that as inconclusive cache evidence, not proof of the current production HTML.
 
 ### Proposed content direction
 
