@@ -6,6 +6,7 @@ import { PageShell, Prose } from "@/components/PageShell";
 import { SUPPORT_EMAIL } from "@/lib/site-nav";
 import { ContactForm } from "@/components/ContactForm";
 import { ProductFaqs } from "@/components/ProductFaqs";
+import { BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
 export const Route = createFileRoute("/support")({
   validateSearch: (search: Record<string, unknown>): { product?: string; topic?: string } => ({
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/support")({
         "ContactPage",
         "SkyCo Support",
         "/support",
-        "Support page for SkyCo, a founder-led studio of small web tools.",
+        `${BRAND_SHORT_DESCRIPTION} Contact SkyCo for product help, bug reports, ideas or privacy questions.`,
       ),
     ],
   }),
