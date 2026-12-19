@@ -143,7 +143,7 @@ export function HelpSection() {
               >
                 Status
               </Link>
-              <p>Use Status to check the tools and their rate sources.</p>
+              <p>Use Status to check which tools are published and planned.</p>
             </div>
           </nav>
         </div>

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "SkyCo is a founder-led software studio. How the products are built, what one job per product means, and why you can trust the numbers.",
+          "SkyCo is a founder-led studio building three free browser tools for dates, shopping lists and spending plans.",
       },
       { property: "og:title", content: "About SkyCo" },
       {
@@ -59,9 +59,7 @@ function AboutPage() {
 
         <h2>How I build</h2>
         <p>
-          The five published tools are free to use and do not ask you to sign in. Your entries stay
-          in this browser, except the rate lookups <Link to="/currensee">CurrenSee</Link> makes to
-          Frankfurter, CoinGecko and Nepal Rastra Bank.
+          The three published tools are free to use and do not ask you to sign in. Calendar calculations run in your browser, grocery preferences can stay in local storage, and Float only saves numbers when you choose guest mode.
         </p>
         <ul>
           <li>
@@ -142,8 +140,7 @@ function AboutPage() {
         <Prose>
           <h2>Where SkyCo is going</h2>
           <p>
-            The plan is not ten more products. It is making the existing ones feel finished: clean
-            SkyCo addresses for each, clearer first screens, and visible reliability. Progress is
+            The plan is to make the three current tools feel finished: clearer first screens, touch-friendly navigation and useful details at every screen size. Progress is
             posted on <Link to="/changelog">What&rsquo;s new</Link>.
           </p>
 

@@ -180,10 +180,7 @@ function TermsPage() {
           Financial disclaimer
         </h2>
         <p>
-          My Finance Friend and CurrenSee are tracking and reference tools. SkyCo is not a broker,
-          exchange, adviser or money transmitter, does not execute trades or transfers, does not
-          connect to your bank or brokerage, and does not hold funds. Any decision you make with
-          these numbers is your own.
+          Float is a planning aid, not financial advice or a recommendation about a financial product. SkyCo is not a bank, broker, exchange, adviser or money transmitter. It does not connect to your bank or brokerage, execute trades or transfers, or hold funds. Any decision you make using your own figures is your responsibility.
         </p>
 
         <h2 id="acceptable-use" className="scroll-mt-24">

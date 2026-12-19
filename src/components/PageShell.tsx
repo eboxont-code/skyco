@@ -19,7 +19,7 @@ export function PageShell({
   parent,
   crumb,
 }: {
-  parent?: { label: string; to: "/currensee" | "/float" };
+  parent?: { label: string; to: "/float" };
   crumb?: string;
   eyebrow: string;
   title: string;

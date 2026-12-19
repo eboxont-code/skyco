@@ -7,7 +7,7 @@ import { projectRegistry } from "./projects";
 const SITE = "https://skyco.online";
 const productRoutes = [
   { slug: "chronos", name: "Chronos", path: "/chronos", routeFile: "../routes/chronos.tsx", imagePath: "/og/chronos.jpg", category: "UtilitiesApplication" },
-  { slug: "grocery-packs", name: "Grocery Packs", path: "/grocery", routeFile: "../routes/grocery.tsx", imagePath: "/og/grocery.jpg", category: "LifestyleApplication" },
+  { slug: "grocery-packs", name: "SkyCo Grocery Packs", path: "/grocery", routeFile: "../routes/grocery.tsx", imagePath: "/og/grocery.jpg", category: "LifestyleApplication" },
   { slug: "float", name: "Float", path: "/float", routeFile: "../routes/float.tsx", imagePath: "/og/float.jpg", category: "FinanceApplication" },
 ] as const;
 

@@ -49,9 +49,7 @@ Each published tool sets `--tool` from `data-tool`. Light values are dark enough
 
 | Tool | `data-tool` | Light | Dark |
 | --- | --- | --- | --- |
-| CurrenSee | `currensee` | `oklch(0.522 0.148 250)` | `oklch(0.78 0.12 230)` |
 | Chronos | `chronos` | `oklch(0.50 0.10 75)` | `oklch(0.82 0.12 85)` |
-| My Finance Friend | `my-finance-friend` | `oklch(0.50 0.10 165)` | `oklch(0.80 0.11 165)` |
 | SkyCo Grocery Packs | `grocery-packs` | `oklch(0.48 0.14 148)` | `oklch(0.80 0.13 150)` |
 | Float | `float` | `oklch(0.48 0.18 285)` | `oklch(0.74 0.14 290)` |
 

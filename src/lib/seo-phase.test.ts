@@ -11,7 +11,7 @@ const pages = [
   { file: "../routes/grocery.tsx", title: "Grocery Packs: ready shopping lists | SkyCo", canonical: "https://skyco.online/grocery" },
   { file: "../routes/float.tsx", title: "Float | What you can spend this week after bills and BNPL", canonical: "https://skyco.online/float" },
   { file: "../routes/about.tsx", title: "About SkyCo | A studio for small, useful web tools", canonical: "https://skyco.online/about" },
-  { file: "../routes/faq.tsx", title: "Frequently Asked Questions | SkyCo", canonical: "https://skyco.online/faq" },
+  { file: "../routes/faq.tsx", title: "SkyCo FAQ: tools, privacy and using SkyCo on mobile", canonical: "https://skyco.online/faq" },
   { file: "../routes/support.tsx", title: "SkyCo support: report a problem or ask a question", canonical: "https://skyco.online/support" },
   { file: "../routes/status.tsx", title: "SkyCo product status: published and planned tools", canonical: "https://skyco.online/status" },
   { file: "../routes/privacy.tsx", title: "Privacy policy for SkyCo web tools", canonical: "https://skyco.online/privacy" },
