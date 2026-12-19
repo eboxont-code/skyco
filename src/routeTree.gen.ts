@@ -13,10 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as ChronosRouteImport } from './routes/chronos'
-import { Route as CurrenseeRouteImport } from './routes/currensee'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as FinanceRouteImport } from './routes/finance'
-import { Route as FinanceFriendRouteImport } from './routes/finance-friend'
 import { Route as FloatRouteImport } from './routes/float'
 import { Route as GroceryRouteImport } from './routes/grocery'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
@@ -25,12 +22,8 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as CurrenseePairRouteImport } from './routes/currensee_.$pair'
-import { Route as CurrenseeRatesRouteImport } from './routes/currensee_.rates'
 import { Route as FloatSlugRouteImport } from './routes/float_.$slug'
 import { Route as GuidesBudgetingInAustraliaForNewArrivalsRouteImport } from './routes/guides.budgeting-in-australia-for-new-arrivals'
-import { Route as GuidesSendingMoneyToNepalFromAustraliaRouteImport } from './routes/guides.sending-money-to-nepal-from-australia'
-import { Route as ApiV1RatesRouteImport } from './routes/api/v1/rates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,9 +45,6 @@ const ChronosRoute = ChronosRouteImport.update({
   path: '/chronos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CurrenseeRoute = CurrenseeRouteImport.update({
-  id: '/currensee',
-  path: '/currensee',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -62,14 +52,8 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FinanceRoute = FinanceRouteImport.update({
-  id: '/finance',
-  path: '/finance',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FinanceFriendRoute = FinanceFriendRouteImport.update({
-  id: '/finance-friend',
-  path: '/finance-friend',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FloatRoute = FloatRouteImport.update({
@@ -112,14 +96,8 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CurrenseePairRoute = CurrenseePairRouteImport.update({
-  id: '/currensee_/$pair',
-  path: '/currensee/$pair',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CurrenseeRatesRoute = CurrenseeRatesRouteImport.update({
-  id: '/currensee_/rates',
-  path: '/currensee/rates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FloatSlugRoute = FloatSlugRouteImport.update({
@@ -133,27 +111,13 @@ const GuidesBudgetingInAustraliaForNewArrivalsRoute =
     path: '/guides/budgeting-in-australia-for-new-arrivals',
     getParentRoute: () => rootRouteImport,
   } as any)
-const GuidesSendingMoneyToNepalFromAustraliaRoute =
-  GuidesSendingMoneyToNepalFromAustraliaRouteImport.update({
-    id: '/guides/sending-money-to-nepal-from-australia',
-    path: '/guides/sending-money-to-nepal-from-australia',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiV1RatesRoute = ApiV1RatesRouteImport.update({
-  id: '/api/v1/rates',
-  path: '/api/v1/rates',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/changelog': typeof ChangelogRoute
   '/chronos': typeof ChronosRoute
-  '/currensee': typeof CurrenseeRoute
   '/faq': typeof FaqRoute
-  '/finance': typeof FinanceRoute
-  '/finance-friend': typeof FinanceFriendRoute
   '/float': typeof FloatRoute
   '/grocery': typeof GroceryRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -162,22 +126,15 @@ export interface FileRoutesByFullPath {
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
-  '/currensee/$pair': typeof CurrenseePairRoute
-  '/currensee/rates': typeof CurrenseeRatesRoute
   '/float/$slug': typeof FloatSlugRoute
   '/guides/budgeting-in-australia-for-new-arrivals': typeof GuidesBudgetingInAustraliaForNewArrivalsRoute
-  '/guides/sending-money-to-nepal-from-australia': typeof GuidesSendingMoneyToNepalFromAustraliaRoute
-  '/api/v1/rates': typeof ApiV1RatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/changelog': typeof ChangelogRoute
   '/chronos': typeof ChronosRoute
-  '/currensee': typeof CurrenseeRoute
   '/faq': typeof FaqRoute
-  '/finance': typeof FinanceRoute
-  '/finance-friend': typeof FinanceFriendRoute
   '/float': typeof FloatRoute
   '/grocery': typeof GroceryRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -186,12 +143,8 @@ export interface FileRoutesByTo {
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
-  '/currensee/$pair': typeof CurrenseePairRoute
-  '/currensee/rates': typeof CurrenseeRatesRoute
   '/float/$slug': typeof FloatSlugRoute
   '/guides/budgeting-in-australia-for-new-arrivals': typeof GuidesBudgetingInAustraliaForNewArrivalsRoute
-  '/guides/sending-money-to-nepal-from-australia': typeof GuidesSendingMoneyToNepalFromAustraliaRoute
-  '/api/v1/rates': typeof ApiV1RatesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -199,10 +152,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/changelog': typeof ChangelogRoute
   '/chronos': typeof ChronosRoute
-  '/currensee': typeof CurrenseeRoute
   '/faq': typeof FaqRoute
-  '/finance': typeof FinanceRoute
-  '/finance-friend': typeof FinanceFriendRoute
   '/float': typeof FloatRoute
   '/grocery': typeof GroceryRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -211,12 +161,8 @@ export interface FileRoutesById {
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
-  '/currensee_/$pair': typeof CurrenseePairRoute
-  '/currensee_/rates': typeof CurrenseeRatesRoute
   '/float_/$slug': typeof FloatSlugRoute
   '/guides/budgeting-in-australia-for-new-arrivals': typeof GuidesBudgetingInAustraliaForNewArrivalsRoute
-  '/guides/sending-money-to-nepal-from-australia': typeof GuidesSendingMoneyToNepalFromAustraliaRoute
-  '/api/v1/rates': typeof ApiV1RatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -225,10 +171,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/changelog'
     | '/chronos'
-    | '/currensee'
     | '/faq'
-    | '/finance'
-    | '/finance-friend'
     | '/float'
     | '/grocery'
     | '/llms.txt'
@@ -237,22 +180,15 @@ export interface FileRouteTypes {
     | '/status'
     | '/support'
     | '/terms'
-    | '/currensee/$pair'
-    | '/currensee/rates'
     | '/float/$slug'
     | '/guides/budgeting-in-australia-for-new-arrivals'
-    | '/guides/sending-money-to-nepal-from-australia'
-    | '/api/v1/rates'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/changelog'
     | '/chronos'
-    | '/currensee'
     | '/faq'
-    | '/finance'
-    | '/finance-friend'
     | '/float'
     | '/grocery'
     | '/llms.txt'
@@ -261,22 +197,15 @@ export interface FileRouteTypes {
     | '/status'
     | '/support'
     | '/terms'
-    | '/currensee/$pair'
-    | '/currensee/rates'
     | '/float/$slug'
     | '/guides/budgeting-in-australia-for-new-arrivals'
-    | '/guides/sending-money-to-nepal-from-australia'
-    | '/api/v1/rates'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/changelog'
     | '/chronos'
-    | '/currensee'
     | '/faq'
-    | '/finance'
-    | '/finance-friend'
     | '/float'
     | '/grocery'
     | '/llms.txt'
@@ -285,12 +214,8 @@ export interface FileRouteTypes {
     | '/status'
     | '/support'
     | '/terms'
-    | '/currensee_/$pair'
-    | '/currensee_/rates'
     | '/float_/$slug'
     | '/guides/budgeting-in-australia-for-new-arrivals'
-    | '/guides/sending-money-to-nepal-from-australia'
-    | '/api/v1/rates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -298,10 +223,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ChangelogRoute: typeof ChangelogRoute
   ChronosRoute: typeof ChronosRoute
-  CurrenseeRoute: typeof CurrenseeRoute
   FaqRoute: typeof FaqRoute
-  FinanceRoute: typeof FinanceRoute
-  FinanceFriendRoute: typeof FinanceFriendRoute
   FloatRoute: typeof FloatRoute
   GroceryRoute: typeof GroceryRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
@@ -310,12 +232,8 @@ export interface RootRouteChildren {
   StatusRoute: typeof StatusRoute
   SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
-  CurrenseePairRoute: typeof CurrenseePairRoute
-  CurrenseeRatesRoute: typeof CurrenseeRatesRoute
   FloatSlugRoute: typeof FloatSlugRoute
   GuidesBudgetingInAustraliaForNewArrivalsRoute: typeof GuidesBudgetingInAustraliaForNewArrivalsRoute
-  GuidesSendingMoneyToNepalFromAustraliaRoute: typeof GuidesSendingMoneyToNepalFromAustraliaRoute
-  ApiV1RatesRoute: typeof ApiV1RatesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -348,32 +266,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChronosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/currensee': {
-      id: '/currensee'
-      path: '/currensee'
-      fullPath: '/currensee'
-      preLoaderRoute: typeof CurrenseeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/faq': {
       id: '/faq'
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/finance': {
-      id: '/finance'
-      path: '/finance'
-      fullPath: '/finance'
-      preLoaderRoute: typeof FinanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/finance-friend': {
-      id: '/finance-friend'
-      path: '/finance-friend'
-      fullPath: '/finance-friend'
-      preLoaderRoute: typeof FinanceFriendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/float': {
@@ -432,20 +329,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/currensee_/$pair': {
-      id: '/currensee_/$pair'
-      path: '/currensee/$pair'
-      fullPath: '/currensee/$pair'
-      preLoaderRoute: typeof CurrenseePairRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/currensee_/rates': {
-      id: '/currensee_/rates'
-      path: '/currensee/rates'
-      fullPath: '/currensee/rates'
-      preLoaderRoute: typeof CurrenseeRatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/float_/$slug': {
       id: '/float_/$slug'
       path: '/float/$slug'
@@ -460,20 +343,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesBudgetingInAustraliaForNewArrivalsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guides/sending-money-to-nepal-from-australia': {
-      id: '/guides/sending-money-to-nepal-from-australia'
-      path: '/guides/sending-money-to-nepal-from-australia'
-      fullPath: '/guides/sending-money-to-nepal-from-australia'
-      preLoaderRoute: typeof GuidesSendingMoneyToNepalFromAustraliaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/v1/rates': {
-      id: '/api/v1/rates'
-      path: '/api/v1/rates'
-      fullPath: '/api/v1/rates'
-      preLoaderRoute: typeof ApiV1RatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -482,10 +351,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ChangelogRoute: ChangelogRoute,
   ChronosRoute: ChronosRoute,
-  CurrenseeRoute: CurrenseeRoute,
   FaqRoute: FaqRoute,
-  FinanceRoute: FinanceRoute,
-  FinanceFriendRoute: FinanceFriendRoute,
   FloatRoute: FloatRoute,
   GroceryRoute: GroceryRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
@@ -494,14 +360,9 @@ const rootRouteChildren: RootRouteChildren = {
   StatusRoute: StatusRoute,
   SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
-  CurrenseePairRoute: CurrenseePairRoute,
-  CurrenseeRatesRoute: CurrenseeRatesRoute,
   FloatSlugRoute: FloatSlugRoute,
   GuidesBudgetingInAustraliaForNewArrivalsRoute:
     GuidesBudgetingInAustraliaForNewArrivalsRoute,
-  GuidesSendingMoneyToNepalFromAustraliaRoute:
-    GuidesSendingMoneyToNepalFromAustraliaRoute,
-  ApiV1RatesRoute: ApiV1RatesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

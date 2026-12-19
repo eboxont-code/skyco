@@ -13,7 +13,7 @@ export function buildLlmsContent(
   return [
     "# SkyCo",
     "",
-    `> SkyCo is a founder-led software studio building small web tools for everyday life. ${live.length} products are live today.`,
+    `> SkyCo is a mobile-first home for three focused browser tools: Chronos for seven-calendar dates, Grocery Packs for shopping lists and Float for planning spendable money. ${live.length} products are live today.`,
     "",
     "SkyCo is the single home for a family of focused, no-clutter web tools. Every live product runs at a path on skyco.online.",
     "",

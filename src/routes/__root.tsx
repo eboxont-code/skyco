@@ -135,19 +135,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "This SkyCo page does not exist. Use the links to get back to the hub or one of the five tools.",
+          "This SkyCo page does not exist. Use the links to get back to the hub or one of the three tools.",
       },
       { property: "og:title", content: "Page not found | SkyCo" },
       {
         property: "og:description",
         content:
-          "This SkyCo page does not exist. Use the links to get back to the hub or one of the five tools.",
+          "This SkyCo page does not exist. Use the links to get back to the hub or one of the three tools.",
       },
       { name: "twitter:title", content: "Page not found | SkyCo" },
       {
         name: "twitter:description",
         content:
-          "This SkyCo page does not exist. Use the links to get back to the hub or one of the five tools.",
+          "This SkyCo page does not exist. Use the links to get back to the hub or one of the three tools.",
       },
       { property: "og:image", content: "https://skyco.online/og/not-found.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -267,9 +267,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet />
-      <MobileTabBar /> breaks all child routes. */}
+      {/* Keep the outlet first so every file route can render inside the shared app shell. */}
       <Outlet />
+      <MobileTabBar />
     </QueryClientProvider>
   );
 }

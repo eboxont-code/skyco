@@ -2,7 +2,7 @@ import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
 
-const UPDATED = "13 December 2026";
+const UPDATED = "19 December 2026";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({

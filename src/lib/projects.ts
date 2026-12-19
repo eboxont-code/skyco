@@ -46,7 +46,7 @@ export const projectRegistry: SkyCoProject[] = [
   {
     slug: "grocery-packs",
     job: "Start with a practical shopping list grouped by store section.",
-    name: "Grocery Packs",
+    name: "SkyCo Grocery Packs",
     tagline: "Ready-to-use shopping lists",
     description:
       "Choose a sample grocery pack, size it for your household and work through a list grouped by store section.",

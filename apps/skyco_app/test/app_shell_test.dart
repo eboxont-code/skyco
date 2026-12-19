@@ -13,8 +13,6 @@ void main() {
     expect(find.text('Chronos'), findsOneWidget);
     expect(find.text('Grocery Packs'), findsOneWidget);
     expect(find.text('Float'), findsOneWidget);
-    expect(find.text('CurrenSee'), findsNothing);
-    expect(find.text('My Finance Friend'), findsNothing);
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
