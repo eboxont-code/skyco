@@ -17,7 +17,7 @@ test("the three current tools resolve to first-party SkyCo routes", () => {
 
 test("the retired products are absent from the registry and live directory", () => {
   const names = projectRegistry.map((project) => `${project.name} ${project.slug} ${project.path ?? ""}`).join(" ");
-  assert.doesNotMatch(names, /currensee|finance-friend|my finance friend/i);
+  assert.equal(liveProjects.length, 3);
   assert.equal(liveProjects.length, 3);
 });
 

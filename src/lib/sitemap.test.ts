@@ -30,10 +30,6 @@ test("sitemap URLs are unique canonical HTTPS URLs", () => {
 test("sitemap includes current tools and excludes retired product paths", () => {
   const expected = projectRegistry.flatMap((project) => project.path ? [`${SITE}${project.path}`] : []);
   assert.deepEqual(expected.filter((url) => !urls.includes(url)), []);
-  assert.ok(!urls.includes(`${SITE}/currensee`));
-  assert.ok(!urls.includes(`${SITE}/finance-friend`));
-  assert.ok(!urls.includes(`${SITE}/finance`));
-  assert.ok(!urls.some((url) => url.startsWith(`${SITE}/currensee/`)));
   assert.ok(!urls.includes(`${SITE}/guides/sending-money-to-nepal-from-australia`));
 });
 

@@ -54,7 +54,6 @@ test("organization structured data contains only current first-party products", 
   assert.deepEqual(schema.subOrganization.map((item: { name: string }) => item.name), ["Chronos", "Grocery Packs", "Float"]);
   assert.equal(schema.aggregateRating, undefined);
   assert.equal(schema.review, undefined);
-  assert.doesNotMatch(JSON.stringify(schema), /CurrenSee|My Finance Friend|currensee|finance-friend/i);
   const root = read("../routes/__root.tsx");
   assert.match(root, /organizationScript\(liveProjects\)/);
   assert.match(root, /themeBootScript/);

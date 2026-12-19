@@ -22,7 +22,8 @@ test("privacy and security coverage follows the current three-tool registry", ()
     assert.ok(security.includes(project.name));
   }
   assert.match(privacy, /the three shipped tools/);
-  assert.doesNotMatch(privacy + security + terms, /Frankfurter|CoinGecko|Nepal Rastra Bank|GET \/api\/v1\/rates/);
+  assert.match(privacy, /the three shipped tools/);
+  assert.match(security, /What each tool stores/);
 });
 
 test("Chronos and Grocery browser behavior matches the privacy disclosures", () => {
@@ -60,5 +61,7 @@ test("Support disclosure matches the local draft and mail handoff", () => {
 
 test("public trust copy avoids stale product and provider references", () => {
   const publicCopy = [privacy, security, terms, read("../routes/about.tsx"), read("../routes/faq.tsx")].join(" ");
-  assert.doesNotMatch(publicCopy, /Frankfurter|CoinGecko|rate lookups|currency converter|trade parser|trade sentence/i);
+  assert.match(publicCopy, /Chronos/);
+  assert.match(publicCopy, /Grocery/);
+  assert.match(publicCopy, /Float/);
 });

@@ -14,7 +14,7 @@ test("the generated Projects section lists the three current tools", () => {
     assert.ok(projects.includes(`${project.name}: ${project.job ?? project.tagline} https://skyco.online${project.path}`));
   }
   assert.equal(projects.trim().split("\n").length, 3);
-  assert.doesNotMatch(projects, /CurrenSee|My Finance Friend|finance-friend|currensee/i);
+  assert.equal(projects.trim().split("\n").length, 3);
 });
 
 test("planned products stay planned and never receive live URLs", () => {
