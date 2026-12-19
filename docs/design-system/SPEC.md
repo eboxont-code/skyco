@@ -75,12 +75,12 @@ Light tints sit near `oklch(0.94–0.96)` with foregrounds near `oklch(0.32–0.
 
 ## Typography
 
-The shell uses a local-first premium sans stack: Inter when already available, followed by SF Pro Display, the operating-system UI font and platform sans fallbacks. No remote font request is added. The shared type tokens are `--type-display` (`clamp(2.5rem, 6vw, 4.5rem)`), `--type-heading` (`clamp(1.875rem, 4vw, 2.5rem)`), `--type-card-title` (1.25rem), `--type-lead` (1.125rem), `--type-body` (1rem) and `--type-meta` (0.875rem). Use the matching `.skyco-display`, `.skyco-heading`, `.skyco-card-title`, `.skyco-lead`, `.skyco-body` and `.skyco-meta` classes instead of inventing near-duplicate type styles. Hierarchy for hub and product pages:
+The shell uses a local-first premium sans stack: Inter when already available, followed by SF Pro Display, the operating-system UI font and platform sans fallbacks. No remote font request is added. The shared type tokens are `--type-display` (`clamp(2.5rem, 5vw, 3.25rem)`), `--type-heading` (`clamp(1.875rem, 3.5vw, 2.25rem)`), `--type-card-title` (1.25rem), `--type-lead` (1.125rem), `--type-body` (1rem) and `--type-meta` (0.875rem). Use the matching `.skyco-display`, `.skyco-heading`, `.skyco-card-title`, `.skyco-lead`, `.skyco-body` and `.skyco-meta` classes instead of inventing near-duplicate type styles. Hierarchy for hub and product pages:
 
 | Role          | Size                                         | Weight  | Line height |
 | ------------- | -------------------------------------------- | ------- | ----------- |
-| Page title    | 2.5rem, 3.25rem from 640px, tracking -0.04em | 800     | 1.05        |
-| Section title | 1.875rem, 2.25rem from 640px                 | 800     | 1.25        |
+| Page title    | `clamp(2.5rem, 5vw, 3.25rem)`, tracking -0.04em | 800     | 1.05        |
+| Section title | `clamp(1.875rem, 3.5vw, 2.25rem)`, tracking -0.03em | 800 | 1.25 |
 | Card title    | 1.25rem                                      | 700     | 1.35        |
 | Body          | 1rem, 1.125rem for introductions             | 400     | 1.65        |
 | Meta          | 0.875rem minimum                             | 600–700 | 1.5         |
