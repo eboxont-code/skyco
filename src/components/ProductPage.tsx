@@ -102,6 +102,12 @@ export function ProductPage({
                 <h1 className="skyco-display min-w-0 text-foreground">{project.name}</h1>
               </div>
               <p className="skyco-lead mt-4 text-muted-foreground">{project.tagline}</p>
+              <p className="mt-3 max-w-2xl text-base font-semibold leading-relaxed text-foreground">
+                {intro}
+              </p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                {headline}
+              </p>
 
               <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <a
