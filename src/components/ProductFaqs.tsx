@@ -8,15 +8,15 @@ const groups = [
     faqs: [
       [
         "Which calendars are shown?",
-        "Gregorian, Hijri (Islamic), Hebrew, Chinese, Persian and Indian Saka, calculated by your browser.",
+        "Gregorian, Nepali (Bikram Sambat), Hijri (Islamic), Hebrew, Chinese, Persian and Indian Saka, calculated in your browser.",
       ],
       [
         "Does it list festivals or holidays?",
-        "No. Chronos shows dates only. Check observances with your community or an official source.",
+        "No. Chronos shows calendar dates and readings, not an authoritative festival or holiday list. Check observances with your community or an official source.",
       ],
       [
         "Is Indian Saka the same as Nepali Bikram Sambat?",
-        "No. Chronos shows the Indian national Saka calendar, not Bikram Sambat.",
+        "No. They are separate calendar systems. Chronos shows Nepali Bikram Sambat and the Indian national Saka calendar as distinct readings.",
       ],
     ],
   },
