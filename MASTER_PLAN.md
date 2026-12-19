@@ -10,7 +10,7 @@
 | Grocery Packs | `/grocery` | Start with a practical shopping list.              |
 | Float         | `/float`   | See what remains after pay, bills and instalments. |
 
-Budget & Expenses and Daily Notes remain ideas only. They have no published routes.
+Daily Notes remains an idea only and has no published route.
 
 ## Experience principles
 

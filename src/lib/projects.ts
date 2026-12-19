@@ -77,15 +77,6 @@ export const projectRegistry: SkyCoProject[] = [
     candidates: [],
   },
   {
-    slug: "budget",
-    name: "Budget & Expenses",
-    tagline: "A straightforward money tracker",
-    description:
-      "Enter what you spent, see where it goes, and get on with your day. No spreadsheets to maintain.",
-    icon: "wallet",
-    candidates: [],
-  },
-  {
     slug: "notes",
     name: "Daily Notes",
     tagline: "One quiet place for a thought",

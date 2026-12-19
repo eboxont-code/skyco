@@ -29,11 +29,11 @@ test("the live directory contains exactly three published tools", () => {
   );
 });
 
-test("Budget & Expenses and Daily Notes remain planned without routes", () => {
+test("Daily Notes remains planned without a route", () => {
   const { upcoming } = splitDirectory(fallbackDirectory);
   assert.deepEqual(
     upcoming.map((project) => project.name),
-    ["Budget & Expenses", "Daily Notes"],
+    ["Daily Notes"],
   );
   assert.ok(
     upcoming.every((project) => !project.live && !project.path && project.candidates.length === 0),
