@@ -155,6 +155,21 @@ test("support product FAQs include only the three currently published tools", ()
   }
   assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
   assert.equal((source.match(/ {4}name: "/g) ?? []).length, 3);
+  assert.match(
+    source,
+    /Gregorian, Nepali \(Bikram Sambat\), Hijri \(Islamic\), Hebrew, Chinese, Persian and Indian Saka/,
+  );
+  assert.match(
+    source,
+    /Chronos shows Nepali Bikram Sambat and the Indian national Saka calendar as distinct readings/,
+  );
+  assert.doesNotMatch(source, /Indian national Saka calendar, not Bikram Sambat/);
+
+  const contexts = read("./tool-context.ts");
+  assert.ok(
+    contexts.includes('export type HubPath = "/chronos" | "/grocery" | "/float";'),
+  );
+  assert.doesNotMatch(contexts, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
 });
 
 test("support contact form only lists current topics and published tools", () => {
