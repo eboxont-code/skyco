@@ -1,5 +1,7 @@
 # SkyCo design system
 
+> **Plan authority:** This file describes the current implemented design-system baseline. It is a supporting technical reference, not a competing brand plan or a final approval of the future visual identity. P2 of MASTER_PLAN.md governs the premium SkyCo design direction and must review these tokens and components. Retain existing values only where they support the approved direction, accessibility and verified implementation.
+
 This is the visual and interaction contract for skyco.online. Phase 1 records the tokens and rules. Phase 2 applies them to the hub shell. Product tools keep their current jobs and data behaviour.
 
 Contrast figures below were measured on 13 December 2026. Each OKLCH token was converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body text stays AAA. Links and button labels are AA (4.5:1) so the sky accent can stay bright. Card borders are hairlines. Field borders are scored as non-text UI contrast (3:1).
