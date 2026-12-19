@@ -97,6 +97,12 @@
   --content-max: 76rem;
   --reading-max: 48rem;
   --section-space: clamp(3.5rem, 7vw, 6rem);
+  --type-display: clamp(2.5rem, 6vw, 4.5rem);
+  --type-heading: clamp(1.875rem, 4vw, 2.5rem);
+  --type-card-title: 1.25rem;
+  --type-lead: 1.125rem;
+  --type-body: 1rem;
+  --type-meta: 0.875rem;
   --radius: 0.75rem;
   --background: oklch(0.985 0.008 90);
   --section-tint: oklch(0.965 0.012 90);
@@ -400,6 +406,53 @@
 }
 .skyco-section {
   padding-block: var(--section-space);
+}
+.skyco-display {
+  font-size: var(--type-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.skyco-heading {
+  font-size: var(--type-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.skyco-card-title {
+  font-size: var(--type-card-title);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.skyco-lead {
+  font-size: var(--type-lead);
+  font-weight: 400;
+  line-height: 1.55;
+}
+.skyco-body {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.65;
+}
+.skyco-meta {
+  font-size: var(--type-meta);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Use this frame for genuine, current product screenshots and interface captures. */
+.skyco-preview-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 0.5rem);
+  background: var(--card);
+  box-shadow: var(--shadow-elevate);
+}
+.skyco-preview-frame img,
+.skyco-preview-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media print {
