@@ -51,3 +51,9 @@ test("remaining product surfaces preserve accurate local-data wording", () => {
   assert.doesNotMatch(terms, /meal plan|cookery|kitchen/i);
   assert.match(grocery, /ready shopping list/i);
 });
+
+test("shared product pages render their route-specific purpose and explanation", () => {
+  const productPage = read("../components/ProductPage.tsx");
+  assert.match(productPage, /\{intro\}/);
+  assert.match(productPage, /\{headline\}/);
+});
