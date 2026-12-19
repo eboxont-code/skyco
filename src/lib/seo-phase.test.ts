@@ -171,9 +171,7 @@ test("support product FAQs include only the three currently published tools", ()
   assert.doesNotMatch(source, /Indian national Saka calendar, not Bikram Sambat/);
 
   const contexts = read("./tool-context.ts");
-  assert.ok(
-    contexts.includes('export type HubPath = "/chronos" | "/grocery" | "/float";'),
-  );
+  assert.ok(contexts.includes('export type HubPath = "/chronos" | "/grocery" | "/float";'));
   assert.doesNotMatch(contexts, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
 });
 
