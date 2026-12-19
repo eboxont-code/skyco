@@ -242,6 +242,17 @@ function PrivacyPage() {
           </li>
         </ul>
 
+        <h2 id="cookies" className="scroll-mt-24">
+          Cookies and browser storage
+        </h2>
+        <p>
+          SkyCo does not use advertising or behavioural tracking cookies. Product preferences and
+          saved entries described above use browser local storage, while the Support draft uses
+          session storage. Those browser storage mechanisms are separate from cookies. Chronos puts
+          the selected date in the page URL. Float share links contain URL-safe Base64 planner data
+          only after you confirm sharing; Base64 is not encryption.
+        </p>
+
         <h3>Theme preference</h3>
         <p>
           The header control stores your colour theme in this browser&rsquo;s local storage under
@@ -249,6 +260,18 @@ function PrivacyPage() {
           <code>light</code> or <code>dark</code>. It is not sent to SkyCo. If storage is blocked,
           the page follows the device setting for that visit only and the choice is forgotten when
           you leave.
+        </p>
+
+        <h2 id="retention-and-deletion" className="scroll-mt-24">
+          Retention and deletion
+        </h2>
+        <p>
+          Grocery settings and Float guest records remain in this browser until you remove them with
+          the product controls or clear this site's browser data. Chronos comparison and date-of-birth
+          inputs stay in page memory and reset when you leave or reload the page. The Support message
+          draft is kept in session storage while you write and is removed when you submit the form to
+          open your email app. The repository does not define an automatic deletion period for Float
+          waitlist submissions; contact support@skyco.online to request deletion.
         </p>
 
         <h2 id="children" className="scroll-mt-24">
