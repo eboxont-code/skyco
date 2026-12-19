@@ -109,10 +109,19 @@ function Index() {
         <Mission directory={directory} />
         <TrustBand />
         <AboutStudio />
-        <section id="faqs" aria-labelledby="common-questions-heading" className="px-4 py-14 sm:px-6 sm:py-20">
+        <section
+          id="faqs"
+          aria-labelledby="common-questions-heading"
+          className="px-4 py-14 sm:px-6 sm:py-20"
+        >
           <div className="mx-auto max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">Good to know</p>
-            <h2 id="common-questions-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
+              Good to know
+            </p>
+            <h2
+              id="common-questions-heading"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+            >
               Common questions, clear answers.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
