@@ -160,6 +160,16 @@ test("changelog records the P3 showroom release on its actual ship date", () => 
   assert.match(source, /real working interfaces/);
 });
 
+test("published budgeting guide does not promote retired or unavailable tools", () => {
+  const guide = read("../routes/guides.budgeting-in-australia-for-new-arrivals.tsx");
+  assert.doesNotMatch(
+    guide,
+    /CurrenSee|My Finance Friend|\\/currensee|\\/finance-friend|sending-money-to-nepal-from-australia/,
+  );
+  assert.match(guide, /A reference rate is not a transfer quote/);
+  assert.match(guide, /compare the final amount each transfer service says will arrive/);
+});
+
 test("support product FAQs include only the three currently published tools", () => {
   const source = read("../components/ProductFaqs.tsx");
   for (const name of ["Chronos", "Grocery Packs", "Float"]) {
