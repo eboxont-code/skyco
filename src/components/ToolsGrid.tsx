@@ -54,8 +54,13 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
       <div className="skyco-container">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">The collection</p>
-            <h2 id="tools-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
+              The collection
+            </p>
+            <h2
+              id="tools-heading"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+            >
               Three tools. Three everyday jobs.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -98,7 +103,10 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
                   </p>
                   <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-sky-deep">
                     {definition?.verb ?? "Explore product"}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
                 </div>
               </Link>
@@ -113,11 +121,27 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
 function ProductPreview({ slug }: { slug: string }) {
   if (slug === "chronos") {
     return (
-      <div aria-hidden="true" className="min-h-36 rounded-2xl border border-border bg-section-tint p-4">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">One date / seven readings</p>
+      <div
+        aria-hidden="true"
+        className="min-h-36 rounded-2xl border border-border bg-section-tint p-4"
+      >
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+          One date / seven readings
+        </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          {["Gregorian", "Bikram Sambat", "Hijri", "Hebrew", "Chinese", "Persian", "Indian Saka"].map((name) => (
-            <span key={name} className="rounded-lg border border-border bg-card px-2 py-2 text-xs font-semibold text-foreground">
+          {[
+            "Gregorian",
+            "Bikram Sambat",
+            "Hijri",
+            "Hebrew",
+            "Chinese",
+            "Persian",
+            "Indian Saka",
+          ].map((name) => (
+            <span
+              key={name}
+              className="rounded-lg border border-border bg-card px-2 py-2 text-xs font-semibold text-foreground"
+            >
               {name}
             </span>
           ))}
@@ -128,14 +152,22 @@ function ProductPreview({ slug }: { slug: string }) {
 
   if (slug === "grocery-packs") {
     return (
-      <div aria-hidden="true" className="min-h-36 rounded-2xl border border-border bg-section-tint p-4">
+      <div
+        aria-hidden="true"
+        className="min-h-36 rounded-2xl border border-border bg-section-tint p-4"
+      >
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Easy Week / sample list</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            Easy Week / sample list
+          </p>
           <ShoppingBasket className="h-4 w-4 text-sky-deep" />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {["Produce", "Meat and fish", "Dairy and chilled", "Pantry"].map((name) => (
-            <span key={name} className="flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground">
+            <span
+              key={name}
+              className="flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground"
+            >
               <span className="h-2 w-2 rounded-full bg-sky-deep" />
               {name}
             </span>
@@ -146,8 +178,13 @@ function ProductPreview({ slug }: { slug: string }) {
   }
 
   return (
-    <div aria-hidden="true" className="min-h-36 rounded-2xl border border-border bg-section-tint p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">A clearer spending picture</p>
+    <div
+      aria-hidden="true"
+      className="min-h-36 rounded-2xl border border-border bg-section-tint p-4"
+    >
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+        A clearer spending picture
+      </p>
       <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <div className="rounded-xl border border-border bg-card p-3 text-center">
           <p className="text-xs font-semibold text-foreground">Pay in</p>
