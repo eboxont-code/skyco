@@ -1,16 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { SUPPORT_EMAIL } from "@/lib/site-nav";
 
-const topics = [
-  "General",
-  "CurrenSee",
-  "Chronos",
-  "Finance Friend",
-  "Grocery",
-  "Float",
-  "Security",
-];
-const products = ["CurrenSee", "Chronos", "My Finance Friend", "Grocery Packs", "The SkyCo site"];
+const topics = ["General", "Bug report", "Feature or product idea", "Privacy or security"];
+const products = ["The SkyCo site", "Chronos", "Grocery Packs", "Float"];
 
 const field =
   "mt-1 min-h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
