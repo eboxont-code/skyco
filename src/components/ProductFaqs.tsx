@@ -3,24 +3,6 @@ import { Link } from "@tanstack/react-router";
 
 const groups = [
   {
-    name: "CurrenSee",
-    to: "/currensee",
-    faqs: [
-      [
-        "Where do the rates come from?",
-        "Currency rates come from Frankfurter (European Central Bank reference rates) and crypto prices from CoinGecko. If the provider fails, CurrenSee shows an error instead of an old number.",
-      ],
-      [
-        "Can I convert Bitcoin?",
-        "Yes. BTC, ETH and SOL are available alongside common currencies. Choose them in the From or To list.",
-      ],
-      [
-        "Why is my amount rejected?",
-        "The amount must be a number above zero, such as 25 or 19.99.",
-      ],
-    ],
-  },
-  {
     name: "Chronos",
     to: "/chronos",
     faqs: [
@@ -36,21 +18,6 @@ const groups = [
         "Is Indian Saka the same as Nepali Bikram Sambat?",
         "No. Chronos shows the Indian national Saka calendar, not Bikram Sambat.",
       ],
-    ],
-  },
-  {
-    name: "My Finance Friend",
-    to: "/finance-friend",
-    faqs: [
-      [
-        "Is my trade saved?",
-        "No. The preview reads your sentence in the page and keeps nothing after you leave or refresh.",
-      ],
-      [
-        "Does it connect to a broker?",
-        "No. It never asks for broker or bank logins and cannot place trades.",
-      ],
-      ["Why does it say Not calculated?", "If you do not type a price, it will not guess one."],
     ],
   },
   {
