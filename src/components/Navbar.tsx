@@ -100,8 +100,8 @@ export function Navbar({
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         opaque
-          ? "border-b border-border bg-background/75 shadow-[var(--shadow-elevate)] backdrop-blur-xl backdrop-saturate-150"
-          : "border-b border-transparent bg-background/40 backdrop-blur-md",
+          ? "border-b border-border bg-background/95 shadow-sm backdrop-blur-md"
+          : "border-b border-border/70 bg-background/85 backdrop-blur-sm",
       )}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-2">
