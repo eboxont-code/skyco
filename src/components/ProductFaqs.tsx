@@ -12,7 +12,7 @@ const groups = [
       ],
       [
         "Does it list festivals or holidays?",
-        "No. Chronos shows calendar dates and readings, not an authoritative festival or holiday list. Check observances with your community or an official source.",
+        "Yes. Chronos shows selected monthly observances for some calendars as reference dates, where available. It is not a complete or authoritative holiday calendar; local moon sightings, panchang and regional rulings can differ.",
       ],
       [
         "Is Indian Saka the same as Nepali Bikram Sambat?",
