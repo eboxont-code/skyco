@@ -39,7 +39,7 @@ test("Float guest data stays local and share payload is disclosed as readable", 
   assert.match(floatGuest, /window\.localStorage\.setItem/);
   assert.match(privacy, /choose Keep my numbers as a guest/);
   assert.match(security, /not application-level encrypted/);
-  assert.match(floatShare, /Base64/);
+  assert.match(floatShare, /btoa\(binary\)/);
   assert.match(privacy, /Base64 is not encryption/);
   assert.match(security, /anyone with the link can decode and read those figures/);
   assert.match(terms, /Float is a planning aid/);
