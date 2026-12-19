@@ -3,6 +3,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
 import { fallbackDirectory, splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
+import {
+  BRAND_PHILOSOPHY,
+  BRAND_PHILOSOPHY_MEANING,
+  BRAND_POSITIONING,
+  BRAND_SHORT_DESCRIPTION,
+} from "@/lib/brand";
 
 export const Route = createFileRoute("/about")({
   loader: async (): Promise<ResolvedProject[]> => {
@@ -14,25 +20,15 @@ export const Route = createFileRoute("/about")({
   },
   head: () => ({
     meta: [
-      { title: "About SkyCo | A studio for small, useful web tools" },
-      {
-        name: "description",
-        content:
-          "SkyCo is a founder-led studio building three free browser tools for dates, shopping lists and spending plans.",
-      },
-      { property: "og:title", content: "About SkyCo" },
-      {
-        property: "og:description",
-        content: "A founder-led studio building small web tools that each do one job well.",
-      },
+      { title: "About SkyCo | Independent software studio" },
+      { name: "description", content: BRAND_SHORT_DESCRIPTION },
+      { property: "og:title", content: "About SkyCo | Independent software studio" },
+      { property: "og:description", content: BRAND_SHORT_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skyco.online/about" },
-      ...shareMeta("about", "SkyCo About page share card"),
-      { name: "twitter:title", content: "About SkyCo | A studio for small, useful web tools" },
-      {
-        name: "twitter:description",
-        content: "A founder-led studio building small web tools that each do one job well.",
-      },
+      ...shareMeta("about", "SkyCo — thoughtful software for everyday life"),
+      { name: "twitter:title", content: "About SkyCo | Independent software studio" },
+      { name: "twitter:description", content: BRAND_SHORT_DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/about" }],
     scripts: [breadcrumbScript([{ name: "About", path: "/about" }]), aboutScript()],
@@ -46,10 +42,13 @@ function AboutPage() {
   return (
     <PageShell
       eyebrow="About"
-      title="A studio for small, useful tools"
-      intro="SkyCo is a software company run by one person. Every product here started as a chore I kept repeating until building the tool was faster than doing it again."
+      title={BRAND_POSITIONING}
+      intro={BRAND_SHORT_DESCRIPTION}
     >
       <Prose>
+        <h2>{BRAND_PHILOSOPHY}</h2>
+        <p>{BRAND_PHILOSOPHY_MEANING}</p>
+
         <h2>One job per product</h2>
         <p>
           Most software grows until it needs a tutorial. I go the other way. A SkyCo product opens,
