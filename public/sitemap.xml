@@ -1,210 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://skyco.online/</loc><lastmod>2026-10-15</lastmod>
+<url>
+    <loc>https://skyco.online/</loc><lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://skyco.online/currensee</loc><lastmod>2026-10-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/aud-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/npr-to-aud</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/usd-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/npr-to-usd</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/npr-to-inr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/inr-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/aud-to-inr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/inr-to-aud</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/usd-to-aud</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/aud-to-usd</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/gbp-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/eur-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/nzd-to-aud</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/aud-to-nzd</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/qar-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/aed-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/sar-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/myr-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/jpy-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/krw-to-npr</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/currensee/rates</loc><lastmod>2026-10-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skyco.online/guides/sending-money-to-nepal-from-australia</loc><lastmod>2026-10-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
+<url>
     <loc>https://skyco.online/guides/budgeting-in-australia-for-new-arrivals</loc><lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://skyco.online/chronos</loc><lastmod>2026-10-15</lastmod>
+<url>
+    <loc>https://skyco.online/chronos</loc><lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://skyco.online/finance-friend</loc><lastmod>2026-10-15</lastmod>
+<url>
+    <loc>https://skyco.online/grocery</loc><lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://skyco.online/grocery</loc><lastmod>2026-10-15</lastmod>
+<url>
+    <loc>https://skyco.online/float</loc><lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://skyco.online/float</loc><lastmod>2026-10-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
+<url>
     <loc>https://skyco.online/about</loc><lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/faq</loc><lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/support</loc><lastmod>2026-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/status</loc><lastmod>2026-10-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/changelog</loc><lastmod>2026-10-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/security</loc><lastmod>2026-10-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/privacy</loc><lastmod>2026-10-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
-  <url>
+<url>
     <loc>https://skyco.online/terms</loc><lastmod>2026-10-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
-  <url><loc>https://skyco.online/currensee/cad-to-npr</loc><lastmod>2026-10-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/sgd-to-npr</loc><lastmod>2026-10-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/kwd-to-npr</loc><lastmod>2026-10-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/bhd-to-npr</loc><lastmod>2026-10-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/hkd-to-npr</loc><lastmod>2026-10-17</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/omr-to-npr</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://skyco.online/currensee/aud-to-sgd</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://skyco.online/currensee/aud-to-cad</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://skyco.online/currensee/btc-to-aud</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://skyco.online/currensee/eth-to-aud</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://skyco.online/float/afterpay-budget-calculator</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/fortnightly-budget-planner</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/weekly-budget-calculator</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/pay-cycle-budgeting</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/bnpl-instalment-tracker</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/how-much-of-my-pay-is-committed</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/50-30-20-budget-calculator</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/float/monthly-bills-to-weekly</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://skyco.online/currensee/chf-to-npr</loc><lastmod>2026-10-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/cny-to-npr</loc><lastmod>2026-10-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/npr-to-gbp</loc><lastmod>2026-10-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://skyco.online/currensee/npr-to-eur</loc><lastmod>2026-10-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://skyco.online/float/afterpay-budget-calculator</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/fortnightly-budget-planner</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/weekly-budget-calculator</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/pay-cycle-budgeting</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/bnpl-instalment-tracker</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/how-much-of-my-pay-is-committed</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/50-30-20-budget-calculator</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://skyco.online/float/monthly-bills-to-weekly</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
