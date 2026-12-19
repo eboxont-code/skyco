@@ -100,11 +100,11 @@ export function Navbar({
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         opaque
-          ? "border-b border-border bg-background/95 shadow-sm backdrop-blur-md"
-          : "border-b border-border/70 bg-background/85 backdrop-blur-sm",
+          ? "border-b border-border/80 bg-background/96 shadow-md backdrop-blur-xl"
+          : "border-b border-border/70 bg-background/92 shadow-sm backdrop-blur-md",
       )}
     >
-      <div className="skyco-header-container flex flex-nowrap items-center justify-between gap-1 py-2">
+      <div className="skyco-header-container flex flex-nowrap items-center justify-between gap-1 py-2.5 sm:py-3">
         <Link
           to="/"
           aria-current={pathname === "/" ? "page" : undefined}
@@ -230,7 +230,7 @@ export function Navbar({
           <button
             ref={menuToggle}
             aria-controls="skyco-mobile-menu"
-            className="md:hidden flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="md:hidden flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border/80 bg-card/75 p-2 text-foreground shadow-sm transition-colors hover:bg-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

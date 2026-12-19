@@ -4,13 +4,13 @@ import { splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { useWebMCPTools, text } from "@/lib/webmcp";
 
 const tools = {
-  chronos: { icon: CalendarDays, color: "chronos", verb: "Open calendar" },
-  "grocery-packs": { icon: ShoppingBasket, color: "grocery-packs", verb: "Open shopping list" },
-  float: { icon: Wallet, color: "float", verb: "Open spending planner" },
+  chronos: { icon: CalendarDays, color: "chronos", verb: "Explore Chronos" },
+  "grocery-packs": { icon: ShoppingBasket, color: "grocery-packs", verb: "Explore Grocery Packs" },
+  float: { icon: Wallet, color: "float", verb: "Explore Float" },
 } as const;
 
 export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
-  const { live: liveProjects, upcoming: upcomingProjects } = splitDirectory(directory);
+  const liveProjects = splitDirectory(directory).live;
 
   useWebMCPTools([
     {
@@ -50,68 +50,155 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
   ]);
 
   return (
-    <section id="tools" aria-labelledby="tools-heading" className="px-4 pb-7 pt-2 sm:px-6 sm:pb-12">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-5 flex items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
-              Your toolkit
+    <section id="tools" aria-labelledby="tools-heading" className="px-4 py-14 sm:px-6 sm:py-20">
+      <div className="skyco-container">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
+              The collection
             </p>
             <h2
               id="tools-heading"
-              className="mt-1 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
             >
-              Pick up where you need
+              Three tools. Three everyday jobs.
             </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Open the one that helps with what is in front of you. Each has a clear purpose and a
+              working experience you can try below.
+            </p>
           </div>
-          <span className="hidden rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground sm:inline-flex">
-            {liveProjects.length} tools
+          <span className="inline-flex w-fit rounded-full border border-border bg-card px-3 py-2 text-xs font-bold text-muted-foreground">
+            {String(liveProjects.length).padStart(2, "0")} published tools
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-          {liveProjects.map((project) => {
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {liveProjects.map((project, index) => {
             const definition = tools[project.slug as keyof typeof tools];
             const Icon = definition?.icon ?? CalendarDays;
+            const label = project.slug === "grocery-packs" ? "Grocery Packs" : project.name;
             return (
               <Link
                 key={project.slug}
                 to={project.path ?? "/"}
                 data-tool={project.slug}
-                className="app-tool-card group flex min-h-36 min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-40 sm:p-5"
+                className="app-tool-card group flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-5"
               >
-                <span className="app-tool-card__icon tool-badge shrink-0" aria-hidden="true">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span
-                    id={`tool-name-${project.slug}`}
-                    className="block text-lg font-bold text-foreground"
-                  >
-                    {project.name}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold tabular-nums tracking-[0.16em] text-muted-foreground">
+                    0{index + 1} / 03
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  <span className="tool-badge app-tool-card__icon shrink-0" aria-hidden="true">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                </div>
+                <div className="mt-4 min-w-0">
+                  <ProductPreview slug={project.slug} />
+                </div>
+                <div className="mt-5 flex flex-1 flex-col">
+                  <h3 className="text-xl font-bold text-foreground">{label}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {project.job ?? project.tagline}
-                  </span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-sky-deep">
-                    {definition?.verb ?? "Open tool"}
+                  </p>
+                  <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-sky-deep">
+                    {definition?.verb ?? "Explore product"}
                     <ArrowUpRight
                       className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </span>
-                </span>
+                </div>
               </Link>
             );
           })}
         </div>
-
-        {upcomingProjects.length > 0 && (
-          <p className="mt-5 text-sm text-muted-foreground">
-            More on the way: {upcomingProjects.map((project) => project.name).join(", ")}.
-          </p>
-        )}
       </div>
     </section>
+  );
+}
+
+function ProductPreview({ slug }: { slug: string }) {
+  if (slug === "chronos") {
+    return (
+      <div
+        aria-hidden="true"
+        className="min-h-36 rounded-2xl border border-border bg-section-tint p-4"
+      >
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+          One date / seven readings
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {[
+            "Gregorian",
+            "Bikram Sambat",
+            "Hijri",
+            "Hebrew",
+            "Chinese",
+            "Persian",
+            "Indian Saka",
+          ].map((name) => (
+            <span
+              key={name}
+              className="rounded-lg border border-border bg-card px-2 py-2 text-xs font-semibold text-foreground"
+            >
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "grocery-packs") {
+    return (
+      <div
+        aria-hidden="true"
+        className="min-h-36 rounded-2xl border border-border bg-section-tint p-4"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            Easy Week / sample list
+          </p>
+          <ShoppingBasket className="h-4 w-4 text-sky-deep" />
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {["Produce", "Meat and fish", "Dairy and chilled", "Pantry"].map((name) => (
+            <span
+              key={name}
+              className="flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground"
+            >
+              <span className="h-2 w-2 rounded-full bg-sky-deep" />
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="min-h-36 rounded-2xl border border-border bg-section-tint p-4"
+    >
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+        A clearer spending picture
+      </p>
+      <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="rounded-xl border border-border bg-card p-3 text-center">
+          <p className="text-xs font-semibold text-foreground">Pay in</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Income</p>
+        </div>
+        <span className="text-sm font-bold text-muted-foreground">−</span>
+        <div className="rounded-xl border border-border bg-card p-3 text-center">
+          <p className="text-xs font-semibold text-foreground">Money out</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Bills + instalments</p>
+        </div>
+      </div>
+      <div className="mt-2 rounded-xl bg-card px-3 py-2 text-center text-xs font-bold text-sky-deep">
+        Available to spend
+      </div>
+    </div>
   );
 }
