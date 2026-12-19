@@ -95,6 +95,7 @@
     sans-serif;
   --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --content-max: 76rem;
+  --product-max: 64rem;
   --reading-max: 48rem;
   --section-space: clamp(3.5rem, 7vw, 6rem);
   --type-display: clamp(2.5rem, 5vw, 3.25rem);
@@ -402,6 +403,10 @@
 }
 .skyco-reading {
   width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--reading-max));
+  margin-inline: auto;
+}
+.skyco-product {
+  width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--product-max));
   margin-inline: auto;
 }
 .skyco-section {
@@ -790,14 +795,8 @@ textarea {
   border-color: var(--input);
 }
 
-[data-tool="currensee"] {
-  --tool: var(--tool-currensee);
-}
 [data-tool="chronos"] {
   --tool: var(--tool-chronos);
-}
-[data-tool="my-finance-friend"] {
-  --tool: var(--tool-finance);
 }
 [data-tool="grocery-packs"] {
   --tool: var(--tool-grocery);
@@ -807,16 +806,12 @@ textarea {
 }
 
 .tool-card {
-  border: 1px solid color-mix(in oklab, var(--tool, var(--border)) 22%, var(--border));
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--tool, transparent) 9%, var(--card)) 0%,
-    var(--card) 42%
-  );
+  border: 1px solid var(--border);
+  background: var(--card);
   box-shadow: var(--shadow-elevate);
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 .tool-card:hover {
   transform: translateY(-3px);
@@ -842,28 +837,18 @@ textarea {
   color: var(--tool, var(--link));
 }
 .tool-cta {
-  background: var(--tool, var(--button-fill));
-  color: white;
+  background: var(--button-fill);
+  color: var(--primary-foreground);
+  box-shadow: none;
 }
-.dark .tool-cta,
-:root[data-theme="dark"] .tool-cta {
-  color: oklch(0.16 0.03 262);
+.tool-cta:hover {
+  background: var(--button-fill-hover);
 }
 .tool-ink {
   color: var(--tool, var(--link));
 }
 .product-hero {
-  background:
-    radial-gradient(
-      90% 80% at 0% 0%,
-      color-mix(in oklab, var(--tool, var(--sky-bright)) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--tool, var(--sky-ice)) 10%, var(--background)),
-      var(--background)
-    );
+  background: var(--section-tint);
 }
 .hero-stage {
   position: relative;
@@ -898,9 +883,6 @@ textarea {
   :root:not([data-theme="light"]) .tool-badge {
     background: color-mix(in oklab, var(--tool, var(--link)) 18%, transparent);
     color: var(--tool, var(--link));
-  }
-  :root:not([data-theme="light"]) .tool-cta {
-    color: oklch(0.16 0.03 262);
   }
 }
 
