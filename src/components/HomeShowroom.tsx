@@ -6,11 +6,20 @@ import { FloatPlanner } from "@/components/float/FloatPlanner";
 
 export function HomeShowroom() {
   return (
-    <section id="featured-product" aria-labelledby="featured-product-heading" className="px-4 py-14 sm:px-6 sm:py-20">
+    <section
+      id="featured-product"
+      aria-labelledby="featured-product-heading"
+      className="px-4 py-14 sm:px-6 sm:py-20"
+    >
       <div className="skyco-container">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">Try the products</p>
-          <h2 id="featured-product-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
+            Try the products
+          </p>
+          <h2
+            id="featured-product-heading"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+          >
             See how they work. Right here.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -21,16 +30,28 @@ export function HomeShowroom() {
 
         <div className="mt-8 rounded-[1.75rem] border border-border bg-card p-3 shadow-sm sm:p-6">
           <Tabs defaultValue="chronos" className="w-full">
-            <TabsList aria-label="Choose a product demonstration" className="grid h-auto w-full grid-cols-3 rounded-xl p-1 sm:max-w-xl">
-              <TabsTrigger value="chronos" className="min-h-12 whitespace-normal px-2 text-xs sm:text-sm">
+            <TabsList
+              aria-label="Choose a product demonstration"
+              className="grid h-auto w-full grid-cols-3 rounded-xl p-1 sm:max-w-xl"
+            >
+              <TabsTrigger
+                value="chronos"
+                className="min-h-12 whitespace-normal px-2 text-xs sm:text-sm"
+              >
                 <CalendarDays className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
                 Chronos
               </TabsTrigger>
-              <TabsTrigger value="grocery" className="min-h-12 whitespace-normal px-2 text-xs sm:text-sm">
+              <TabsTrigger
+                value="grocery"
+                className="min-h-12 whitespace-normal px-2 text-xs sm:text-sm"
+              >
                 <ShoppingBasket className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
                 Grocery Packs
               </TabsTrigger>
-              <TabsTrigger value="float" className="min-h-12 whitespace-normal px-2 text-xs sm:text-sm">
+              <TabsTrigger
+                value="float"
+                className="min-h-12 whitespace-normal px-2 text-xs sm:text-sm"
+              >
                 <Wallet className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
                 Float
               </TabsTrigger>
