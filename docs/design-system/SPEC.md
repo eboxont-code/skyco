@@ -91,7 +91,7 @@ Do not set type below 12px. The stylesheet already lifts 10px and 11px utilities
 
 ## Space, radius, border, elevation
 
-Spacing uses a 4px base with an 8px major rhythm: 8, 16, 24, 32, 48, 64. The shared page gutter is `clamp(1.25rem, 4vw, 2.5rem)`; the main content maximum is 76rem and reading measure is 48rem. Section rhythm is `clamp(3.5rem, 7vw, 6rem)`. The `.skyco-container`, `.skyco-reading` and `.skyco-section` primitives centralise these values. Product captures use `.skyco-preview-frame` so genuine screenshots and interface captures share one restrained border, radius and elevation treatment; never substitute a concept image for a real working interface.
+Spacing uses a 4px base with an 8px major rhythm: 8, 16, 24, 32, 48, 64. The shared page gutter is `clamp(1.25rem, 4vw, 2.5rem)`; the main content maximum is 76rem and reading measure is 48rem. Section rhythm is `clamp(3.5rem, 7vw, 6rem)`. The `.skyco-container`, `.skyco-reading` and `.skyco-section` primitives centralise these values. Live product experiences and genuine screenshots use `.skyco-preview-frame` so each preview shares one restrained border, radius and elevation treatment. Never substitute a concept image or invented feature for a real working interface.
 
 `--radius` is 0.75rem. Shared cards use a 1rem–1.25rem radius; controls use a consistent 0.75rem radius. Reserve full pills for compact chips and status labels rather than making every surface or action a pill.
 
@@ -106,7 +106,7 @@ Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that 
 | Buttons              | `min-h-11` (44px). Primary uses `--button-fill` and `--primary-foreground`. Focus is a 2px `--ring` with 2px offset. Disabled is 50% opacity and not pointer-interactive.         |
 | Inputs and textareas | `min-h-11`, 16px type, full width, `min-w-0`, consistent `rounded-xl` corners, no decorative shadow. Visible 2px focus ring. Placeholder uses `--muted-foreground`.                                                                          |
 | Selects              | Trigger matches the input height and type size. Menu items retain a 44px minimum target.                                                                                                                                   |
-| Cards                | Warm-white `--card` on the porcelain canvas, warm hairline border, restrained shadow, internal padding 20–24px. Product identity accents stay local to an icon, badge or small data cue; shared navigation and primary actions use the single SkyCo blue. One primary action per card. |
+| Cards                | Warm-white `--card` on the porcelain canvas, warm hairline border, restrained shadow, internal padding 20–24px. Product identity accents stay local to a small icon, badge or data cue; shared navigation, hero treatment and primary actions use the single SkyCo blue. One primary action per card. |
 | Badges and alerts    | Status tones above, with a dedicated `success` semantic variant for positive outcomes. Product identity accents are secondary and must not compete with the SkyCo accent. Do not invent a "live" badge without a completed check. |
 | Charts               | Plot existing provider points only. Container has a title, a source line, and an empty or unavailable state. No filled-in days.                                                   |
 | Date pickers         | Chronos keeps UTC-noon parsing and the local calendar construction. Controls are 44px.                                                                                            |
