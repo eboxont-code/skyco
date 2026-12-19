@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: "Where can I check the rate before sending money home?",
-    a: "CurrenSee shows today's reference rate for AUD to NPR and AUD to INR. Your provider's rate and fees decide what actually arrives.",
+    a: "Use a current reference rate as a starting point, then compare the final amount each transfer service says will arrive after its exchange rate and fees.",
   },
 ];
 const organization = { "@type": "Organization", name: "SkyCo", url: "https://skyco.online" };
@@ -148,18 +148,9 @@ function Guide() {
         <section>
           <h2>Sending money home</h2>
           <p>
-            Check today's reference rate before you send, then compare what each service says will
-            arrive.
-          </p>
-          <p>
-            <Link to="/currensee/$pair" params={{ pair: "aud-to-npr" }}>
-              AUD to NPR
-            </Link>{" "}
-            ·{" "}
-            <Link to="/currensee/$pair" params={{ pair: "aud-to-inr" }}>
-              AUD to INR
-            </Link>{" "}
-            · <Link to="/guides/sending-money-to-nepal-from-australia">Sending money to Nepal</Link>
+            Use a current reference rate as a starting point, then compare the final amount each
+            transfer service says will arrive after its exchange rate and fees. A reference rate is
+            not a transfer quote.
           </p>
         </section>
         <section>

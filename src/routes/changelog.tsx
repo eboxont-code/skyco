@@ -2,6 +2,7 @@ import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { changelog, formatDate } from "@/lib/changelog";
+import { BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
 export const Route = createFileRoute("/changelog")({
   head: () => ({
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/changelog")({
         "WebPage",
         "SkyCo Changelog",
         "/changelog",
-        "Changelog page for SkyCo, a founder-led studio of small web tools.",
+        `${BRAND_SHORT_DESCRIPTION} The changelog records releases, improvements and fixes that have shipped.`,
       ),
     ],
   }),

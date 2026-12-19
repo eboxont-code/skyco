@@ -140,12 +140,34 @@ test("public trust structured descriptions use the canonical brand language", ()
   const brand = read("./brand.ts");
   assert.match(brand, /independent software studio building focused digital tools/);
 
-  for (const file of ["../routes/support.tsx", "../routes/privacy.tsx", "../routes/terms.tsx"]) {
+  for (const file of [
+    "../routes/support.tsx",
+    "../routes/privacy.tsx",
+    "../routes/terms.tsx",
+    "../routes/changelog.tsx",
+  ]) {
     const source = read(file);
     assert.match(source, /pageScript\(/);
     assert.match(source, /BRAND_SHORT_DESCRIPTION/);
     assert.doesNotMatch(source, /founder-led studio of small web tools/i, file);
   }
+});
+
+test("changelog records the P3 showroom release on its actual ship date", () => {
+  const source = read("./changelog.ts");
+  assert.match(source, /date: "2026-12-20"/);
+  assert.match(source, /The SkyCo homepage becomes a premium product showroom/);
+  assert.match(source, /real working interfaces/);
+});
+
+test("published budgeting guide does not promote retired or unavailable tools", () => {
+  const guide = read("../routes/guides.budgeting-in-australia-for-new-arrivals.tsx");
+  assert.doesNotMatch(guide, /CurrenSee|My Finance Friend/);
+  assert.ok(!guide.includes("/currensee"));
+  assert.ok(!guide.includes("/finance-friend"));
+  assert.ok(!guide.includes("sending-money-to-nepal-from-australia"));
+  assert.match(guide, /A reference rate is not a transfer quote/);
+  assert.match(guide, /compare the final amount each transfer service says will arrive/);
 });
 
 test("support product FAQs include only the three currently published tools", () => {
@@ -155,6 +177,24 @@ test("support product FAQs include only the three currently published tools", ()
   }
   assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
   assert.equal((source.match(/ {4}name: "/g) ?? []).length, 3);
+  assert.match(
+    source,
+    /Gregorian, Nepali \(Bikram Sambat\), Hijri \(Islamic\), Hebrew, Chinese, Persian and Indian Saka/,
+  );
+  assert.match(
+    source,
+    /Chronos shows Nepali Bikram Sambat and the Indian national Saka calendar as distinct readings/,
+  );
+  assert.match(
+    source,
+    /Chronos shows selected monthly observances for some calendars as reference dates/,
+  );
+
+  assert.doesNotMatch(source, /Indian national Saka calendar, not Bikram Sambat/);
+
+  const contexts = read("./tool-context.ts");
+  assert.ok(contexts.includes('export type HubPath = "/chronos" | "/grocery" | "/float";'));
+  assert.doesNotMatch(contexts, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
 });
 
 test("support contact form only lists current topics and published tools", () => {
