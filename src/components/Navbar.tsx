@@ -104,7 +104,7 @@ export function Navbar({
           : "border-b border-border/70 bg-background/85 backdrop-blur-sm",
       )}
     >
-      <div className="skyco-container flex flex-wrap items-center justify-between gap-2 py-2">
+      <div className="skyco-header-container flex flex-nowrap items-center justify-between gap-1 py-2">
         <Link
           to="/"
           aria-current={pathname === "/" ? "page" : undefined}
