@@ -4,7 +4,7 @@
 
 This is the visual and interaction contract for skyco.online. P2 establishes reusable brand tokens, component rules and responsive foundations. P3 applies the system to the homepage and P4 applies it to the three product experiences. The visual language is shared; each product keeps its own job, data behaviour and restrained identity accent.
 
-Contrast figures below were measured on 13 December 2026. Each OKLCH token was converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body text stays AAA. Links and button labels are AA (4.5:1) so the sky accent can stay bright. Card borders are hairlines. Field borders are scored as non-text UI contrast (3:1).
+Revised light-mode contrast figures below were recalculated on 19 December 2026. OKLCH tokens were converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body and muted text remain AAA; SkyCo blue text and button labels remain AA (at least 4.5:1). Card borders are decorative hairlines. Field borders are scored as non-text UI contrast (at least 3:1). Dark-mode figures are retained from the previous audit.
 
 ## Colour
 
@@ -16,14 +16,14 @@ Light is the default (`color-scheme: light` on `:root`). When the operating syst
 | ---------------------------------------- | ------------------------ | ---------------------------------------- | ---------- |
 | `--background`                           | `oklch(0.985 0.008 90)` | page canvas                              | —          |
 | `--card`                                 | `oklch(0.997 0.003 90)`           | cards                                    | —          |
-| `--foreground`                           | `oklch(0.22 0.022 255)`  | on background                            | 15.7 AAA   |
-| `--muted-foreground`                     | `oklch(0.43 0.025 255)`  | on background                            | 8.1 AAA    |
+| `--foreground`                           | `oklch(0.22 0.022 255)`  | on background                            | 16.58 AAA   |
+| `--muted-foreground`                     | `oklch(0.43 0.025 255)`  | on background                            | 7.76 AAA    |
 | `--link` / `--primary` / `--button-fill` | `oklch(0.522 0.148 250)` | white label on the fill                  | 5.47 AA    |
-| `--link`                                 | same                     | on background                            | 5.2 AA     |
-| `--text-accent`                          | `oklch(0.50 0.14 245)`   | on background                            | AA         |
+| `--link`                                 | same                     | on background                            | 5.24 AA     |
+| `--text-accent`                          | `oklch(0.50 0.14 245)`   | on background                            | 5.63 AA    |
 | `--ring`                                 | `oklch(0.522 0.148 250)` | focus ring                               | —          |
 | `--border`                               | `oklch(0.89 0.012 85)`  | card hairline                            | decorative |
-| `--input`                                | `oklch(0.63 0.02 255)`  | on background                            | 3.63 UI    |
+| `--input`                                | `oklch(0.63 0.02 255)`  | on background                            | 3.35 UI    |
 | `--destructive-foreground`               | near white               | on `--destructive` `oklch(0.45 0.16 25)` | 7.75 AAA   |
 
 `--footer-surface` is `oklch(0.95 0.012 90)`. `--button-fill-hover` `oklch(0.48 0.12 250)` is the pressed sky and keeps white label text above 6:1. `--sky-bright` is a decorative glow only. `.text-sky-bright` still resolves to `--text-accent`.
