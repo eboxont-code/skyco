@@ -163,6 +163,11 @@ test("support product FAQs include only the three currently published tools", ()
     source,
     /Chronos shows Nepali Bikram Sambat and the Indian national Saka calendar as distinct readings/,
   );
+  assert.match(
+    source,
+    /Chronos shows selected monthly observances for some calendars as reference dates/,
+  );
+
   assert.doesNotMatch(source, /Indian national Saka calendar, not Bikram Sambat/);
 
   const contexts = read("./tool-context.ts");
