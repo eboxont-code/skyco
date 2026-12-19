@@ -7,6 +7,7 @@ import {
   BRAND_PHILOSOPHY,
   BRAND_PHILOSOPHY_MEANING,
   BRAND_POSITIONING,
+  BRAND_PROMISE,
   BRAND_SHORT_DESCRIPTION,
 } from "@/lib/brand";
 
@@ -51,9 +52,8 @@ function AboutPage() {
 
         <h2>One job per product</h2>
         <p>
-          Most software grows until it needs a tutorial. I go the other way. A SkyCo product opens,
-          answers the question, and gets out of the way. If a feature does not serve that one job it
-          does not ship.
+          {BRAND_PROMISE} Most software grows until it needs a tutorial. I go the other way. If a
+          feature does not serve that one job, it does not ship.
         </p>
 
         <h2>How I build</h2>
