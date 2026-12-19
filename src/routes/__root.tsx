@@ -180,7 +180,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             ),
         },
         { name: "author", content: "SkyCo" },
-        { name: "theme-color", content: "#f4f7fb" },
+        { name: "theme-color", content: "#fcfaf4" },
         { name: "apple-mobile-web-app-title", content: "SkyCo" },
         { name: "color-scheme", content: "light dark" },
         { property: "og:site_name", content: "SkyCo" },
