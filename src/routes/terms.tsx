@@ -181,7 +181,10 @@ function TermsPage() {
           Financial disclaimer
         </h2>
         <p>
-          Float is a planning aid, not financial advice or a recommendation about a financial product. SkyCo is not a bank, broker, exchange, adviser or money transmitter. It does not connect to your bank or brokerage, execute trades or transfers, or hold funds. Any decision you make using your own figures is your responsibility.
+          Float is a planning aid, not financial advice or a recommendation about a financial
+          product. SkyCo is not a bank, broker, exchange, adviser or money transmitter. It does not
+          connect to your bank or brokerage, execute trades or transfers, or hold funds. Any
+          decision you make using your own figures is your responsibility.
         </p>
 
         <h2 id="acceptable-use" className="scroll-mt-24">

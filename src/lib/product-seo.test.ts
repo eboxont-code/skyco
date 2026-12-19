@@ -6,9 +6,30 @@ import { projectRegistry } from "./projects";
 
 const SITE = "https://skyco.online";
 const productRoutes = [
-  { slug: "chronos", name: "Chronos", path: "/chronos", routeFile: "../routes/chronos.tsx", imagePath: "/og/chronos.jpg", category: "UtilitiesApplication" },
-  { slug: "grocery-packs", name: "SkyCo Grocery Packs", path: "/grocery", routeFile: "../routes/grocery.tsx", imagePath: "/og/grocery.jpg", category: "LifestyleApplication" },
-  { slug: "float", name: "Float", path: "/float", routeFile: "../routes/float.tsx", imagePath: "/og/float.jpg", category: "FinanceApplication" },
+  {
+    slug: "chronos",
+    name: "Chronos",
+    path: "/chronos",
+    routeFile: "../routes/chronos.tsx",
+    imagePath: "/og/chronos.jpg",
+    category: "UtilitiesApplication",
+  },
+  {
+    slug: "grocery-packs",
+    name: "SkyCo Grocery Packs",
+    path: "/grocery",
+    routeFile: "../routes/grocery.tsx",
+    imagePath: "/og/grocery.jpg",
+    category: "LifestyleApplication",
+  },
+  {
+    slug: "float",
+    name: "Float",
+    path: "/float",
+    routeFile: "../routes/float.tsx",
+    imagePath: "/og/float.jpg",
+    category: "FinanceApplication",
+  },
 ] as const;
 
 function readRoute(routeFile: string): string {
@@ -16,8 +37,13 @@ function readRoute(routeFile: string): string {
 }
 
 test("SEO coverage maps each current shipped route exactly once", () => {
-  const registryRoutes = projectRegistry.filter((project) => project.path).map(({ slug, path }) => ({ slug, path })).sort((a, b) => a.slug.localeCompare(b.slug));
-  const metadataRoutes = productRoutes.map(({ slug, path }) => ({ slug, path })).sort((a, b) => a.slug.localeCompare(b.slug));
+  const registryRoutes = projectRegistry
+    .filter((project) => project.path)
+    .map(({ slug, path }) => ({ slug, path }))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+  const metadataRoutes = productRoutes
+    .map(({ slug, path }) => ({ slug, path }))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
   assert.equal(metadataRoutes.length, 3);
   assert.deepEqual(metadataRoutes, registryRoutes);
 });
@@ -34,14 +60,20 @@ for (const route of productRoutes) {
     assert.ok(source.includes('{ property: "og:title", content: TITLE }'));
     assert.ok(source.includes('{ property: "og:description", content: DESCRIPTION }'));
     if (imageConstant) assert.equal(imageConstant, imageUrl);
-    assert.ok(source.includes(`productAppScript("${route.name}", "${route.path}", DESCRIPTION, "${route.category}")`));
+    assert.ok(
+      source.includes(
+        `productAppScript("${route.name}", "${route.path}", DESCRIPTION, "${route.category}")`,
+      ),
+    );
     assert.ok(source.includes(`{ name: "${route.name}", path: "${route.path}" }`));
   });
 }
 
 test("SoftwareApplication and breadcrumb schemas use current canonical paths", () => {
   for (const route of productRoutes) {
-    const schema = JSON.parse(productAppScript(route.name, route.path, "Description", route.category).children);
+    const schema = JSON.parse(
+      productAppScript(route.name, route.path, "Description", route.category).children,
+    );
     assert.equal(schema["@type"], "SoftwareApplication");
     assert.equal(schema.url, `${SITE}${route.path}`);
     assert.equal(schema.publisher.url, SITE);
@@ -49,7 +81,12 @@ test("SoftwareApplication and breadcrumb schemas use current canonical paths", (
     assert.equal(schema.offers.price, "0");
     assert.equal(schema.aggregateRating, undefined);
     assert.equal(schema.review, undefined);
-    const crumbs = JSON.parse(breadcrumbScript([{ name: "Products", path: "/#tools" }, { name: route.name, path: route.path }]).children);
+    const crumbs = JSON.parse(
+      breadcrumbScript([
+        { name: "Products", path: "/#tools" },
+        { name: route.name, path: route.path },
+      ]).children,
+    );
     assert.equal(crumbs.itemListElement.at(-1).item, `${SITE}${route.path}`);
   }
 });

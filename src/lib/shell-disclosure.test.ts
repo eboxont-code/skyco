@@ -9,7 +9,8 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf
 
 test("the shared product summary names the three published tools", () => {
   assert.equal(liveProjects.length, 3);
-  for (const project of liveProjects) assert.ok(threeToolIntro.includes(project.name.replace("SkyCo ", "")));
+  for (const project of liveProjects)
+    assert.ok(threeToolIntro.includes(project.name.replace("SkyCo ", "")));
   assert.match(threeToolIntro, /three free browser tools/);
   assert.match(dataStorageAnswer, /Chronos/);
   assert.match(dataStorageAnswer, /Grocery/);
@@ -50,7 +51,11 @@ test("shell navigation keeps support, status and legal pages available", () => {
   assert.match(footer, /SUPPORT_EMAIL/);
   assert.match(footer, /trustStrip/);
   assert.match(trust, /trustStrip/);
-  for (const link of legalLinks) assert.ok(trustStrip.some((item) => item.to === link.to), link.to);
+  for (const link of legalLinks)
+    assert.ok(
+      trustStrip.some((item) => item.to === link.to),
+      link.to,
+    );
   assert.equal(SUPPORT_EMAIL, "support@skyco.online");
 });
 
@@ -77,7 +82,8 @@ test("public pages use consistent tool and data disclosures", () => {
 test("support details and accessible design tokens remain available", () => {
   assert.match(read("../components/HelpSection.tsx"), /support@skyco\.online/);
   const css = read("../styles.css");
-  for (const token of ["--link", "--button-fill", "--status-live", "--status-error"]) assert.ok(css.includes(token));
+  for (const token of ["--link", "--button-fill", "--status-live", "--status-error"])
+    assert.ok(css.includes(token));
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /font-variant-numeric:\s*tabular-nums/);
 });

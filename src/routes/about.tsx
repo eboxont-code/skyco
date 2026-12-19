@@ -59,7 +59,9 @@ function AboutPage() {
 
         <h2>How I build</h2>
         <p>
-          The three published tools are free to use and do not ask you to sign in. Calendar calculations run in your browser, grocery preferences can stay in local storage, and Float only saves numbers when you choose guest mode.
+          The three published tools are free to use and do not ask you to sign in. Calendar
+          calculations run in your browser, grocery preferences can stay in local storage, and Float
+          only saves numbers when you choose guest mode.
         </p>
         <ul>
           <li>
@@ -140,8 +142,9 @@ function AboutPage() {
         <Prose>
           <h2>Where SkyCo is going</h2>
           <p>
-            The plan is to make the three current tools feel finished: clearer first screens, touch-friendly navigation and useful details at every screen size. Progress is
-            posted on <Link to="/changelog">What&rsquo;s new</Link>.
+            The plan is to make the three current tools feel finished: clearer first screens,
+            touch-friendly navigation and useful details at every screen size. Progress is posted on{" "}
+            <Link to="/changelog">What&rsquo;s new</Link>.
           </p>
 
           <h2>Talk to me</h2>

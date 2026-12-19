@@ -11,7 +11,11 @@ test("the generated Projects section lists the three current tools", () => {
   assert.ok(projects);
   for (const project of fallbackDirectory.filter((entry) => entry.live)) {
     assert.ok(project.path);
-    assert.ok(projects.includes(`${project.name}: ${project.job ?? project.tagline} https://skyco.online${project.path}`));
+    assert.ok(
+      projects.includes(
+        `${project.name}: ${project.job ?? project.tagline} https://skyco.online${project.path}`,
+      ),
+    );
   }
   assert.equal(projects.trim().split("\n").length, 3);
 });
@@ -22,7 +26,9 @@ test("planned products stay planned and never receive live URLs", () => {
   assert.ok(planned);
   for (const project of fallbackDirectory.filter((entry) => !entry.live)) {
     assert.ok(planned.includes(`- ${project.name}: ${project.description}`));
-    assert.ok(!body.includes(`${project.name}: ${project.job ?? project.tagline} https://skyco.online`));
+    assert.ok(
+      !body.includes(`${project.name}: ${project.job ?? project.tagline} https://skyco.online`),
+    );
   }
 });
 
@@ -35,13 +41,19 @@ test("generated content retains every shared company and legal page", () => {
 });
 
 test("planned section is omitted when only current tools are supplied", () => {
-  const body = buildLlmsContent(fallbackDirectory.filter((entry) => entry.live), [], []);
+  const body = buildLlmsContent(
+    fallbackDirectory.filter((entry) => entry.live),
+    [],
+    [],
+  );
   assert.doesNotMatch(body, /Planned — not live yet/);
   assert.match(body, /3 products are live today\./);
 });
 
 test("the static registry is used when project discovery fails", async () => {
-  const resolved = await resolveLlmsDirectory(() => { throw new Error("discovery unavailable"); }, fallbackDirectory);
+  const resolved = await resolveLlmsDirectory(() => {
+    throw new Error("discovery unavailable");
+  }, fallbackDirectory);
   assert.strictEqual(resolved, fallbackDirectory);
   assert.match(buildLlmsContent(resolved, [], []), /3 products are live today\./);
 });

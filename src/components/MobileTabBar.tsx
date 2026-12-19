@@ -3,9 +3,24 @@ import { Link, useRouterState } from "@tanstack/react-router";
 
 const destinations = [
   { label: "Home", to: "/", icon: House, match: (path: string) => path === "/" },
-  { label: "Chronos", to: "/chronos", icon: CalendarDays, match: (path: string) => path.startsWith("/chronos") },
-  { label: "Grocery", to: "/grocery", icon: ShoppingBasket, match: (path: string) => path.startsWith("/grocery") },
-  { label: "Float", to: "/float", icon: Wallet, match: (path: string) => path.startsWith("/float") },
+  {
+    label: "Chronos",
+    to: "/chronos",
+    icon: CalendarDays,
+    match: (path: string) => path.startsWith("/chronos"),
+  },
+  {
+    label: "Grocery",
+    to: "/grocery",
+    icon: ShoppingBasket,
+    match: (path: string) => path.startsWith("/grocery"),
+  },
+  {
+    label: "Float",
+    to: "/float",
+    icon: Wallet,
+    match: (path: string) => path.startsWith("/float"),
+  },
 ] as const;
 
 export function MobileTabBar() {

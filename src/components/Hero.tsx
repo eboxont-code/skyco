@@ -13,7 +13,10 @@ export function Hero() {
             <Sparkles className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
             Everyday tools, together
           </div>
-          <h1 id="home-heading" className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h1
+            id="home-heading"
+            className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+          >
             What do you need to get done?
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">

@@ -12,12 +12,12 @@ This is a design note, not a shipped login. The three published tools stay usabl
 
 ## Current browser-local behaviour
 
-| Tool | Today | What must keep working without an account |
-|---|---|---|
-| Chronos | Selected date can appear in the URL; comparison and date-of-birth inputs remain in page memory. | Calendar reading and navigation. |
-| Grocery Packs | Checked items and household size may be stored in this browser. | The sample list for the current visit. |
-| Float | Planner entries remain in page memory until an explicit guest-mode action stores them locally. | Sample planning and in-page editing. |
-| Theme | `skyco.theme` stores the selected display preference in this browser. | System, Light and Dark for this device. |
+| Tool          | Today                                                                                           | What must keep working without an account |
+| ------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Chronos       | Selected date can appear in the URL; comparison and date-of-birth inputs remain in page memory. | Calendar reading and navigation.          |
+| Grocery Packs | Checked items and household size may be stored in this browser.                                 | The sample list for the current visit.    |
+| Float         | Planner entries remain in page memory until an explicit guest-mode action stores them locally.  | Sample planning and in-page editing.      |
+| Theme         | `skyco.theme` stores the selected display preference in this browser.                           | System, Light and Dark for this device.   |
 
 ## When an account might be justified
 

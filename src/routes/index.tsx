@@ -98,15 +98,24 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar directory={directory} />
-      <main id="main-content" tabIndex={-1} className="home-sections app-home-main pt-16 focus:outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="home-sections app-home-main pt-16 focus:outline-none"
+      >
         <Hero />
         <ToolsGrid directory={directory} />
         <Mission directory={directory} />
         <TrustBand />
         <section aria-labelledby="common-questions-heading" className="px-4 py-8 sm:px-6 sm:py-12">
           <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">Good to know</p>
-            <h2 id="common-questions-heading" className="mt-2 text-2xl font-extrabold text-foreground">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
+              Good to know
+            </p>
+            <h2
+              id="common-questions-heading"
+              className="mt-2 text-2xl font-extrabold text-foreground"
+            >
               Common questions
             </h2>
             <QuestionAnswers

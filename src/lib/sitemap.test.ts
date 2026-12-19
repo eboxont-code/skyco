@@ -24,12 +24,19 @@ test("sitemap URLs are unique canonical HTTPS URLs", () => {
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.equal(entries.length, urls.length);
   assert.equal(new Set(urls).size, urls.length);
-  assert.ok(urls.every((url) => url.startsWith(`${SITE}/`) && !url.includes("?") && !url.includes("#")));
+  assert.ok(
+    urls.every((url) => url.startsWith(`${SITE}/`) && !url.includes("?") && !url.includes("#")),
+  );
 });
 
 test("sitemap includes all registered tools", () => {
-  const expected = projectRegistry.flatMap((project) => project.path ? [`${SITE}${project.path}`] : []);
-  assert.deepEqual(expected.filter((url) => !urls.includes(url)), []);
+  const expected = projectRegistry.flatMap((project) =>
+    project.path ? [`${SITE}${project.path}`] : [],
+  );
+  assert.deepEqual(
+    expected.filter((url) => !urls.includes(url)),
+    [],
+  );
 });
 
 test("sitemap contains exactly the registered Float landing pages", () => {

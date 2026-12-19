@@ -14,15 +14,15 @@
 
 ## Structured data
 
-| Page | Supported schema |
-|---|---|
-| Every page | `WebSite` and `Organization` |
-| Home | `ItemList` of Chronos, Grocery Packs and Float |
-| Each tool | `SoftwareApplication` and `BreadcrumbList` |
-| FAQ | `FAQPage` built from the same answer text shown to visitors |
-| About | `AboutPage` |
-| Support | `ContactPage` |
-| Status, Privacy, Security, Terms and Changelog | `WebPage` |
+| Page                                           | Supported schema                                            |
+| ---------------------------------------------- | ----------------------------------------------------------- |
+| Every page                                     | `WebSite` and `Organization`                                |
+| Home                                           | `ItemList` of Chronos, Grocery Packs and Float              |
+| Each tool                                      | `SoftwareApplication` and `BreadcrumbList`                  |
+| FAQ                                            | `FAQPage` built from the same answer text shown to visitors |
+| About                                          | `AboutPage`                                                 |
+| Support                                        | `ContactPage`                                               |
+| Status, Privacy, Security, Terms and Changelog | `WebPage`                                                   |
 
 Do not add `aggregateRating`, `review`, fabricated prices or certification claims.
 
@@ -37,11 +37,11 @@ Do not add `aggregateRating`, `review`, fabricated prices or certification claim
 
 ## Tool pages
 
-| Route | Search intent | Content below the working tool |
-|---|---|---|
-| `/chronos` | Convert a date across calendar systems | Supported calendars, calculation limitations, local observance caveat and examples. |
-| `/grocery` | Start or print a ready shopping list | Pack contents, household sizing, local checklist behaviour and sharing/printing. |
-| `/float` | Plan spendable money after pay and bills | Periods, recurring items, sample mode, guest storage and share-link warning. |
+| Route      | Search intent                            | Content below the working tool                                                      |
+| ---------- | ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| `/chronos` | Convert a date across calendar systems   | Supported calendars, calculation limitations, local observance caveat and examples. |
+| `/grocery` | Start or print a ready shopping list     | Pack contents, household sizing, local checklist behaviour and sharing/printing.    |
+| `/float`   | Plan spendable money after pay and bills | Periods, recurring items, sample mode, guest storage and share-link warning.        |
 
 Tool content should answer the task first. Explanatory copy supports discovery without pushing the interactive experience below a long marketing hero.
 

@@ -7,11 +7,11 @@
 
 ## Current published tools
 
-| Tool | Canonical route |
-|---|---|
-| Chronos | `/chronos` |
-| Grocery Packs | `/grocery` |
-| Float | `/float` |
+| Tool          | Canonical route |
+| ------------- | --------------- |
+| Chronos       | `/chronos`      |
+| Grocery Packs | `/grocery`      |
+| Float         | `/float`        |
 
 The website remains the main experience. The phone layout must be designed first, then expanded for tablets and desktop. The native Android client is separate and must never replace web routes with a WebView-only shell.
 
@@ -27,11 +27,11 @@ The website remains the main experience. The phone layout must be designed first
 
 ## Data boundaries
 
-| Tool | Initial approach |
-|---|---|
-| Chronos | Local calculation, after cross-runtime output is verified. |
-| Grocery Packs | Bundled sample lists and local list state; graceful behaviour if storage is unavailable. |
-| Float | Local-first planning; guest persistence only after explicit choice. Sharing must disclose that URL-safe Base64 is not encryption. |
+| Tool          | Initial approach                                                                                                                  |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Chronos       | Local calculation, after cross-runtime output is verified.                                                                        |
+| Grocery Packs | Bundled sample lists and local list state; graceful behaviour if storage is unavailable.                                          |
+| Float         | Local-first planning; guest persistence only after explicit choice. Sharing must disclose that URL-safe Base64 is not encryption. |
 
 ## Consequences
 

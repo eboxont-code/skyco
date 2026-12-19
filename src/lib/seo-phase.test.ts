@@ -6,18 +6,66 @@ import { faqPageScript, organizationScript, ORGANIZATION_LOGO } from "./seo.ts";
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 const pages = [
-  { file: "../routes/index.tsx", title: "SkyCo | Everyday tools, all in one place", canonical: "https://skyco.online/" },
-  { file: "../routes/chronos.tsx", title: "Chronos: one date in seven calendars | SkyCo", canonical: "https://skyco.online/chronos" },
-  { file: "../routes/grocery.tsx", title: "Grocery Packs: ready shopping lists | SkyCo", canonical: "https://skyco.online/grocery" },
-  { file: "../routes/float.tsx", title: "Float | What you can spend this week after bills and BNPL", canonical: "https://skyco.online/float" },
-  { file: "../routes/about.tsx", title: "About SkyCo | A studio for small, useful web tools", canonical: "https://skyco.online/about" },
-  { file: "../routes/faq.tsx", title: "SkyCo FAQ: tools, privacy and using SkyCo on mobile", canonical: "https://skyco.online/faq" },
-  { file: "../routes/support.tsx", title: "SkyCo support: report a problem or ask a question", canonical: "https://skyco.online/support" },
-  { file: "../routes/status.tsx", title: "SkyCo product status: published and planned tools", canonical: "https://skyco.online/status" },
-  { file: "../routes/privacy.tsx", title: "Privacy policy for SkyCo web tools", canonical: "https://skyco.online/privacy" },
-  { file: "../routes/security.tsx", title: "Security and Data Handling | SkyCo", canonical: "https://skyco.online/security" },
-  { file: "../routes/terms.tsx", title: "Terms of use for SkyCo web tools", canonical: "https://skyco.online/terms" },
-  { file: "../routes/changelog.tsx", title: "What's new at SkyCo: changelog and updates", canonical: "https://skyco.online/changelog" },
+  {
+    file: "../routes/index.tsx",
+    title: "SkyCo | Everyday tools, all in one place",
+    canonical: "https://skyco.online/",
+  },
+  {
+    file: "../routes/chronos.tsx",
+    title: "Chronos: one date in seven calendars | SkyCo",
+    canonical: "https://skyco.online/chronos",
+  },
+  {
+    file: "../routes/grocery.tsx",
+    title: "Grocery Packs: ready shopping lists | SkyCo",
+    canonical: "https://skyco.online/grocery",
+  },
+  {
+    file: "../routes/float.tsx",
+    title: "Float | What you can spend this week after bills and BNPL",
+    canonical: "https://skyco.online/float",
+  },
+  {
+    file: "../routes/about.tsx",
+    title: "About SkyCo | A studio for small, useful web tools",
+    canonical: "https://skyco.online/about",
+  },
+  {
+    file: "../routes/faq.tsx",
+    title: "SkyCo FAQ: tools, privacy and using SkyCo on mobile",
+    canonical: "https://skyco.online/faq",
+  },
+  {
+    file: "../routes/support.tsx",
+    title: "SkyCo support: report a problem or ask a question",
+    canonical: "https://skyco.online/support",
+  },
+  {
+    file: "../routes/status.tsx",
+    title: "SkyCo product status: published and planned tools",
+    canonical: "https://skyco.online/status",
+  },
+  {
+    file: "../routes/privacy.tsx",
+    title: "Privacy policy for SkyCo web tools",
+    canonical: "https://skyco.online/privacy",
+  },
+  {
+    file: "../routes/security.tsx",
+    title: "Security and Data Handling | SkyCo",
+    canonical: "https://skyco.online/security",
+  },
+  {
+    file: "../routes/terms.tsx",
+    title: "Terms of use for SkyCo web tools",
+    canonical: "https://skyco.online/terms",
+  },
+  {
+    file: "../routes/changelog.tsx",
+    title: "What's new at SkyCo: changelog and updates",
+    canonical: "https://skyco.online/changelog",
+  },
 ] as const;
 
 test("hub, tools and trust pages each have unique titles, descriptions and canonicals", () => {
@@ -43,15 +91,20 @@ test("current tool routes keep one shell heading, context and structured app dat
 });
 
 test("organization structured data contains only current first-party products", () => {
-  const schema = JSON.parse(organizationScript([
-    { name: "Chronos", path: "/chronos", tagline: "Seven calendar systems" },
-    { name: "Grocery Packs", path: "/grocery", tagline: "Ready-to-use shopping lists" },
-    { name: "Float", path: "/float", tagline: "Weekly spending planner" },
-  ]).children);
+  const schema = JSON.parse(
+    organizationScript([
+      { name: "Chronos", path: "/chronos", tagline: "Seven calendar systems" },
+      { name: "Grocery Packs", path: "/grocery", tagline: "Ready-to-use shopping lists" },
+      { name: "Float", path: "/float", tagline: "Weekly spending planner" },
+    ]).children,
+  );
   assert.equal(schema["@type"], "Organization");
   assert.equal(schema.email, "support@skyco.online");
   assert.equal(schema.logo, ORGANIZATION_LOGO);
-  assert.deepEqual(schema.subOrganization.map((item: { name: string }) => item.name), ["Chronos", "Grocery Packs", "Float"]);
+  assert.deepEqual(
+    schema.subOrganization.map((item: { name: string }) => item.name),
+    ["Chronos", "Grocery Packs", "Float"],
+  );
   assert.equal(schema.aggregateRating, undefined);
   assert.equal(schema.review, undefined);
   const root = read("../routes/__root.tsx");
@@ -60,7 +113,12 @@ test("organization structured data contains only current first-party products", 
 });
 
 test("FAQ structured data repeats visible answer text and avoids invented ratings", () => {
-  const items = [{ q: "Do I need an account?", text: "No. Each current SkyCo tool can be used without an account." }];
+  const items = [
+    {
+      q: "Do I need an account?",
+      text: "No. Each current SkyCo tool can be used without an account.",
+    },
+  ];
   const schema = JSON.parse(faqPageScript(items).children);
   assert.equal(schema["@type"], "FAQPage");
   assert.equal(schema.mainEntity[0].name, items[0].q);

@@ -54,8 +54,13 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">Your toolkit</p>
-            <h2 id="tools-heading" className="mt-1 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
+              Your toolkit
+            </p>
+            <h2
+              id="tools-heading"
+              className="mt-1 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl"
+            >
               Pick up where you need
             </h2>
           </div>
@@ -80,7 +85,10 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
                   <Icon className="h-6 w-6" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span id={`tool-name-${project.slug}`} className="block text-lg font-bold text-foreground">
+                  <span
+                    id={`tool-name-${project.slug}`}
+                    className="block text-lg font-bold text-foreground"
+                  >
                     {project.name}
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
@@ -88,7 +96,10 @@ export function ToolsGrid({ directory }: { directory: ResolvedProject[] }) {
                   </span>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-sky-deep">
                     {definition?.verb ?? "Open tool"}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
                 </span>
               </Link>

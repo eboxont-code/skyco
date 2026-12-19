@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { liveProjects } from "./projects.ts";
 
-const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8").replace(/\s+/g, " ");
+const read = (path: string) =>
+  readFileSync(new URL(path, import.meta.url), "utf8").replace(/\s+/g, " ");
 const privacy = read("../routes/privacy.tsx");
 const security = read("../routes/security.tsx");
 const terms = read("../routes/terms.tsx");
@@ -59,7 +60,13 @@ test("Support disclosure matches the local draft and mail handoff", () => {
 });
 
 test("public trust copy avoids stale product and provider references", () => {
-  const publicCopy = [privacy, security, terms, read("../routes/about.tsx"), read("../routes/faq.tsx")].join(" ");
+  const publicCopy = [
+    privacy,
+    security,
+    terms,
+    read("../routes/about.tsx"),
+    read("../routes/faq.tsx"),
+  ].join(" ");
   assert.match(publicCopy, /Chronos/);
   assert.match(publicCopy, /Grocery/);
   assert.match(publicCopy, /Float/);

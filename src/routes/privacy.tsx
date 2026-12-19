@@ -10,8 +10,7 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy policy for SkyCo web tools" },
       {
         name: "description",
-        content:
-          "What SkyCo stores, what it does not, and how its three tools handle your data.",
+        content: "What SkyCo stores, what it does not, and how its three tools handle your data.",
       },
       { property: "og:title", content: "Privacy policy for SkyCo web tools" },
       {
@@ -142,8 +141,8 @@ function PrivacyPage() {
           Who this covers
         </h2>
         <p>
-          This policy applies to skyco.online and its three shipped tools: Chronos,
-          SkyCo Grocery Packs and Float.
+          This policy applies to skyco.online and its three shipped tools: Chronos, SkyCo Grocery
+          Packs and Float.
         </p>
 
         <h2 id="what-i-collect" className="scroll-mt-24">
@@ -226,7 +225,6 @@ function PrivacyPage() {
         </h2>
         <p>Outside services currently used by the remaining experiences:</p>
         <ul>
-
           <li>
             <strong>Our hosting and development providers</strong> store the product, optional name
             and email address when you submit the Float waitlist form. The app does not send Float

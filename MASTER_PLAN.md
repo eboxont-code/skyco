@@ -4,11 +4,11 @@
 
 ## Product scope
 
-| Tool | Route | One job |
-|---|---|---|
-| Chronos | `/chronos` | Read one date in seven calendar systems. |
-| Grocery Packs | `/grocery` | Start with a practical shopping list. |
-| Float | `/float` | See what remains after pay, bills and instalments. |
+| Tool          | Route      | One job                                            |
+| ------------- | ---------- | -------------------------------------------------- |
+| Chronos       | `/chronos` | Read one date in seven calendar systems.           |
+| Grocery Packs | `/grocery` | Start with a practical shopping list.              |
+| Float         | `/float`   | See what remains after pay, bills and instalments. |
 
 Budget & Expenses and Daily Notes remain ideas only. They have no published routes.
 
@@ -45,6 +45,7 @@ Budget & Expenses and Daily Notes remain ideas only. They have no published rout
 ## Delivery sequence
 
 ### Completed in this branch
+
 - Replaced the marketing-style home experience with a three-tool launch dashboard.
 - Added safe-area-aware mobile bottom navigation and larger touch targets.
 - Kept tablet and desktop navigation as a separate wider layout.
@@ -52,6 +53,7 @@ Budget & Expenses and Daily Notes remain ideas only. They have no published rout
 - Removed old product implementation files, routes, API paths, tests, screenshots and Flutter placeholders from the current source tree.
 
 ### Release gates
+
 - Run locked install, lint, unit tests and production build on GitHub Actions.
 - Review the deployed preview at phone, tablet and desktop breakpoints, including dark mode, text scaling, touch navigation and safe-area insets.
 - Run a focused accessibility audit: keyboard/focus, screen-reader names, contrast, reduced motion and error messaging.
