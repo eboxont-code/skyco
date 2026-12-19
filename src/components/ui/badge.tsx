@@ -17,6 +17,7 @@ const badgeVariants = cva(
         published: "status-published",
         planned: "status-planned",
         live: "status-live",
+        success: "status-live",
         stale: "status-stale",
         warning: "status-warning",
         error: "status-error",
