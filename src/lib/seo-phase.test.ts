@@ -140,12 +140,24 @@ test("public trust structured descriptions use the canonical brand language", ()
   const brand = read("./brand.ts");
   assert.match(brand, /independent software studio building focused digital tools/);
 
-  for (const file of ["../routes/support.tsx", "../routes/privacy.tsx", "../routes/terms.tsx"]) {
+  for (const file of [
+    "../routes/support.tsx",
+    "../routes/privacy.tsx",
+    "../routes/terms.tsx",
+    "../routes/changelog.tsx",
+  ]) {
     const source = read(file);
     assert.match(source, /pageScript\(/);
     assert.match(source, /BRAND_SHORT_DESCRIPTION/);
     assert.doesNotMatch(source, /founder-led studio of small web tools/i, file);
   }
+});
+
+test("changelog records the P3 showroom release on its actual ship date", () => {
+  const source = read("./changelog.ts");
+  assert.match(source, /date: "2026-12-20"/);
+  assert.match(source, /The SkyCo homepage becomes a premium product showroom/);
+  assert.match(source, /real working interfaces/);
 });
 
 test("support product FAQs include only the three currently published tools", () => {
