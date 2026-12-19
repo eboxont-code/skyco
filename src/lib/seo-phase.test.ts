@@ -166,7 +166,7 @@ test("published budgeting guide does not promote retired or unavailable tools", 
   assert.ok(!guide.includes("/currensee"));
   assert.ok(!guide.includes("/finance-friend"));
   assert.ok(!guide.includes("sending-money-to-nepal-from-australia"));
-  assert.match(guide.replace(/\\s+/g, " "), /A reference rate is not a transfer quote/);
+  assert.match(guide.replace(/\s+/g, " "), /A reference rate is not a transfer quote/);
   assert.match(guide, /compare the final amount each transfer service says will arrive/);
 });
 
