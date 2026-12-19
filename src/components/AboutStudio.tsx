@@ -1,18 +1,23 @@
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import {
-  BRAND_PHILOSOPHY,
-  BRAND_PHILOSOPHY_MEANING,
-  BRAND_SHORT_DESCRIPTION,
-} from "@/lib/brand";
+import { BRAND_PHILOSOPHY, BRAND_PHILOSOPHY_MEANING, BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
 export function AboutStudio() {
   return (
-    <section id="about-studio" aria-labelledby="about-studio-heading" className="px-4 py-14 sm:px-6 sm:py-20">
+    <section
+      id="about-studio"
+      aria-labelledby="about-studio-heading"
+      className="px-4 py-14 sm:px-6 sm:py-20"
+    >
       <div className="skyco-container grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">About the studio</p>
-          <h2 id="about-studio-heading" className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
+            About the studio
+          </p>
+          <h2
+            id="about-studio-heading"
+            className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+          >
             Independent software, considered from the details up.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -32,7 +37,10 @@ export function AboutStudio() {
           </Link>
         </div>
         <aside className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-6 shadow-sm sm:p-9">
-          <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-sky-bright/10 blur-3xl" aria-hidden="true" />
+          <div
+            className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-sky-bright/10 blur-3xl"
+            aria-hidden="true"
+          />
           <Sparkles className="h-5 w-5 text-sky-deep" aria-hidden="true" />
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             The studio philosophy
