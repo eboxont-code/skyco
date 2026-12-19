@@ -118,9 +118,9 @@ export function Navbar({
             width={96}
             height={96}
             decoding="async"
-            className="h-9 w-9 rounded-full sm:h-10 sm:w-10"
+            className="h-8 w-8 rounded-full min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10"
           />
-          <span className="text-base font-extrabold tracking-tight sm:text-lg">
+          <span className="text-sm font-extrabold tracking-tight min-[360px]:text-base sm:text-lg">
             Sky<span className="text-sky-bright">Co</span>
           </span>
         </Link>
