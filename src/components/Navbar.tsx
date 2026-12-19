@@ -100,15 +100,15 @@ export function Navbar({
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         opaque
-          ? "border-b border-border bg-background/75 shadow-[var(--shadow-elevate)] backdrop-blur-xl backdrop-saturate-150"
-          : "border-b border-transparent bg-background/40 backdrop-blur-md",
+          ? "border-b border-border bg-background/95 shadow-sm backdrop-blur-md"
+          : "border-b border-border/70 bg-background/85 backdrop-blur-sm",
       )}
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-2">
+      <div className="skyco-header-container flex flex-nowrap items-center justify-between gap-1 py-2">
         <Link
           to="/"
           aria-current={pathname === "/" ? "page" : undefined}
-          className="flex min-h-11 min-w-11 items-center gap-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-11 min-w-11 items-center gap-1.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="SkyCo home"
         >
           <img
@@ -118,14 +118,14 @@ export function Navbar({
             width={96}
             height={96}
             decoding="async"
-            className="h-10 w-10 rounded-full"
+            className="h-8 w-8 rounded-full min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10"
           />
-          <span className="text-lg font-extrabold tracking-tight">
+          <span className="text-sm font-extrabold tracking-tight min-[360px]:text-base sm:text-lg">
             Sky<span className="text-sky-bright">Co</span>
           </span>
         </Link>
 
-        <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+        <div className="flex max-w-full flex-nowrap items-center justify-end gap-2">
           <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Primary">
             <div
               className="relative"
@@ -221,7 +221,7 @@ export function Navbar({
             <Link
               to="/support"
               aria-current={pathname === "/support" ? "page" : undefined}
-              className="inline-flex min-h-11 items-center rounded-full bg-sky-deep px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-sky-azure hover:shadow-glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-11 items-center rounded-full bg-sky-deep px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-sky-azure focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Get in touch
             </Link>

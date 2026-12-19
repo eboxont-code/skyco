@@ -76,7 +76,7 @@ export function ProductFaqs() {
             <h3 id={`faq-${g.to.slice(1)}`} className="text-lg font-bold text-foreground">
               <Link
                 to={g.to}
-                className="rounded-sm text-sky-deep underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-11 items-center rounded-sm text-sky-deep underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {g.name}
               </Link>

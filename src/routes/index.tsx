@@ -100,7 +100,7 @@ function Index() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="home-sections app-home-main pt-16 focus:outline-none"
+        className="home-sections app-home-main pt-20 md:pt-16 focus:outline-none"
       >
         <Hero />
         <ToolsGrid directory={directory} />

@@ -2,9 +2,9 @@
 
 > **Plan authority:** This file describes the current implemented design-system baseline. It is a supporting technical reference, not a competing brand plan or a final approval of the future visual identity. P2 of MASTER_PLAN.md governs the premium SkyCo design direction and must review these tokens and components. Retain existing values only where they support the approved direction, accessibility and verified implementation.
 
-This is the visual and interaction contract for skyco.online. Phase 1 records the tokens and rules. Phase 2 applies them to the hub shell. Product tools keep their current jobs and data behaviour.
+This is the visual and interaction contract for skyco.online. P2 establishes reusable brand tokens, component rules and responsive foundations. P3 applies the system to the homepage and P4 applies it to the three product experiences. The visual language is shared; each product keeps its own job, data behaviour and restrained identity accent.
 
-Contrast figures below were measured on 13 December 2026. Each OKLCH token was converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body text stays AAA. Links and button labels are AA (4.5:1) so the sky accent can stay bright. Card borders are hairlines. Field borders are scored as non-text UI contrast (3:1).
+Revised light-mode contrast figures below were recalculated on 19 December 2026. OKLCH tokens were converted to sRGB with the CSS Color 4 OKLab matrices, then scored with the WCAG 2.2 relative-luminance formula. Body and muted text remain AAA; SkyCo blue text and button labels remain AA (at least 4.5:1). Card borders are decorative hairlines. Field borders are scored as non-text UI contrast (at least 3:1). Dark-mode figures are retained from the previous audit.
 
 ## Colour
 
@@ -14,19 +14,19 @@ Light is the default (`color-scheme: light` on `:root`). When the operating syst
 
 | Token                                    | Value                    | Pair                                     | Ratio      |
 | ---------------------------------------- | ------------------------ | ---------------------------------------- | ---------- |
-| `--background`                           | `oklch(0.992 0.004 230)` | page canvas                              | —          |
-| `--card`                                 | `oklch(1 0 0)`           | cards                                    | —          |
-| `--foreground`                           | `oklch(0.24 0.035 255)`  | on background                            | 15.7 AAA   |
-| `--muted-foreground`                     | `oklch(0.42 0.028 255)`  | on background                            | 8.1 AAA    |
+| `--background`                           | `oklch(0.985 0.008 90)` | page canvas                              | —          |
+| `--card`                                 | `oklch(0.997 0.003 90)`           | cards                                    | —          |
+| `--foreground`                           | `oklch(0.22 0.022 255)`  | on background                            | 16.58 AAA   |
+| `--muted-foreground`                     | `oklch(0.43 0.025 255)`  | on background                            | 7.76 AAA    |
 | `--link` / `--primary` / `--button-fill` | `oklch(0.522 0.148 250)` | white label on the fill                  | 5.47 AA    |
-| `--link`                                 | same                     | on background                            | 5.2 AA     |
-| `--text-accent`                          | `oklch(0.50 0.14 245)`   | on background                            | AA         |
+| `--link`                                 | same                     | on background                            | 5.24 AA     |
+| `--text-accent`                          | `oklch(0.50 0.14 245)`   | on background                            | 5.63 AA    |
 | `--ring`                                 | `oklch(0.522 0.148 250)` | focus ring                               | —          |
-| `--border`                               | `oklch(0.91 0.008 240)`  | card hairline                            | decorative |
-| `--input`                                | `oklch(0.62 0.025 250)`  | on background                            | 3.63 UI    |
+| `--border`                               | `oklch(0.89 0.012 85)`  | card hairline                            | decorative |
+| `--input`                                | `oklch(0.63 0.02 255)`  | on background                            | 3.35 UI    |
 | `--destructive-foreground`               | near white               | on `--destructive` `oklch(0.45 0.16 25)` | 7.75 AAA   |
 
-`--footer-surface` is `oklch(0.968 0.01 235)`. `--button-fill-hover` `oklch(0.48 0.12 250)` is the pressed sky and keeps white label text above 6:1. `--sky-bright` is a decorative glow only. `.text-sky-bright` still resolves to `--text-accent`.
+`--footer-surface` is `oklch(0.95 0.012 90)`. `--button-fill-hover` `oklch(0.48 0.12 250)` is the pressed sky and keeps white label text above 6:1. `--sky-bright` is a decorative glow only. `.text-sky-bright` still resolves to `--text-accent`.
 
 ### Dark surfaces and text
 
@@ -75,12 +75,12 @@ Light tints sit near `oklch(0.94–0.96)` with foregrounds near `oklch(0.32–0.
 
 ## Typography
 
-The shell uses the existing system font stack. Hierarchy for hub and product pages:
+The shell uses a local-first premium sans stack: Inter when already available, followed by SF Pro Display, the operating-system UI font and platform sans fallbacks. No remote font request is added. The shared type tokens are `--type-display` (`clamp(2.5rem, 5vw, 3.25rem)`), `--type-heading` (`clamp(1.875rem, 3.5vw, 2.25rem)`), `--type-card-title` (1.25rem), `--type-lead` (1.125rem), `--type-body` (1rem) and `--type-meta` (0.875rem). Use the matching `.skyco-display`, `.skyco-heading`, `.skyco-card-title`, `.skyco-lead`, `.skyco-body` and `.skyco-meta` classes instead of inventing near-duplicate type styles. Hierarchy for hub and product pages:
 
 | Role          | Size                                         | Weight  | Line height |
 | ------------- | -------------------------------------------- | ------- | ----------- |
-| Page title    | 2.5rem, 3.25rem from 640px, tracking -0.04em | 800     | 1.05        |
-| Section title | 1.875rem, 2.25rem from 640px                 | 800     | 1.25        |
+| Page title    | `clamp(2.5rem, 5vw, 3.25rem)`, tracking -0.04em | 800     | 1.05        |
+| Section title | `clamp(1.875rem, 3.5vw, 2.25rem)`, tracking -0.03em | 800 | 1.25 |
 | Card title    | 1.25rem                                      | 700     | 1.35        |
 | Body          | 1rem, 1.125rem for introductions             | 400     | 1.65        |
 | Meta          | 0.875rem minimum                             | 600–700 | 1.5         |
@@ -91,35 +91,39 @@ Do not set type below 12px. The stylesheet already lifts 10px and 11px utilities
 
 ## Space, radius, border, elevation
 
-Spacing follows an 8px rhythm: 8, 16, 24, 32, 48, 64. Page gutters are 24px (`px-6`). The hub measure is 72rem (`max-w-6xl`); written pages stay at 48rem (`max-w-3xl`).
+Spacing uses a 4px base with an 8px major rhythm: 8, 16, 24, 32, 48, 64. The shared page gutter is `clamp(1.25rem, 4vw, 2.5rem)`; the main content maximum is 76rem, product preview measure is 64rem and reading measure is 48rem. Section rhythm is `clamp(3.5rem, 7vw, 6rem)`. The `.skyco-container`, `.skyco-product`, `.skyco-reading` and `.skyco-section` primitives centralise these values. The fixed phone header uses a separate `--compact-gutter: 0.75rem` and `.skyco-header-container` so the brand, theme controls and menu fit one row at 320px without shrinking 44px touch targets. Live product experiences and genuine screenshots use `.skyco-preview-frame` so each preview shares one restrained border, radius and elevation treatment. Never substitute a concept image or invented feature for a real working interface.
 
-`--radius` is 0.5rem. Cards and fields use that radius or `rounded-xl`. Pills (primary actions, pair chips) use `rounded-full`.
+`--radius` is 0.75rem. Shared cards use a 1rem–1.25rem radius; controls use a consistent 0.75rem radius. Reserve full pills for compact chips and status labels rather than making every surface or action a pill.
 
-Cards and layout sections use a 1px hairline, `--border` (about 91% lightness in light mode, translucent white in dark mode), plus `--shadow-elevate`. Inputs, selects and textareas use `--input`, which stays at or above 3:1 against the surface behind them. Focus rings stay 2px `--ring` with a 2px offset.
+Cards and layout sections use a 1px warm-neutral hairline plus a very soft, low-spread `--shadow-elevate`. Inputs, selects and textareas use `--input`, which stays at or above 3:1 against the surface behind them. Focus rings stay 2px `--ring` with a 2px offset. Avoid ornamental glass layers, heavy shadows and gradients that compete with content.
 
-Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that movement. The cyan glow utility stays available for primary actions.
+Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that movement. Do not rely on glow as a default action treatment; contrast, shape and a clear label establish priority.
 
 ## Components
 
 | Piece                | Rule                                                                                                                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Buttons              | `min-h-11` (44px). Primary uses `--button-fill` and `--primary-foreground`. Focus is a 2px `--ring` with 2px offset. Disabled is 50% opacity and not pointer-interactive.         |
-| Inputs and textareas | `min-h-11`, 16px type, full width, `min-w-0`. Visible focus ring. Placeholder uses `--muted-foreground`.                                                                          |
-| Selects              | Trigger matches the input height and type size.                                                                                                                                   |
-| Cards                | White `--card` on the ice canvas, hairline border, soft shadow, internal padding 20–24px. Hub cards use a per-tool accent on the badge, top rule and action. One action per card. |
-| Badges and alerts    | Status tones above. Do not invent a "live" badge without a completed check.                                                                                                       |
+| Inputs and textareas | `min-h-11`, 16px type, full width, `min-w-0`, consistent `rounded-xl` corners, no decorative shadow. Visible 2px focus ring. Placeholder uses `--muted-foreground`.                                                                          |
+| Selects              | Trigger matches the input height and type size. Menu items retain a 44px minimum target.                                                                                                                                   |
+| Cards                | Warm-white `--card` on the porcelain canvas, warm hairline border, restrained shadow, internal padding 20–24px. Product identity accents stay local to a small icon, badge or data cue; shared navigation, hero treatment and primary actions use the single SkyCo blue. One primary action per card. |
+| Badges and alerts    | Status tones above, with a dedicated `success` semantic variant for positive outcomes. Product identity accents are secondary and must not compete with the SkyCo accent. Do not invent a "live" badge without a completed check. |
 | Charts               | Plot existing provider points only. Container has a title, a source line, and an empty or unavailable state. No filled-in days.                                                   |
 | Date pickers         | Chronos keeps UTC-noon parsing and the local calendar construction. Controls are 44px.                                                                                            |
 | Empty                | Say what is missing and the one action that fills it.                                                                                                                             |
 | Loading              | Name what is being asked for. No spinner that implies a live feed when the request has not started.                                                                               |
-| Error                | Say the check failed and how to retry. Do not show a previous number as if it were current.                                                                                       |
+| Error                | Say the check failed and how to retry. Invalid form fields use the destructive border and focus treatment, with an announced field message. Do not show a previous number as if it were current.                                                                                       |
 | Unavailable          | Say there is no usable value. This is distinct from planned (no route) and stale (old value, labelled).                                                                           |
-| Icons                | Decorative icons are `aria-hidden`. A control with only an icon has an accessible name and a 44px target.                                                                         |
-| Forms                | Every field has a visible label. Errors sit with the field. Support mail is `mailto:support@skyco.online` and is not sent until the visitor sends it from their mail app.         |
+| Icons                | Use the existing Lucide family consistently. Decorative icons are `aria-hidden`. A control with only an icon has an accessible name and a 44px target. |
+| Forms                | Every field has a visible label. Checkbox and radio controls provide a 44px pointer target while keeping a compact visual indicator. Errors sit with their field, set `aria-invalid` and are referenced by `aria-describedby`. Support mail is `mailto:support@skyco.online` and is not sent until the visitor sends it from their mail app.         |
+
+## Responsive layout
+
+Design from the narrow phone layout outward. Use the shared page gutter and content measures rather than adding unrelated widths per page. Controls and primary touch targets remain at least 44px high; layouts must tolerate 320px screens, text zoom and long labels without horizontal scrolling. At tablet and desktop widths, use the additional space for balanced columns and breathing room rather than stretching the phone layout.
 
 ## Motion
 
-`prefers-reduced-motion: reduce` turns off smooth scrolling, collapses animation, transition and scroll durations, and cancels the tool-card hover lift. New motion must stay inside that query.
+`prefers-reduced-motion: reduce` turns off smooth scrolling, collapses animation, transition and scroll durations, and cancels the tool-card hover lift. New motion must stay inside that query. Motion is functional feedback, not decoration; no autoplay or parallax.
 
 ## Theme
 

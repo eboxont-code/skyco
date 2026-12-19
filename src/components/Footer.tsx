@@ -10,8 +10,8 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
   const liveProjects = splitDirectory(directory).live;
 
   return (
-    <footer className="border-t border-sky-bright/20 bg-footer-surface px-6 py-14">
-      <div className="mx-auto max-w-6xl break-words [overflow-wrap:anywhere]">
+    <footer className="border-t border-border bg-footer-surface py-12 sm:py-14">
+      <div className="skyco-container break-words [overflow-wrap:anywhere]">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2 text-foreground">
@@ -119,7 +119,7 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-sky-bright/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
             <span className="font-semibold text-foreground">SkyCo</span>
             {trustStrip

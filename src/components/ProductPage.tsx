@@ -53,6 +53,8 @@ export function ProductPage({
 
   if (!project) return null;
 
+  const ProjectIcon = project.slug === "float" ? Banknote : toolIcons[project.icon];
+
   return (
     <div className="flex min-h-screen flex-col bg-background" data-tool={project.slug}>
       <Navbar directory={directory} solid />
@@ -61,8 +63,8 @@ export function ProductPage({
         tabIndex={-1}
         className="product-sections flex-1 pt-20 focus:outline-none"
       >
-        <section className="product-hero border-b border-border px-6 py-12 md:py-16">
-          <div className="mx-auto max-w-4xl">
+        <section className="product-hero border-b border-border py-12 sm:py-14">
+          <div className="skyco-product">
             <div>
               <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
                 <ol className="flex flex-wrap items-center gap-1.5">
@@ -93,29 +95,30 @@ export function ProductPage({
                 <StatusBadge tone={project.live ? "published" : "planned"} />
               </div>
 
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-                {project.name}
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                {project.tagline}
-              </p>
+              <div className="mt-3 flex min-w-0 items-center gap-3">
+                <span className="tool-badge shrink-0" aria-hidden="true">
+                  <ProjectIcon className="h-5 w-5" />
+                </span>
+                <h1 className="skyco-display min-w-0 text-foreground">{project.name}</h1>
+              </div>
+              <p className="skyco-lead mt-4 text-muted-foreground">{project.tagline}</p>
 
-              <div className="mt-5 hidden flex-wrap items-center gap-3 sm:flex">
+              <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   id="product-hero-action"
                   href="#use"
                   onClick={() =>
                     requestAnimationFrame(() => document.getElementById("use")?.focus())
                   }
-                  className="tool-cta inline-flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold shadow-glow-cyan transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="tool-cta inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
                 >
-                  Use {project.name} here
+                  Use {project.name}
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
                   to="/support"
                   search={{ product: project.name }}
-                  className="inline-flex min-h-12 items-center rounded-full border border-sky-bright/40 px-6 text-sm font-semibold text-sky-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-5 text-sm font-semibold text-sky-deep transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
                 >
                   Ask a question
                 </Link>
@@ -133,26 +136,26 @@ export function ProductPage({
             id="use"
             tabIndex={-1}
             aria-labelledby="use-heading"
-            className="focus:outline-none scroll-mt-24 border-b border-sky-bright/15 px-6 py-12 md:py-16"
+            className="focus:outline-none scroll-mt-24 border-b border-border py-12 sm:py-14"
           >
-            <div className="mx-auto max-w-4xl">
+            <div className="skyco-product">
               <h2 id="use-heading" className="sr-only">
                 {experienceTitle ?? `Use ${project.name}`}
               </h2>
-              <div>{experience}</div>
+              <div className="skyco-preview-frame min-w-0 p-4 sm:p-6">{experience}</div>
             </div>
           </section>
         )}
 
         {after}
-        <section className="px-6 py-12 md:py-16">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="text-2xl font-extrabold tracking-tight text-foreground">What you get</h2>
+        <section className="skyco-section">
+          <div className="skyco-container">
+            <h2 className="skyco-heading text-foreground">What you get</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {points.map((point) => (
                 <li
                   key={point}
-                  className="flex gap-3 rounded-2xl border border-sky-bright/20 bg-card p-5 text-sm leading-relaxed text-muted-foreground"
+                  className="flex gap-3 rounded-2xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground shadow-[var(--shadow-elevate)]"
                 >
                   <Check className="tool-ink mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{point}</span>
@@ -169,7 +172,7 @@ export function ProductPage({
             </Link>
 
             {project.why && (
-              <div className="mt-10 rounded-2xl border border-sky-bright/25 bg-sky-ice/50 p-6">
+              <div className="mt-10 rounded-2xl border border-border bg-section-tint p-6">
                 <p className="text-sm font-bold text-foreground">Why I built it</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.why}</p>
                 {project.example && (
@@ -183,7 +186,7 @@ export function ProductPage({
             {others.length > 0 && (
               <nav
                 aria-label="Related SkyCo products"
-                className="mt-16 border-t border-sky-bright/15 pt-10"
+                className="mt-16 border-t border-border pt-10"
               >
                 <h2 className="text-xl font-extrabold text-foreground">Other SkyCo tools</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -202,7 +205,7 @@ export function ProductPage({
                         <span className="tool-badge" aria-hidden="true">
                           <Icon className="h-5 w-5" />
                         </span>
-                        <span className="text-base font-bold text-foreground">{p.name}</span>
+                        <span className="skyco-card-title text-foreground">{p.name}</span>
                       </Link>
                     );
                   })}

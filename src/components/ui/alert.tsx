@@ -14,6 +14,7 @@ const alertVariants = cva(
         published: "status-published [&>svg]:text-current",
         planned: "status-planned [&>svg]:text-current",
         live: "status-live [&>svg]:text-current",
+        success: "status-live [&>svg]:text-current",
         stale: "status-stale [&>svg]:text-current",
         warning: "status-warning [&>svg]:text-current",
         error: "status-error [&>svg]:text-current",

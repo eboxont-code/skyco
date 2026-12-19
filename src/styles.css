@@ -90,42 +90,57 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: oklch(0.992 0.004 230);
-  --section-tint: oklch(0.975 0.012 230);
-  --footer-surface: oklch(0.968 0.01 235);
-  --foreground: oklch(0.24 0.035 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.035 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.035 255);
+  --font-family-sans:
+    Inter, "SF Pro Display", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --compact-gutter: 0.75rem;
+  --content-max: 76rem;
+  --product-max: 64rem;
+  --reading-max: 48rem;
+  --section-space: clamp(3.5rem, 7vw, 6rem);
+  --type-display: clamp(2.5rem, 5vw, 3.25rem);
+  --type-heading: clamp(1.875rem, 3.5vw, 2.25rem);
+  --type-card-title: 1.25rem;
+  --type-lead: 1.125rem;
+  --type-body: 1rem;
+  --type-meta: 0.875rem;
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.008 90);
+  --section-tint: oklch(0.965 0.012 90);
+  --footer-surface: oklch(0.95 0.012 90);
+  --foreground: oklch(0.22 0.022 255);
+  --card: oklch(0.997 0.003 90);
+  --card-foreground: oklch(0.22 0.022 255);
+  --popover: oklch(0.997 0.003 90);
+  --popover-foreground: oklch(0.22 0.022 255);
   --primary: oklch(0.522 0.148 250);
   --primary-foreground: oklch(0.99 0.004 250);
-  --secondary: oklch(0.96 0.012 235);
-  --secondary-foreground: oklch(0.28 0.04 255);
-  --muted: oklch(0.965 0.008 235);
-  --muted-foreground: oklch(0.42 0.028 255);
-  --accent: oklch(0.95 0.02 235);
-  --accent-foreground: oklch(0.24 0.035 255);
+  --secondary: oklch(0.955 0.009 90);
+  --secondary-foreground: oklch(0.28 0.025 255);
+  --muted: oklch(0.95 0.01 90);
+  --muted-foreground: oklch(0.43 0.025 255);
+  --accent: oklch(0.95 0.01 90);
+  --accent-foreground: oklch(0.22 0.022 255);
   --destructive: oklch(0.45 0.16 25);
   --destructive-foreground: oklch(0.99 0.004 250);
-  --border: oklch(0.91 0.008 240);
-  --input: oklch(0.62 0.025 250);
+  --border: oklch(0.89 0.012 85);
+  --input: oklch(0.63 0.02 255);
   --ring: oklch(0.522 0.148 250);
   --chart-1: oklch(0.45 0.12 245);
   --chart-2: oklch(0.48 0.09 190);
   --chart-3: oklch(0.5 0.1 75);
   --chart-4: oklch(0.42 0.08 280);
   --chart-5: oklch(0.4 0.12 25);
-  --sidebar: oklch(0.985 0.006 235);
-  --sidebar-foreground: oklch(0.24 0.035 255);
+  --sidebar: oklch(0.985 0.008 90);
+  --sidebar-foreground: oklch(0.22 0.022 255);
   --sidebar-primary: oklch(0.522 0.148 250);
   --sidebar-primary-foreground: oklch(0.99 0.004 250);
-  --sidebar-accent: oklch(0.96 0.012 235);
-  --sidebar-accent-foreground: oklch(0.28 0.04 255);
-  --sidebar-border: oklch(0.91 0.008 240);
+  --sidebar-accent: oklch(0.955 0.009 90);
+  --sidebar-accent-foreground: oklch(0.28 0.025 255);
+  --sidebar-border: oklch(0.89 0.012 85);
   --sidebar-ring: oklch(0.522 0.148 250);
-  --sky-ice: oklch(0.97 0.02 220);
+  --sky-ice: oklch(0.97 0.01 90);
   --sky-light: oklch(0.93 0.04 220);
   --sky-medium: oklch(0.78 0.1 225);
   --sky-bright: oklch(0.62 0.14 230);
@@ -138,9 +153,9 @@
   --button-fill: oklch(0.522 0.148 250);
   --button-fill-hover: oklch(0.48 0.12 250);
   --shadow-elevate:
-    0 1px 2px oklch(0.25 0.04 255 / 6%), 0 18px 40px -22px oklch(0.32 0.08 250 / 22%);
+    0 1px 2px oklch(0.22 0.025 255 / 5%), 0 14px 32px -26px oklch(0.22 0.035 255 / 20%);
   --shadow-elevate-hover:
-    0 2px 4px oklch(0.25 0.04 255 / 6%), 0 22px 44px -18px oklch(0.35 0.1 250 / 28%);
+    0 2px 4px oklch(0.22 0.025 255 / 6%), 0 18px 36px -24px oklch(0.22 0.035 255 / 24%);
   --tool-chronos: oklch(0.5 0.1 75);
   --tool-grocery: oklch(0.48 0.14 148);
   --tool-float: oklch(0.48 0.18 285);
@@ -367,6 +382,9 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-family-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
   }
   input,
   select,
@@ -377,6 +395,74 @@
   :focus-visible {
     outline-offset: 3px;
   }
+}
+
+/* Shared responsive layout primitives for the homepage and product surfaces. */
+.skyco-container {
+  width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--content-max));
+  margin-inline: auto;
+}
+.skyco-header-container {
+  width: min(calc(100% - var(--compact-gutter) - var(--compact-gutter)), var(--content-max));
+  margin-inline: auto;
+}
+.skyco-reading {
+  width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--reading-max));
+  margin-inline: auto;
+}
+.skyco-product {
+  width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--product-max));
+  margin-inline: auto;
+}
+.skyco-section {
+  padding-block: var(--section-space);
+}
+.skyco-display {
+  font-size: var(--type-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.skyco-heading {
+  font-size: var(--type-heading);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.skyco-card-title {
+  font-size: var(--type-card-title);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.skyco-lead {
+  font-size: var(--type-lead);
+  font-weight: 400;
+  line-height: 1.55;
+}
+.skyco-body {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.65;
+}
+.skyco-meta {
+  font-size: var(--type-meta);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Use this frame for genuine, current product screenshots and interface captures. */
+.skyco-preview-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 0.5rem);
+  background: var(--card);
+  box-shadow: var(--shadow-elevate);
+}
+.skyco-preview-frame img,
+.skyco-preview-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media print {
@@ -714,14 +800,8 @@ textarea {
   border-color: var(--input);
 }
 
-[data-tool="currensee"] {
-  --tool: var(--tool-currensee);
-}
 [data-tool="chronos"] {
   --tool: var(--tool-chronos);
-}
-[data-tool="my-finance-friend"] {
-  --tool: var(--tool-finance);
 }
 [data-tool="grocery-packs"] {
   --tool: var(--tool-grocery);
@@ -731,16 +811,12 @@ textarea {
 }
 
 .tool-card {
-  border: 1px solid color-mix(in oklab, var(--tool, var(--border)) 22%, var(--border));
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--tool, transparent) 9%, var(--card)) 0%,
-    var(--card) 42%
-  );
+  border: 1px solid var(--border);
+  background: var(--card);
   box-shadow: var(--shadow-elevate);
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 .tool-card:hover {
   transform: translateY(-3px);
@@ -766,28 +842,18 @@ textarea {
   color: var(--tool, var(--link));
 }
 .tool-cta {
-  background: var(--tool, var(--button-fill));
-  color: white;
+  background: var(--button-fill);
+  color: var(--primary-foreground);
+  box-shadow: none;
 }
-.dark .tool-cta,
-:root[data-theme="dark"] .tool-cta {
-  color: oklch(0.16 0.03 262);
+.tool-cta:hover {
+  background: var(--button-fill-hover);
 }
 .tool-ink {
   color: var(--tool, var(--link));
 }
 .product-hero {
-  background:
-    radial-gradient(
-      90% 80% at 0% 0%,
-      color-mix(in oklab, var(--tool, var(--sky-bright)) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--tool, var(--sky-ice)) 10%, var(--background)),
-      var(--background)
-    );
+  background: var(--section-tint);
 }
 .hero-stage {
   position: relative;
@@ -822,9 +888,6 @@ textarea {
   :root:not([data-theme="light"]) .tool-badge {
     background: color-mix(in oklab, var(--tool, var(--link)) 18%, transparent);
     color: var(--tool, var(--link));
-  }
-  :root:not([data-theme="light"]) .tool-cta {
-    color: oklch(0.16 0.03 262);
   }
 }
 
