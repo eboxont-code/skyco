@@ -11,11 +11,10 @@ import { fallbackDirectory, splitDirectory, type ResolvedProject } from "@/lib/p
 import { getProjectDirectory } from "@/lib/projects.functions";
 import { availabilityAnswer, dataStorageAnswer, threeToolIntro } from "@/lib/shell-copy";
 import { faqPageScript, shareMeta } from "@/lib/seo";
+import { BRAND_POSITIONING, BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
-const DESCRIPTION =
-  "Free online tools for calendars, shopping lists and spending plans. SkyCo brings three focused everyday tools into one mobile-friendly home, with no account.";
-const SOCIAL_DESCRIPTION =
-  "Three focused tools for dates, shopping and spending. Free to use, designed for your phone, and no account required.";
+const DESCRIPTION = `${BRAND_SHORT_DESCRIPTION} Its current products cover calendar dates, grocery shopping lists and available-spending plans.`;
+const SOCIAL_DESCRIPTION = `${BRAND_POSITIONING} Explore Chronos, Grocery Packs and Float.`;
 
 const HOME_FAQS = [
   {
@@ -57,14 +56,14 @@ export const Route = createFileRoute("/")({
     const liveProjects = splitDirectory(directory).live;
     return {
       meta: [
-        { title: "SkyCo | Everyday tools, all in one place" },
+        { title: "SkyCo | Thoughtful software for everyday life" },
         { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: "SkyCo | Everyday tools, all in one place" },
+        { property: "og:title", content: "SkyCo | Thoughtful software for everyday life" },
         { property: "og:description", content: SOCIAL_DESCRIPTION },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://skyco.online/" },
-        ...shareMeta("home", "SkyCo mobile-first home for everyday tools"),
-        { name: "twitter:title", content: "SkyCo | Everyday tools, all in one place" },
+        ...shareMeta("home", "SkyCo — thoughtful software for everyday life"),
+        { name: "twitter:title", content: "SkyCo | Thoughtful software for everyday life" },
         { name: "twitter:description", content: SOCIAL_DESCRIPTION },
       ],
       links: [{ rel: "canonical", href: "https://skyco.online/" }],

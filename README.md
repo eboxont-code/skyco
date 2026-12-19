@@ -17,8 +17,10 @@ The canonical web experience is https://skyco.online. The experience should be d
 - src/routes/ — TanStack Start routes.
 - src/components/ — shared app shell, navigation and product UI.
 - src/lib/projects.ts — single source of truth for published and planned tools.
+- src/lib/brand.ts — canonical SkyCo positioning and public brand language.
 - src/lib/__fixtures__/ — deterministic calculation fixtures.
 - apps/skyco_app/ — early Flutter source scaffold for a separate Android client. It is not a release-ready Android application.
+- docs/brand-identity.md — P1 brand foundation, messaging hierarchy and voice.
 - docs/design-system/ — supporting interface, accessibility, SEO and testing references.
 - docs/parity-matrix.md — website behaviour and future Android acceptance criteria.
 
@@ -45,6 +47,7 @@ SkyCo does not connect to a bank or broker, execute transactions, or accept fina
 ## Project documentation
 
 - [Final master plan — the single active P1–P9 source of truth](MASTER_PLAN.md)
+- [P1 brand identity](docs/brand-identity.md)
 - [Design system reference](docs/design-system/SPEC.md)
 - [SEO and answer-engine content reference](docs/design-system/SEO_CONTENT_OUTLINE.md)
 - [Testing matrix](docs/design-system/TESTING_MATRIX.md)

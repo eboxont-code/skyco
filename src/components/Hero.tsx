@@ -1,4 +1,5 @@
 import { ArrowDown, Sparkles } from "lucide-react";
+import { BRAND_POSITIONING, BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
 export function Hero() {
   return (
@@ -11,7 +12,7 @@ export function Hero() {
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
-            Everyday tools, together
+            {BRAND_POSITIONING}
           </div>
           <h1
             id="home-heading"
@@ -20,7 +21,7 @@ export function Hero() {
             What do you need to get done?
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Three simple tools for dates, shopping and staying on top of your spending.
+            {BRAND_SHORT_DESCRIPTION}
           </p>
         </div>
         <a
