@@ -97,7 +97,7 @@ Spacing uses a 4px base with an 8px major rhythm: 8, 16, 24, 32, 48, 64. The sha
 
 Cards and layout sections use a 1px warm-neutral hairline plus a very soft, low-spread `--shadow-elevate`. Inputs, selects and textareas use `--input`, which stays at or above 3:1 against the surface behind them. Focus rings stay 2px `--ring` with a 2px offset. Avoid ornamental glass layers, heavy shadows and gradients that compete with content.
 
-Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that movement. The cyan glow utility stays available for primary actions.
+Tool cards may lift 3px on hover. `prefers-reduced-motion: reduce` removes that movement. Do not rely on glow as a default action treatment; contrast, shape and a clear label establish priority.
 
 ## Components
 
