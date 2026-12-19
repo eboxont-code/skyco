@@ -1,74 +1,535 @@
-# SkyCo master plan
+# SKYCO.ONLINE — FINAL MASTER PLAN
 
-**Direction:** a mobile-first app experience on the canonical website, progressively enhanced for tablets and desktop.
+**Authority:** This is the single active master plan and source of truth for SkyCo.Online. It contains exactly nine stages: P1–P9. All brand, website, product-presentation, discovery, experience, measurement and release work must follow this direction. Supporting technical documents may provide implementation detail only where they do not conflict with this plan.
 
-## Product scope
+**Supersedes:** The previous roadmap, previous master plan, brand-expansion plan and the duplicate experience-upgrade roadmap are obsolete and are removed from the active repository. They must not be recreated as competing plans or task lists.
 
-| Tool          | Route      | One job                                            |
-| ------------- | ---------- | -------------------------------------------------- |
-| Chronos       | `/chronos` | Read one date in seven calendar systems.           |
-| Grocery Packs | `/grocery` | Start with a practical shopping list.              |
-| Float         | `/float`   | See what remains after pay, bills and instalments. |
+**Planning status:** This document establishes direction and acceptance requirements. It does not claim that a redesign, implementation, test, launch or verification has already been completed. A task is complete only when the work and its evidence have been checked.
 
-Daily Notes remains an idea only and has no published route.
+---
 
-## Experience principles
+## Direction, scope and audit baseline
 
-1. **Phone first.** Design the first useful screen for a narrow touch display. Use readable type, comfortable spacing, one-handed reach and at least 44px touch targets.
-2. **App-like navigation.** Keep a persistent four-tab bar on phones: Home, Chronos, Grocery and Float. Respect safe areas and reserve layout space so content is never hidden behind the bar.
-3. **Progressive enhancement.** At tablet and desktop widths, replace the bottom bar with expanded navigation and use available width intentionally. Do not merely stretch a phone column.
-4. **One job per tool.** Home is a launch surface, not a marketing wall. Tool screens prioritise the primary task, with optional explanation and search content after it.
-5. **Consistent interaction.** Shared components, type, spacing, focus, selected, loading, empty, error and success states should behave consistently.
-6. **Honest limitations.** Never invent data freshness, ratings, uptime, certifications, privacy protection or user counts.
+### The decision
 
-## SEO and answer-engine requirements
+Redesign SkyCo as a **premium independent software studio** and present its existing products under one deliberate brand identity and design system.
 
-- One descriptive title, description, canonical URL and social preview per indexable route.
-- Semantic heading hierarchy with one visible H1 per page.
-- Structured data must match visible content: Organization/WebSite, ItemList for the three published tools, SoftwareApplication per tool, FAQPage for visible FAQs and BreadcrumbList where appropriate.
-- No fabricated review, aggregate-rating, certification or popularity schema.
-- A crawlable home page with direct links to each tool.
-- Keep `sitemap.xml`, `robots.txt`, `llms.txt`, page metadata, navigation, registry and FAQ copy aligned.
-- Answer common questions directly on the page. FAQ answers used in JSON-LD must match visible answers.
-- Do not keep thin or abandoned routes in the sitemap.
+The direction is not to turn SkyCo into a generic SaaS template, nor to create three unrelated product redesigns. It is one coherent SkyCo experience: distinctive brand identity, editorial visual hierarchy, refined technology feel, excellent product presentation and consistent quality across the website and products.
 
-## Privacy and security
+The existing tagline **“As Above, So Below”** can remain and become part of the brand identity. The proposed positioning line **“Thoughtful software. Built for everyday life.”** is the lead direction from the supplied audit. Other wording options in the audit are creative alternatives, not automatically approved final copy.
 
-- No compulsory account, advertising trackers, bank connections, brokerage access or transaction execution.
-- Chronos calculations run locally; selected dates may be placed in the page URL.
-- Grocery checklist and household settings may be stored in this browser; the list must still work when storage is unavailable.
-- Float keeps entries in page memory until an explicit guest-mode action; saved records remain in this browser.
-- Float share links disclose encoded planner values. Base64 is not encryption; the user must consent before generating or copying a share link.
-- Waitlist submissions are separate and must be described accurately.
-- Keep Privacy and Security aligned with actual source behaviour.
+### Current product scope
 
-## Delivery sequence
+The current published product presentation is limited to the three tools identified in the supplied audit:
 
-### Completed in this branch
+| Product | Purpose |
+|---|---|
+| **Chronos** | Read and compare a date across seven calendar systems. |
+| **Grocery Packs** | Create and use structured, practical grocery shopping lists. |
+| **Float** | Understand available spending after income, bills and instalments. |
 
-- Replaced the marketing-style home experience with a three-tool launch dashboard.
-- Added safe-area-aware mobile bottom navigation and larger touch targets.
-- Kept tablet and desktop navigation as a separate wider layout.
-- Aligned registry, FAQs, metadata, structured data, manifest shortcuts, sitemap, privacy and security copy.
-- Removed old product implementation files, routes, API paths, tests, screenshots and Flutter placeholders from the current source tree.
+Only products that are actually published in the product registry and have working routes may be represented as live. Daily Notes was described as planned in the audit; it must not be presented as a published product unless its actual status changes and is verified. Do not add new products, divisions or business lines through this plan.
 
-### Release gates
+### Supplied live-site audit — 19 December 2026
 
-- Run locked install, lint, unit tests and production build on GitHub Actions.
-- Review the deployed preview at phone, tablet and desktop breakpoints, including dark mode, text scaling, touch navigation and safe-area insets.
-- Run a focused accessibility audit: keyboard/focus, screen-reader names, contrast, reduced motion and error messaging.
-- Verify rendered metadata, canonical URLs, sitemap, robots and FAQ/SoftwareApplication structured data in the built output.
-- Confirm removed URLs return a deliberate not-found response and are no longer internally linked or indexed.
-- Only after web parity is stable, decide whether to continue the separate Android scaffold. Do not claim a native build until an Android host project exists and Flutter tests, analysis and build pass.
+The supplied inspection rated the current premium brand presentation at approximately **1.5–3/10**. The individual ratings below are subjective judgements from the inspectable content and page structure, not measured CSS or a pixel-perfect visual assessment.
 
-## Acceptance checklist
+| Area | Supplied assessment |
+|---|---:|
+| Brand positioning | 3/10 |
+| Homepage messaging | 3/10 |
+| Product presentation | 3/10 |
+| Content consistency | 3/10 |
+| Trust information | 7/10 |
+| Product functionality and substance | Better than the presentation |
 
-- [ ] All three published tools work on 320–430px phone widths without horizontal overflow.
-- [ ] Bottom navigation is visible, safe-area aware and does not obscure content or primary actions.
-- [ ] Tablet and desktop layouts use the full width without becoming oversized phone cards.
-- [ ] Home can be understood and used without scrolling through marketing content first.
-- [ ] Every tool has one clear primary action and accessible feedback states.
-- [ ] Indexable pages have unique metadata, canonical URLs and truthful structured data.
-- [ ] Sitemap and `llms.txt` list only the current tools and public information pages.
-- [ ] Privacy and Security accurately describe storage and outbound data.
-- [ ] CI lint, tests and build pass; no gate is weakened to obtain a green result.
+The supplied audit recorded this existing homepage copy:
+
+- “Everyday tools, together”
+- “What do you need to get done?”
+- “Three simple tools for dates, shopping and staying on top of your spending.”
+
+It found a three-product presentation and noted Daily Notes as planned. It also identified useful product substance: Chronos supports seven calendar systems, Grocery Packs provides structured shopping lists, and Float calculates available spending after income, bills and instalments.
+
+The audit identified important presentation and consistency problems:
+
+- Product cards do not demonstrate enough of the real product experience.
+- The homepage reads more like a directory than a considered brand and product narrative.
+- Information about free access, no account and browser storage is repeated without enough editorial purpose.
+- Support still contains detailed references to CurrenSee and My Finance Friend, although they are not part of the current published lineup.
+- An older indexed version describes five live products, which conflicts with the current three-product presentation.
+- Public pages need to describe the same current product lineup and capabilities.
+
+**Inspection limitation:** The supplied audit could inspect rendered pages and content but could not capture a reliable pixel-perfect browser screenshot. Treat its scores as subjective content, structure, UX and brand findings—not as measured CSS findings or proof of every visual defect. Recheck live endpoints and rendered behaviour during implementation rather than assuming an unverified technical issue.
+
+### Compatible foundations retained from the older documents
+
+Only general, compatible foundations carry forward: design for mobile usability and enhance deliberately for tablets and desktop; preserve each existing tool’s functionality; keep product, privacy and security claims truthful; use accessible interaction patterns; retain meaningful automated quality gates; and require evidence before reporting completion.
+
+Older proposed Lifestyle and Community divisions, apparel plans, Android expansion decisions and their associated commercial checklists do not define this website redesign and are not part of this master plan. Existing product functionality and unrelated project assets are not to be deleted as part of planning-document cleanup.
+
+---
+
+## P1 — Establish the brand identity and positioning
+
+**Objective:** Give SkyCo a clear, recognisable identity as a premium independent software studio before applying visual changes to individual pages.
+
+### Direction
+
+- Present SkyCo as a carefully built software studio, not simply a website containing several utilities.
+- Build the identity around useful, thoughtful software and the idea of making everyday tasks simpler.
+- Retain “As Above, So Below” as part of the brand identity rather than treating it as an unrelated slogan.
+- Use “Thoughtful software. Built for everyday life.” as the lead positioning direction from the supplied audit, while treating final wording and copy variants as decisions to be approved rather than assuming every suggested line is final.
+- Write SkyCo consistently and maintain a coherent description of the studio and its three current products.
+
+### Work
+
+- Establish the brand proposition, short description, tone of voice and messaging hierarchy.
+- Define how the philosophy, product usefulness, privacy approach and independent-studio character work together.
+- Make the distinction between the parent SkyCo identity and the individual product personalities clear.
+- Define the audience-facing explanation of what SkyCo offers without relying on vague claims or unsupported superlatives.
+- Make sure the brand can be recognised across the homepage, product pages, About, Support and trust pages.
+- Treat the supplied audit’s alternative taglines and sample copy as options until the final wording is selected.
+
+### Acceptance
+
+A visitor can understand what SkyCo is, what makes its products useful and why the products belong together. The identity is consistent across public pages and does not depend on generic SaaS language or decoration.
+
+---
+
+## P2 — Create the premium design system
+
+**Objective:** Establish one intentional design language that can be applied consistently across the website and all three products.
+
+### Visual direction
+
+The design system should combine:
+
+- **Editorial minimalism:** clean typography, sophisticated layouts, deliberate whitespace and a confident hierarchy.
+- **Refined technology:** deep tones, restrained accents and excellent interface detail.
+- **Product-led presentation:** real application interfaces, carefully framed previews and consistent product storytelling.
+- **Distinctive identity:** recognisable SkyCo branding rather than a downloaded template aesthetic.
+
+### Design rules to define
+
+| Element | Direction |
+|---|---|
+| Brand | SkyCo, consistently written |
+| Typography | Premium modern sans-serif |
+| Display typography | Large, confident headlines |
+| Main surfaces | Warm white or sophisticated charcoal |
+| Accent | One recognisable SkyCo colour |
+| Secondary colours | Restrained slate and muted tones |
+| Cards | Carefully aligned with subtle borders |
+| Corners | Consistent and moderately rounded |
+| Shadows | Very subtle and purposeful |
+| Icons | One consistent icon family |
+| Motion | Subtle and intentional |
+| Layout | Structured grid and consistent spacing |
+
+Premium design comes from controlling visual decisions, not adding more effects. Avoid five competing accent colours, excessive glass effects, unnecessary animation and inconsistent component styling.
+
+### Work
+
+- Define typography scale, colour tokens, spacing, grid, content widths, surfaces, cards, buttons, forms, badges, iconography and motion.
+- Define shared interaction states: focus, selected, loading, empty, error, success and disabled.
+- Establish reusable components and layout rules so that the three products look related without becoming identical.
+- Make the first useful experience work on a phone. Progressively enhance tablet and desktop layouts with deliberate use of space; do not simply stretch a narrow mobile column.
+- Define touch, keyboard, contrast, zoom, text-scaling and reduced-motion requirements as part of the system.
+- Review the existing design-system documentation and tokens as implementation inputs, not as automatically approved final styling. Retain or change existing decisions according to the new brand direction and verified accessibility.
+- Ensure real product screenshots and previews use consistent framing and do not misrepresent the interface.
+
+### Acceptance
+
+A documented, reusable system governs the header, navigation, typography, colour, spacing, cards, buttons, icons, motion and responsive layouts. Chronos, Grocery Packs and Float visibly belong to one SkyCo family while preserving their own product character.
+
+---
+
+## P3 — Rebuild the homepage as a premium product showroom
+
+**Objective:** Turn the homepage from a directory of links into a carefully composed product showroom that communicates brand, value, product quality, trust and action.
+
+### Proposed content direction
+
+The supplied audit proposes the following as working homepage copy, subject to final copy approval:
+
+**THOUGHTFUL SOFTWARE FOR EVERYDAY LIFE**
+
+**Small tools. Clear answers. Better everyday experiences.**
+
+A collection of carefully designed digital tools that make everyday tasks simpler. No unnecessary complexity. No account required.
+
+**Free to use · No ads · No account**
+
+**Explore the collection →**
+
+The proposed header navigation is:
+
+- SkyCo
+- Products
+- About
+- Support
+
+### Required homepage sequence
+
+Build the page in this order:
+
+| Order | Section | Purpose |
+|---:|---|---|
+| 1 | Premium header | Establish brand and navigation. |
+| 2 | Hero | Communicate SkyCo’s value immediately. |
+| 3 | Product showcase | Present the three current published products. |
+| 4 | Featured product | Demonstrate a genuine working interface. |
+| 5 | Why SkyCo | Explain the product philosophy and useful simplicity. |
+| 6 | Privacy and trust | Establish confidence with accurate, specific information. |
+| 7 | About the studio | Humanise the independent software studio. |
+| 8 | FAQs | Answer real visitor questions without repeating the same claims unnecessarily. |
+| 9 | Premium footer | Complete navigation and brand identity. |
+
+### Product-showcase expectations
+
+Use clear, consistent cards and product actions:
+
+- **Chronos:** “Seven calendar systems, one clear view.”
+- **Grocery Packs:** “Shopping lists, thoughtfully organised.”
+- **Float:** “Understand what’s left after pay, bills and instalments.”
+
+Each card should make the product’s purpose obvious and show a genuine interface preview or other accurate visual indication of what the user gets. Explain the problem it solves, demonstrate the value and use a deliberate, consistent action. The featured product section must show real product quality, not an invented interface or a decorative concept that suggests unavailable functionality.
+
+### Acceptance
+
+The homepage creates a clear narrative:
+
+**Brand → Value → Product quality → Trust → Detail → Action.**
+
+The three products are easy to discover, the product previews demonstrate genuine functionality, each section has a reason to exist, and the page feels like a premium product showroom rather than a long directory or a stack of repeated claims.
+
+---
+
+## P4 — Refine product pages and unify product presentation
+
+**Objective:** Bring Chronos, Grocery Packs and Float under the SkyCo design language while protecting the usefulness and functionality that already exist.
+
+### Shared requirements
+
+Every product should have:
+
+- A beautiful, genuine interface preview.
+- A clear explanation of the problem it solves.
+- A visual indication of what the user gets.
+- A deliberate, consistent primary action.
+- Clear descriptions of capabilities, limitations and relevant data behaviour.
+- A coherent layout and interaction language shared with the other products.
+
+### Product identity and presentation
+
+- **Chronos:** explain the seven supported calendar systems and show a genuine date-reading or conversion experience.
+- **Grocery Packs:** demonstrate the structured shopping-list experience and its practical organisation.
+- **Float:** explain available spending after income, bills and instalments, and demonstrate the real planner experience accurately.
+
+Give each product an individual personality within the common SkyCo system. Shared design should not force identical product interfaces where their tasks differ.
+
+### Work
+
+- Review each product’s first-use experience, hierarchy, navigation, controls, content and visual feedback.
+- Make the primary action easy to understand and use.
+- Present examples only when they reflect real supported product behaviour.
+- Explain important limitations where users need them to make sense of results.
+- Keep product descriptions, links, labels, previews and published status aligned with the actual product registry.
+- Preserve existing product calculations, storage rules, data handling and other working functionality unless a separate, explicitly approved change is made.
+
+### Acceptance
+
+Visitors can understand each tool before opening it. All three pages feel like members of the same product family, each tool remains focused on its own job, and the redesign does not silently remove or weaken working functionality.
+
+---
+
+## P5 — Make public content, trust and product information consistent
+
+**Objective:** Remove the credibility gap created when different public pages describe different versions of SkyCo.
+
+### Work
+
+- Audit the homepage, Products, About, Support, FAQs, Status, Privacy, Security, Terms, Changelog and other public information pages.
+- Align every public description with the actual three-product published lineup and real product capabilities.
+- Remove obsolete CurrenSee and My Finance Friend FAQ material from Support and any other active public content where it no longer belongs.
+- Find and correct stale references to older product counts, retired tools, old positioning and unsupported capabilities.
+- Review indexed and crawlable pages that still describe five live products. Ensure obsolete descriptions no longer compete with the current product information and that any retired URL has a deliberate, verified search and route outcome.
+- Keep information about free access, advertising, accounts, browser storage and privacy accurate to the implementation.
+- Reduce repeated statements. Each section should provide distinct and useful information.
+- Make About and trust content reinforce the independent-studio identity without adding unsupported claims.
+- Keep FAQs direct and specific. Answers should match actual product behaviour and should not promise capabilities that have not been verified.
+- Check internal links, navigation, product cards, page titles and structured content for consistency.
+
+### Trust rules
+
+- Do not invent testimonials, ratings, certifications, user numbers, uptime or security claims.
+- Explain privacy and browser storage in plain language and only as the implementation supports.
+- Do not imply that a published product route proves continuous uptime monitoring.
+- Keep customer-facing statements consistent with the actual code and data flows.
+
+### Acceptance
+
+A visitor, search engine or answer engine encounters the same accurate description of SkyCo and its current products across all public pages. No active support content or indexed page promotes retired products as current.
+
+---
+
+## P6 — Strengthen SEO, AEO, GEO and AIO
+
+**Objective:** Make SkyCo discoverable and understandable to search engines, answer engines and AI assistants without sacrificing usefulness or creating thin content.
+
+These disciplines overlap. Conventional SEO remains the technical and content foundation; AEO, GEO and AIO extend the clarity and usefulness of the same information. No special schema, file or trick guarantees AI citations or rankings.
+
+### SEO — Search Engine Optimisation
+
+Help people find SkyCo through Google, Bing and other search engines.
+
+| Area | Required improvement |
+|---|---|
+| Homepage title | Include actual tool categories. |
+| Meta description | Explain the products and free access accurately. |
+| H1 | Use one clear, descriptive primary heading. |
+| Product pages | Give each product a distinct, useful search intent. |
+| Internal links | Connect relevant guides and products naturally. |
+| Image SEO | Use descriptive filenames and meaningful alt text. |
+| Structured data | Use accurate Organization, WebSite and product descriptions. |
+| Technical SEO | Verify canonicals, sitemap, robots, crawlability and indexability. |
+| Performance | Improve loading and interaction responsiveness. |
+
+The supplied audit's example metadata is a candidate, not automatically final copy:
+
+- **Title:** “SkyCo | Free Calendar, Budget & Grocery Tools”
+- **Meta description:** “Explore free everyday tools from SkyCo. Compare seven calendars, create practical grocery lists and plan weekly spending. No account or ads.”
+- **Descriptive H1 option:** “Free tools for everyday dates, shopping and spending.”
+
+The P3 brand-led hero wording and this descriptive SEO wording are both preserved as proposals. During implementation, choose one coherent visible H1 for the page and use supporting headings and metadata to communicate the product categories. Do not create competing H1s simply to retain every wording option.
+
+Give each product its own search strategy:
+
+- **Chronos:** date converter, Nepali calendar converter and seven calendar systems.
+- **Grocery Packs:** grocery shopping lists, shopping list planner and family grocery lists.
+- **Float:** weekly budget planner, money left after bills and spending planner.
+
+Build additional landing pages only when there is genuinely useful, distinct content to support them.
+
+### AEO — Answer Engine Optimisation
+
+Make useful answers easy to find and extract.
+
+- Use clear question headings and concise, direct answers.
+- Put the answer immediately after each question, followed by useful detail.
+- Explain each product's purpose, supported functionality, limitations, account requirements and relevant data behaviour.
+- For Chronos, address questions such as what Chronos is, which calendar systems it supports, how Nepali Bikram Sambat conversion works, whether an account is required and where calculations take place.
+- Keep visible FAQ answers and any FAQ structured data identical in meaning and wording.
+
+### GEO — Generative Engine Optimisation
+
+Increase the usefulness and citeability of SkyCo's own information for AI-generated answers.
+
+- Publish original explanations of how each product actually works.
+- Identify SkyCo and its products clearly and consistently.
+- Explain calculations, limitations and data sources accurately.
+- Keep product descriptions consistent across pages and public references.
+- Publish genuine product improvements with dates when they occur.
+- Create useful, independently referenceable explanations rather than generic content written only to attract search traffic.
+- For example, explain precisely how Chronos handles the Gregorian, Nepali, Hijri, Hebrew, Chinese, Persian and Indian Saka calendars rather than publishing a generic calendar-conversion article.
+
+### AIO — AI Optimisation
+
+Make SkyCo understandable and usable by AI assistants and browser agents.
+
+- Use accessible, semantic HTML and a clear heading hierarchy.
+- Give interactive controls useful labels and descriptions.
+- Keep product links crawlable.
+- Provide textual explanations alongside visual interfaces.
+- Keep structured information accurate and consistent with visible content.
+- Do not hide all useful information inside JavaScript interfaces or images.
+
+### Guardrails
+
+- Do not generate hundreds of low-value or automatically templated SEO pages.
+- Do not use keyword stuffing or hidden keyword blocks.
+- Do not claim a special schema guarantees AI citations.
+- Do not spend time treating llms.txt as a magic ranking solution; it is not a substitute for useful content, crawlability or conventional SEO.
+- Do not mark an endpoint as broken unless it has been directly checked.
+
+### Acceptance
+
+Every indexable page has useful, accurate content, suitable metadata and a deliberate search purpose. Search and answer-engine information matches the visible product experience and does not describe unlaunched or retired products as live.
+
+---
+
+## P7 — Improve UX, accessibility and time to value
+
+**Objective:** Make every journey clear, fast to understand and comfortable to use while retaining SkyCo's focused, low-friction product philosophy.
+
+### UX requirements
+
+1. **Immediate clarity:** visitors understand what each tool does without reading an entire page.
+2. **Time to value:** visitors can see an example result or useful starting point before committing to a long exploration.
+3. **Consistent interfaces:** Chronos, Grocery Packs and Float share a coherent design language while keeping their own product character.
+4. **Mobile quality:** controls, navigation, cards, typography and layouts work naturally on phones; tablet and desktop layouts are deliberately composed.
+5. **Accessibility:** the interface works for keyboard users and people using assistive technologies, text scaling and reduced motion.
+
+### Work
+
+- Review the full journey from homepage arrival to product selection, first interaction and task completion.
+- Make labels, actions and feedback obvious.
+- Keep forms, inputs, navigation and interactive controls touch-friendly and readable.
+- Provide clear empty, loading, error, unavailable and success states where relevant.
+- Use semantic headings, landmarks, visible labels, keyboard navigation and visible focus.
+- Check contrast, accessible names, screen-reader announcements and reduced-motion behaviour.
+- Preserve browser zoom and system text scaling.
+- Verify that mobile navigation and page content do not overlap or hide important controls.
+- Keep privacy and no-forced-account principles intact. Do not add registration friction merely to make the site resemble a conventional SaaS product.
+
+### Acceptance
+
+A visitor can move from discovery to a useful result without confusion. The experience is consistent, responsive and accessible, and no redesign decision makes an existing task harder to complete.
+
+---
+
+## P8 — Improve conversion through completed tasks, not forced signups
+
+**Objective:** Improve meaningful product use and return behaviour without undermining the privacy-first proposition.
+
+SkyCo does not need to force registration. Its strongest proposition is that people can use the products immediately. The primary conversion is therefore a successfully completed task, not necessarily an account creation.
+
+### Conversion journey
+
+| Stage | Improvement |
+|---|---|
+| Arrival | Clear explanation of SkyCo. |
+| Product discovery | Distinctive product cards and genuine previews. |
+| Product selection | Direct, obvious call to action. |
+| First interaction | Working example or sensible defaults. |
+| Task completion | Clear results and useful actions. |
+| Return visit | Remember useful preferences where appropriate and only as disclosed. |
+
+### Measurement
+
+Measure the following when an accurate, privacy-conscious measurement approach exists:
+
+- Homepage-to-product click rate.
+- Product interaction rate.
+- Successful task completion.
+- Copy, print and share usage.
+- Return visits.
+- Float waitlist conversions.
+
+Use measurements to find friction and improve real outcomes. Do not optimise for registrations or clicks at the expense of task completion.
+
+### Privacy guardrails
+
+- Do not introduce invasive tracking simply to gather more measurements.
+- Keep the privacy promise intact and disclose the analytics approach actually used.
+- Do not collect more personal data than a defined feature needs.
+- Keep the Float waitlist distinct from the planner and describe it accurately.
+- Do not repurpose private user-entered product information for marketing or targeting.
+
+### Acceptance
+
+Conversion improvements are supported by real usage evidence and help people complete useful tasks. Measurement remains proportionate, transparent and consistent with SkyCo's privacy commitments.
+
+---
+
+## P9 — Meet performance, quality and release standards
+
+**Objective:** Ensure the finished experience feels as good in use as it looks, and that no redesign is declared complete without verification.
+
+### Performance targets
+
+Use Google's good Core Web Vitals thresholds as targets:
+
+| Metric | Target |
+|---|---:|
+| Largest Contentful Paint (LCP) | ≤ 2.5 seconds |
+| Interaction to Next Paint (INP) | ≤ 200 ms |
+| Cumulative Layout Shift (CLS) | ≤ 0.1 |
+
+Assess the 75th percentile separately for mobile and desktop. Do not claim these targets have passed without suitable field or lab evidence and a clear explanation of the measurement source.
+
+### Verification
+
+Test and record:
+
+- Phone layouts, including narrow widths and safe-area behaviour.
+- Android and iPhone browser behaviour where available.
+- Tablet and desktop layouts.
+- Portrait and landscape.
+- Dark and light themes.
+- Keyboard-only operation and visible focus.
+- Screen-reader labels and announcements.
+- Contrast, 200% text scaling and reduced motion.
+- Primary product journeys and successful task completion.
+- Broken routes and deliberate not-found behaviour.
+- Images, fonts and other assets loading correctly.
+- Rendered titles, descriptions, canonicals, social metadata and structured data.
+- Sitemap, robots and actual indexability.
+- Public page consistency and internal links.
+- Real user performance after release where that data is available.
+
+The supplied audit could not establish the live sitemap and robots.txt responses. Check these endpoints directly; do not assume they are broken or working without evidence.
+
+### Engineering and release gates
+
+- Run the repository's applicable lint, tests and production build.
+- Use the committed package manager and lockfile.
+- Do not weaken, skip or remove a failing check merely to obtain a green result.
+- Review the deployed site at real phone, tablet and desktop breakpoints.
+- Record CI results, preview URLs and testing evidence.
+- Keep privacy, security, product and performance statements grounded in implementation.
+- Preserve working product behaviour throughout the redesign.
+- Do not describe a source scaffold as a compiled or released native application.
+- Work through a focused branch and pull request; do not merge to production without the required authorisation.
+
+### What not to do
+
+Do not replace the current site with another weak design that simply contains more decoration. Avoid:
+
+- Generic AI-generated SaaS templates.
+- Excessive glassmorphism.
+- Random gradients on every section.
+- Huge empty hero sections.
+- Unnecessary animations.
+- Stock photographs unrelated to the actual products.
+- Different button styles on every page.
+- Too many fonts or competing colours.
+- Fake testimonials, ratings or user counts.
+- Hundreds of automatically generated SEO pages.
+- Sacrificing loading speed or interaction quality for visual effects.
+
+Premium is controlled, intentional and consistent. It is not complicated.
+
+### Final acceptance
+
+SkyCo is ready to call the redesign complete only when:
+
+- The new brand identity and design system are consistently applied.
+- The homepage works as a premium product showroom.
+- Chronos, Grocery Packs and Float are presented consistently and retain their existing functionality.
+- Public content describes the same current product lineup.
+- SEO, AEO, GEO and AIO foundations are accurate and verified.
+- The main journeys are usable, accessible and responsive.
+- Conversion measurement respects privacy.
+- Performance and release checks have real recorded evidence.
+- No obsolete roadmap or competing master plan remains active.
+
+---
+
+## Final outcome
+
+The intended result is:
+
+**SkyCo.**  
+**Thoughtful software. Built for everyday life.**
+
+A carefully designed collection of digital tools that make everyday tasks simpler.
+
+**Chronos · Grocery Packs · Float**
+
+One common design language, with individual product personalities. A premium, product-led independent software studio—not three unrelated redesigns, not another homepage patch and not a generic SaaS template.
+
+SkyCo should remain lightweight, fast, privacy-conscious and free to use wherever the existing product model supports that promise. Most importantly, the redesign must preserve existing product functionality.
+
+**This P1–P9 document is the only active master plan.** Supporting design, SEO, testing, architecture and product documentation remain useful implementation references, but they are subordinate to this plan and must not create a competing roadmap, TODO list or direction.
