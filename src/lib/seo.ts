@@ -1,3 +1,5 @@
+import { BRAND_PHILOSOPHY, BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
+
 const SITE = "https://skyco.online";
 
 /** First-party mark. Structured data must not point at a host asset path. */
@@ -85,9 +87,8 @@ export function organizationScript(products: OrganizationProduct[] = []) {
       url: SITE,
       logo: ORGANIZATION_LOGO,
       email: "support@skyco.online",
-      slogan: "As Above, So Below",
-      description:
-        "SkyCo is a founder-led software studio building focused web tools for everyday tasks.",
+      slogan: BRAND_PHILOSOPHY,
+      description: BRAND_SHORT_DESCRIPTION,
       subOrganization: products
         .filter((product) => product.path)
         .map((product) => ({
@@ -130,6 +131,8 @@ export function aboutScript() {
         url: SITE,
         logo: ORGANIZATION_LOGO,
         email: "support@skyco.online",
+        slogan: BRAND_PHILOSOPHY,
+        description: BRAND_SHORT_DESCRIPTION,
       },
     }),
   };
