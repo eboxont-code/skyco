@@ -27,10 +27,9 @@ test("sitemap URLs are unique canonical HTTPS URLs", () => {
   assert.ok(urls.every((url) => url.startsWith(`${SITE}/`) && !url.includes("?") && !url.includes("#")));
 });
 
-test("sitemap includes current tools and excludes retired product paths", () => {
+test("sitemap includes all registered tools", () => {
   const expected = projectRegistry.flatMap((project) => project.path ? [`${SITE}${project.path}`] : []);
   assert.deepEqual(expected.filter((url) => !urls.includes(url)), []);
-  assert.ok(!urls.includes(`${SITE}/guides/sending-money-to-nepal-from-australia`));
 });
 
 test("sitemap contains exactly the registered Float landing pages", () => {

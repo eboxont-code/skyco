@@ -15,10 +15,9 @@ test("the three current tools resolve to first-party SkyCo routes", () => {
   assert.deepEqual(liveProjects.map((project) => project.href), paths.map((path) => `https://skyco.online${path}`));
 });
 
-test("the retired products are absent from the registry and live directory", () => {
-  const names = projectRegistry.map((project) => `${project.name} ${project.slug} ${project.path ?? ""}`).join(" ");
+test("the live directory contains exactly three published tools", () => {
   assert.equal(liveProjects.length, 3);
-  assert.equal(liveProjects.length, 3);
+  assert.deepEqual(projectRegistry.filter((project) => project.path).map((project) => project.slug), ["chronos", "grocery-packs", "float"]);
 });
 
 test("Budget & Expenses and Daily Notes remain planned without routes", () => {

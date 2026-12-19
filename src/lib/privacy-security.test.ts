@@ -22,7 +22,6 @@ test("privacy and security coverage follows the current three-tool registry", ()
     assert.ok(security.includes(project.name));
   }
   assert.match(privacy, /the three shipped tools/);
-  assert.match(privacy, /the three shipped tools/);
   assert.match(security, /What each tool stores/);
 });
 
