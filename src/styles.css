@@ -97,8 +97,8 @@
   --content-max: 76rem;
   --reading-max: 48rem;
   --section-space: clamp(3.5rem, 7vw, 6rem);
-  --type-display: clamp(2.5rem, 6vw, 4.5rem);
-  --type-heading: clamp(1.875rem, 4vw, 2.5rem);
+  --type-display: clamp(2.5rem, 5vw, 3.25rem);
+  --type-heading: clamp(1.875rem, 3.5vw, 2.25rem);
   --type-card-title: 1.25rem;
   --type-lead: 1.125rem;
   --type-body: 1rem;
@@ -415,8 +415,8 @@
 }
 .skyco-heading {
   font-size: var(--type-heading);
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: 800;
+  line-height: 1.25;
   letter-spacing: -0.03em;
 }
 .skyco-card-title {
