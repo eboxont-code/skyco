@@ -397,11 +397,11 @@
 
 /* Shared responsive layout primitives for the homepage and product surfaces. */
 .skyco-container {
-  width: min(calc(100% - 2 * var(--page-gutter)), var(--content-max));
+  width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--content-max));
   margin-inline: auto;
 }
 .skyco-reading {
-  width: min(calc(100% - 2 * var(--page-gutter)), var(--reading-max));
+  width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--reading-max));
   margin-inline: auto;
 }
 .skyco-section {
