@@ -32,9 +32,7 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
             <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-sky-deep">
               As Above, So Below
             </p>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              {BRAND_SHORT_DESCRIPTION}
-            </p>
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{BRAND_SHORT_DESCRIPTION}</p>
           </div>
 
           <nav aria-label="SkyCo products">
