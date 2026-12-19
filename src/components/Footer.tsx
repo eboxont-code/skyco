@@ -11,7 +11,7 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
   return (
     <footer className="border-t border-sky-bright/20 bg-footer-surface px-6 py-14">
       <div className="mx-auto max-w-6xl break-words [overflow-wrap:anywhere]">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2 text-foreground">
               <img
@@ -49,49 +49,6 @@ export function Footer({ directory = fallbackDirectory }: { directory?: Resolved
                   </Link>
                 </li>
               ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Currency shortcuts">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-deep">
-              Currency shortcuts
-            </p>
-            <ul className="mt-3 space-y-2">
-              {(
-                [
-                  ["aud-to-npr", "AUD to NPR"],
-                  ["usd-to-npr", "USD to NPR"],
-                  ["npr-to-inr", "NPR to INR"],
-                  ["aud-to-inr", "AUD to INR"],
-                  ["usd-to-aud", "USD to AUD"],
-                ] as const
-              ).map(([slug, label]) => (
-                <li key={slug}>
-                  <Link
-                    to="/currensee/$pair"
-                    params={{ pair: slug }}
-                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/currensee/rates"
-                  className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  All NPR rates today
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/guides/sending-money-to-nepal-from-australia"
-                  className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Sending money to Nepal
-                </Link>
-              </li>
             </ul>
           </nav>
 

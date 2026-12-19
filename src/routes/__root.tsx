@@ -16,6 +16,7 @@ import { reportClientError } from "../lib/error-reporting";
 import { liveProjects } from "../lib/projects";
 import { organizationScript } from "../lib/seo";
 import { themeBootScript } from "../lib/theme";
+import { MobileTabBar } from "@/components/MobileTabBar";
 
 function NotFoundComponent() {
   return (
@@ -28,7 +29,7 @@ function NotFoundComponent() {
         <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-sky-deep">Error 404</p>
         <h1 className="mt-2 text-3xl font-extrabold text-foreground">Page not found</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          That address does not match a page on SkyCo. Choose a live tool or return to the hub:
+          That address does not match a page on SkyCo. Choose a tool or return to the hub:
         </p>
         <nav aria-label="Helpful links" className="mt-6">
           <ul className="grid gap-2 text-sm font-semibold">
@@ -134,19 +135,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "This SkyCo page does not exist. Use the links to get back to the hub or one of the five tools.",
+          "This SkyCo page does not exist. Use the links to get back to the hub or one of the three tools.",
       },
       { property: "og:title", content: "Page not found | SkyCo" },
       {
         property: "og:description",
         content:
-          "This SkyCo page does not exist. Use the links to get back to the hub or one of the five tools.",
+          "This SkyCo page does not exist. Use the links to get back to the hub or one of the three tools.",
       },
       { name: "twitter:title", content: "Page not found | SkyCo" },
       {
         name: "twitter:description",
         content:
-          "This SkyCo page does not exist. Use the links to get back to the hub or one of the five tools.",
+          "This SkyCo page does not exist. Use the links to get back to the hub or one of the three tools.",
       },
       { property: "og:image", content: "https://skyco.online/og/not-found.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -247,7 +248,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <HeadContent />
       </head>
-      <body>
+      <body className="app-body">
         <a
           href="#main-content"
           className="fixed left-3 top-3 z-[100] flex min-h-11 -translate-y-20 items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
@@ -266,8 +267,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {/* Keep the outlet first so every file route can render inside the shared app shell. */}
       <Outlet />
+      <MobileTabBar />
     </QueryClientProvider>
   );
 }

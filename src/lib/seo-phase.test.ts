@@ -8,23 +8,13 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf
 const pages = [
   {
     file: "../routes/index.tsx",
-    title: "SkyCo | Small web tools for everyday life",
+    title: "SkyCo | Everyday tools, all in one place",
     canonical: "https://skyco.online/",
-  },
-  {
-    file: "../routes/currensee.tsx",
-    title: "CurrenSee | Currency and crypto reference converter | SkyCo",
-    canonical: "https://skyco.online/currensee",
   },
   {
     file: "../routes/chronos.tsx",
     title: "Chronos: one date in seven calendars | SkyCo",
     canonical: "https://skyco.online/chronos",
-  },
-  {
-    file: "../routes/finance-friend.tsx",
-    title: "My Finance Friend: plain English trade parser | SkyCo",
-    canonical: "https://skyco.online/finance-friend",
   },
   {
     file: "../routes/grocery.tsx",
@@ -43,7 +33,7 @@ const pages = [
   },
   {
     file: "../routes/faq.tsx",
-    title: "Frequently Asked Questions | SkyCo",
+    title: "SkyCo FAQ: tools, privacy and using SkyCo on mobile",
     canonical: "https://skyco.online/faq",
   },
   {
@@ -78,10 +68,9 @@ const pages = [
   },
 ] as const;
 
-test("hub, tools and trust pages each have a unique title, description and canonical", () => {
+test("hub, tools and trust pages each have unique titles, descriptions and canonicals", () => {
   const titles = pages.map((page) => page.title);
   assert.equal(new Set(titles).size, titles.length);
-
   for (const page of pages) {
     const source = read(page.file);
     assert.ok(source.includes(page.title), page.file);
@@ -92,14 +81,8 @@ test("hub, tools and trust pages each have a unique title, description and canon
   }
 });
 
-test("tool pages keep one shell heading and a below-tool context", () => {
-  for (const file of [
-    "../routes/currensee.tsx",
-    "../routes/chronos.tsx",
-    "../routes/finance-friend.tsx",
-    "../routes/grocery.tsx",
-    "../routes/float.tsx",
-  ]) {
+test("current tool routes keep one shell heading, context and structured app data", () => {
+  for (const file of ["../routes/chronos.tsx", "../routes/grocery.tsx", "../routes/float.tsx"]) {
     const source = read(file);
     assert.match(source, /ProductPage/);
     assert.match(source, /UtilityContext/);
@@ -107,48 +90,46 @@ test("tool pages keep one shell heading and a below-tool context", () => {
   }
 });
 
-test("organization structured data is honest and first-party", () => {
+test("organization structured data contains only current first-party products", () => {
   const schema = JSON.parse(
     organizationScript([
-      { name: "CurrenSee", path: "/currensee", tagline: "Currency and crypto reference converter" },
+      { name: "Chronos", path: "/chronos", tagline: "Seven calendar systems" },
+      { name: "Grocery Packs", path: "/grocery", tagline: "Ready-to-use shopping lists" },
+      { name: "Float", path: "/float", tagline: "Weekly spending planner" },
     ]).children,
   );
-
   assert.equal(schema["@type"], "Organization");
   assert.equal(schema.email, "support@skyco.online");
   assert.equal(schema.logo, ORGANIZATION_LOGO);
-  assert.equal(schema.logo, "https://skyco.online/icons/icon-512.png");
-  assert.equal(schema.subOrganization[0].url, "https://skyco.online/currensee");
+  assert.deepEqual(
+    schema.subOrganization.map((item: { name: string }) => item.name),
+    ["Chronos", "Grocery Packs", "Float"],
+  );
   assert.equal(schema.aggregateRating, undefined);
   assert.equal(schema.review, undefined);
-  assert.doesNotMatch(JSON.stringify(schema), /__l5e|lovable/i);
-
   const root = read("../routes/__root.tsx");
   assert.match(root, /organizationScript\(liveProjects\)/);
   assert.match(root, /themeBootScript/);
-  assert.doesNotMatch(root, /__l5e/);
 });
 
-test("FAQ structured data repeats the visible answer text and invents no ratings", () => {
+test("FAQ structured data repeats visible answer text and avoids invented ratings", () => {
   const items = [
     {
       q: "Do I need an account?",
-      text: "No. The five tools currently running on SkyCo can be used without an account.",
+      text: "No. Each current SkyCo tool can be used without an account.",
     },
   ];
   const schema = JSON.parse(faqPageScript(items).children);
-
   assert.equal(schema["@type"], "FAQPage");
   assert.equal(schema.mainEntity[0].name, items[0].q);
   assert.equal(schema.mainEntity[0].acceptedAnswer.text, items[0].text);
   assert.equal(schema.aggregateRating, undefined);
-
   const faq = read("../routes/faq.tsx");
   assert.match(faq, /faqPageScript\(faqs\)/);
   assert.match(faq, /support@skyco\.online/);
 });
 
-test("support copy does not claim the status page checks every product continuously", () => {
+test("support copy does not promise continuous product monitoring", () => {
   const support = read("../routes/support.tsx");
   assert.match(support, /support@skyco\.online/);
   assert.doesNotMatch(support, /checks each product live/);

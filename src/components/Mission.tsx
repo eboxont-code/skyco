@@ -1,19 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { splitDirectory, type ResolvedProject } from "@/lib/projects";
-import { countWord } from "@/lib/project-copy";
 
 const pillars = [
   {
-    title: "One job per product",
+    title: "One job per tool",
     description: "Each tool answers one question. It does not grow into a suite.",
   },
   {
     title: "Free, with no account",
-    description: "The published tools open in the browser. Nothing asks for a card or a sign-up.",
+    description: "The published tools open in your browser. Nothing asks for a card or a sign-up.",
   },
   {
     title: "Honest about data",
-    description: "Optional notes stay in this browser. A missing rate is labelled, not invented.",
+    description: "Optional entries stay in this browser. The limitations are explained plainly.",
   },
 ];
 
@@ -31,9 +30,9 @@ export function Mission({ directory }: { directory: ResolvedProject[] }) {
             Small tools, stated plainly
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            SkyCo is a founder-led studio. {countWord(liveCount)} tools are published: a currency
-            reference, seven calendars, a trade sentence parser, ready shopping lists, and a weekly
-            spendable amount. I add another only when one job is worth a whole product.
+            SkyCo is a founder-led studio. {liveCount} focused tools are published: Chronos for
+            calendar dates, Grocery Packs for shopping lists, and Float for planning what remains
+            after pay and bills. Each one is built to solve a single everyday job.
           </p>
           <div className="mt-6 flex flex-col gap-1 text-sm font-semibold sm:flex-row sm:flex-wrap sm:gap-x-4">
             <Link

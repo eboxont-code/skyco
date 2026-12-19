@@ -1,22 +1,48 @@
-import { QuestionAnswers } from "@/components/QuestionAnswers";
-import { shareMeta } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Mission } from "@/components/Mission";
-import { ToolsGrid } from "@/components/ToolsGrid";
-import { TrustBand } from "@/components/TrustBand";
 import { HelpSection } from "@/components/HelpSection";
 import { Footer } from "@/components/Footer";
-
+import { Hero } from "@/components/Hero";
+import { Mission } from "@/components/Mission";
+import { Navbar } from "@/components/Navbar";
+import { QuestionAnswers } from "@/components/QuestionAnswers";
+import { ToolsGrid } from "@/components/ToolsGrid";
+import { TrustBand } from "@/components/TrustBand";
 import { fallbackDirectory, splitDirectory, type ResolvedProject } from "@/lib/projects";
 import { getProjectDirectory } from "@/lib/projects.functions";
-import { availabilityAnswer, dataStorageAnswer, fiveToolIntro } from "@/lib/shell-copy";
+import { availabilityAnswer, dataStorageAnswer, threeToolIntro } from "@/lib/shell-copy";
+import { faqPageScript, shareMeta } from "@/lib/seo";
 
 const DESCRIPTION =
-  "Five free browser tools from SkyCo: CurrenSee, Chronos, My Finance Friend, Grocery Packs and Float. No account.";
+  "Free online tools for calendars, shopping lists and spending plans. SkyCo brings three focused everyday tools into one mobile-friendly home, with no account.";
 const SOCIAL_DESCRIPTION =
-  "Published SkyCo tools, each doing one job. Free to open, with no account and no ads.";
+  "Three focused tools for dates, shopping and spending. Free to use, designed for your phone, and no account required.";
+
+const HOME_FAQS = [
+  {
+    q: "What is SkyCo?",
+    text: threeToolIntro,
+  },
+  {
+    q: "Are the tools free?",
+    text: "Yes. The three available SkyCo tools are free to open and use, with no trial and no card details.",
+  },
+  {
+    q: "Do I need an account?",
+    text: "No. Chronos, Grocery Packs and Float can all be opened without a SkyCo account.",
+  },
+  {
+    q: "Where does my data stay?",
+    text: dataStorageAnswer,
+  },
+  {
+    q: "Is SkyCo designed for phones?",
+    text: "Yes. SkyCo is designed mobile-first, with a compact app-style navigation on phones and an expanded layout for tablets and desktop browsers.",
+  },
+  {
+    q: "How do I know a tool is available?",
+    text: availabilityAnswer,
+  },
+];
 
 export const Route = createFileRoute("/")({
   loader: async (): Promise<ResolvedProject[]> => {
@@ -29,20 +55,16 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const directory = loaderData ?? fallbackDirectory;
     const liveProjects = splitDirectory(directory).live;
-
     return {
       meta: [
-        { title: "SkyCo | Small web tools for everyday life" },
+        { title: "SkyCo | Everyday tools, all in one place" },
         { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: "SkyCo | Small web tools for everyday life" },
+        { property: "og:title", content: "SkyCo | Everyday tools, all in one place" },
         { property: "og:description", content: SOCIAL_DESCRIPTION },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://skyco.online/" },
-        ...shareMeta(
-          "home",
-          "SkyCo share card listing CurrenSee, Chronos, My Finance Friend, SkyCo Grocery Packs and Float",
-        ),
-        { name: "twitter:title", content: "SkyCo | Small web tools for everyday life" },
+        ...shareMeta("home", "SkyCo mobile-first home for everyday tools"),
+        { name: "twitter:title", content: "SkyCo | Everyday tools, all in one place" },
         { name: "twitter:description", content: SOCIAL_DESCRIPTION },
       ],
       links: [{ rel: "canonical", href: "https://skyco.online/" }],
@@ -52,16 +74,18 @@ export const Route = createFileRoute("/")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "SkyCo projects",
-            itemListElement: liveProjects.map((p, i) => ({
+            name: "SkyCo tools",
+            description: DESCRIPTION,
+            itemListElement: liveProjects.map((project, index) => ({
               "@type": "ListItem",
-              position: i + 1,
-              name: p.name,
-              description: p.tagline,
-              url: `https://skyco.online${p.path ?? ""}`,
+              position: index + 1,
+              name: project.name,
+              description: project.tagline,
+              url: `https://skyco.online${project.path ?? ""}`,
             })),
           }),
         },
+        faqPageScript(HOME_FAQS),
       ],
     };
   },
@@ -70,79 +94,42 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const directory = Route.useLoaderData();
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar directory={directory} />
-      <main id="main-content" tabIndex={-1} className="home-sections focus:outline-none">
-        <Hero directory={directory} />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="home-sections app-home-main pt-16 focus:outline-none"
+      >
+        <Hero />
         <ToolsGrid directory={directory} />
-        <section aria-labelledby="popular-conversions-heading" className="px-6 py-12 md:py-16">
-          <div className="mx-auto max-w-3xl">
-            <h2 id="popular-conversions-heading" className="text-2xl font-bold text-foreground">
-              Popular currency pairs
-            </h2>
-            <ul className="mt-4 flex flex-wrap gap-3">
-              {(
-                [
-                  ["aud-to-npr", "AUD to NPR"],
-                  ["usd-to-npr", "USD to NPR"],
-                  ["npr-to-inr", "NPR to INR"],
-                  ["aud-to-inr", "AUD to INR"],
-                  ["usd-to-aud", "USD to AUD"],
-                ] as const
-              ).map(([slug, label]) => (
-                <li key={slug}>
-                  <Link
-                    to="/currensee/$pair"
-                    params={{ pair: slug }}
-                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-sky-deep hover:bg-section-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/currensee/rates"
-                  className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-sky-deep hover:bg-section-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  All NPR rates today
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </section>
         <Mission directory={directory} />
         <TrustBand />
-        <section aria-labelledby="common-questions-heading" className="px-6 py-12 md:py-16">
-          <div className="mx-auto max-w-3xl">
-            <h2 id="common-questions-heading" className="text-2xl font-bold text-foreground">
+        <section aria-labelledby="common-questions-heading" className="px-4 py-8 sm:px-6 sm:py-12">
+          <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
+              Good to know
+            </p>
+            <h2
+              id="common-questions-heading"
+              className="mt-2 text-2xl font-extrabold text-foreground"
+            >
               Common questions
             </h2>
             <QuestionAnswers
-              items={[
-                ["What is SkyCo?", fiveToolIntro],
-                [
-                  "Do the products cost anything?",
-                  "No. The five published tools are free to open, with no trial and no card details.",
-                ],
-                [
-                  "Do I need an account?",
-                  "No. The five published tools can be used without an account.",
-                ],
-                ["Where does my data stay?", dataStorageAnswer],
-                ["How do I know a product is available?", availabilityAnswer],
-              ].map(([question, answer], index) => ({
+              items={HOME_FAQS.map((item, index) => ({
                 id: `home-question-${index}`,
-                question,
-                answer,
+                question: item.q,
+                answer: item.text,
               }))}
             />
             <Link
               to="/faq"
               className="mt-5 inline-flex min-h-11 items-center font-semibold text-sky-deep underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Read all questions
+              Browse all answers
             </Link>
           </div>
         </section>

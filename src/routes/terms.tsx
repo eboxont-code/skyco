@@ -2,7 +2,7 @@ import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
 
-const UPDATED = "29 August 2026";
+const UPDATED = "19 December 2026";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -162,8 +162,9 @@ function TermsPage() {
         </h2>
         <ul>
           <li>
-            Exchange rates, crypto prices and share prices come from third-party providers, can be
-            delayed, and are indicative rather than dealable prices.
+            Chronos calendar readings follow published calculation rules and can differ from local
+            observance, particularly for lunar calendars. Float calculations depend on the figures
+            you enter and are planning aids rather than verified bank balances.
           </li>
           <li>
             Calendar conversions follow published calculation rules. Observance in practice varies
@@ -180,10 +181,10 @@ function TermsPage() {
           Financial disclaimer
         </h2>
         <p>
-          My Finance Friend and CurrenSee are tracking and reference tools. SkyCo is not a broker,
-          exchange, adviser or money transmitter, does not execute trades or transfers, does not
-          connect to your bank or brokerage, and does not hold funds. Any decision you make with
-          these numbers is your own.
+          Float is a planning aid, not financial advice or a recommendation about a financial
+          product. SkyCo is not a bank, broker, exchange, adviser or money transmitter. It does not
+          connect to your bank or brokerage, execute trades or transfers, or hold funds. Any
+          decision you make using your own figures is your responsibility.
         </p>
 
         <h2 id="acceptable-use" className="scroll-mt-24">

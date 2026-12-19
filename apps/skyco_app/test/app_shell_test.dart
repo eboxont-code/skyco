@@ -3,14 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skyco_app/app/skyco_app.dart';
 
 void main() {
-  testWidgets('shell reaches Tools and Settings', (tester) async {
+  testWidgets('shell reaches the three current tools and Settings', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SkyCoApp());
 
     expect(find.text('SkyCo'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.grid_view_outlined));
     await tester.pumpAndSettle();
-    expect(find.text('CurrenSee'), findsOneWidget);
+    expect(find.text('Chronos'), findsOneWidget);
+    expect(find.text('Grocery Packs'), findsOneWidget);
+    expect(find.text('Float'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();

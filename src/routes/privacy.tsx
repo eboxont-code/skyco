@@ -2,7 +2,7 @@ import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
 
-const UPDATED = "13 December 2026";
+const UPDATED = "19 December 2026";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -10,13 +10,12 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy policy for SkyCo web tools" },
       {
         name: "description",
-        content:
-          "What SkyCo stores, what it does not, and how each product handles your data. Written in plain English.",
+        content: "What SkyCo stores, what it does not, and how its three tools handle your data.",
       },
       { property: "og:title", content: "Privacy policy for SkyCo web tools" },
       {
         property: "og:description",
-        content: "What SkyCo stores, what it does not, and how each product handles your data.",
+        content: "What SkyCo stores, what it does not, and how its three tools handle your data.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skyco.online/privacy" },
@@ -24,7 +23,7 @@ export const Route = createFileRoute("/privacy")({
       { name: "twitter:title", content: "Privacy policy for SkyCo web tools" },
       {
         name: "twitter:description",
-        content: "What SkyCo stores, what it does not, and how each product handles your data.",
+        content: "What SkyCo stores, what it does not, and how its three tools handle your data.",
       },
     ],
     links: [{ rel: "canonical", href: "https://skyco.online/privacy" }],
@@ -142,8 +141,8 @@ function PrivacyPage() {
           Who this covers
         </h2>
         <p>
-          This policy applies to skyco.online and all five shipped SkyCo products: CurrenSee,
-          Chronos, My Finance Friend, SkyCo Grocery Packs and Float.
+          This policy applies to skyco.online and its three shipped tools: Chronos, SkyCo Grocery
+          Packs and Float.
         </p>
 
         <h2 id="what-i-collect" className="scroll-mt-24">
@@ -165,29 +164,6 @@ function PrivacyPage() {
           are not established in this repository review.
         </p>
 
-        <h3>In CurrenSee</h3>
-        <p>
-          CurrenSee uses this browser's local storage for the last currency pair and amount, recent
-          pairs, favourites, the default pair, saved conversion snapshots (up to 20), rate alerts
-          (up to 10), the alert check interval (5, 15, 30 or 60 minutes) and alert history (up to
-          30). Browser storage is optional: blocked storage does not stop conversions. These
-          preferences and records stay in this browser's local storage and are not application-level
-          encrypted. Rate alerts are checked only while the CurrenSee page is open and visible. Each
-          check sends the selected currency codes to SkyCo's rate function; the amount and alert
-          threshold stay in the browser. Optional browser notifications appear only if you grant
-          permission. There are no background checks after the page is closed or while it is hidden.
-          When you choose Copy link, the selected pair and entered amount are also placed in the
-          URL.
-        </p>
-        <p>
-          The public <code>GET /api/v1/rates</code> endpoint accepts two currency codes and an
-          optional history choice in its query string. It also accepts an optional positive amount
-          when a caller wants the server to calculate <code>convertedAmount</code>. The CurrenSee
-          page itself does not send your conversion amount to this endpoint. These query values can
-          appear in the requested URL and hosting logs. The endpoint uses the same server-side
-          providers and caches and does not require an account.
-        </p>
-
         <h3>In Chronos</h3>
         <p>
           The selected date is reflected in the page URL as `?date=YYYY-MM-DD` as you change it, and
@@ -196,18 +172,6 @@ function PrivacyPage() {
           calculation service receives those dates. No account is required. If you request a
           calendar download, an all-day event file is created in your browser; importing it into a
           calendar app is your choice.
-        </p>
-
-        <h3>In My Finance Friend</h3>
-        <p>
-          The deterministic parser runs locally. The typed trade sentence and up to five recent
-          parsed entries stay in page memory while the page is open. They are not sent to a server
-          or saved in persistent browser storage. You can choose to copy a CSV to your clipboard.
-        </p>
-        <p>
-          <strong>SkyCo never connects to your bank or brokerage.</strong> There is no account
-          linking, no read access to your real holdings, and no payment details are collected
-          anywhere on SkyCo.
         </p>
 
         <h3>In SkyCo Grocery Packs</h3>
@@ -259,15 +223,8 @@ function PrivacyPage() {
         <h2 id="third-party-services" className="scroll-mt-24">
           Third-party services
         </h2>
-        <p>Outside services currently used by the shipped experiences:</p>
+        <p>Outside services currently used by the remaining experiences:</p>
         <ul>
-          <li>
-            <strong>Frankfurter</strong> provides fiat reference-rate data for CurrenSee;
-            <strong> CoinGecko</strong> provides BTC, ETH and SOL prices; and
-            <strong> Nepal Rastra Bank</strong> provides supported NPR-related reference rates. Rate
-            lookups are made by SkyCo's server using the requested currency codes. The amount you
-            convert is multiplied in your browser and is not part of that rate request.
-          </li>
           <li>
             <strong>Our hosting and development providers</strong> store the product, optional name
             and email address when you submit the Float waitlist form. The app does not send Float
@@ -286,15 +243,16 @@ function PrivacyPage() {
         </ul>
 
         <h2 id="cookies" className="scroll-mt-24">
-          Cookies
+          Cookies and browser storage
         </h2>
         <p>
-          The product tools do not require a sign-in session. The features described above use
-          browser local storage or session storage in a few places; that storage is separate from
-          cookies. Some tool state also appears in URL query strings: CurrenSee's pair and amount
-          when you copy a link, and Chronos's selected date as you change it. These values are
-          visible in the address bar and can be included in links you copy or share.
+          SkyCo does not use advertising or behavioural tracking cookies. Product preferences and
+          saved entries described above use browser local storage, while the Support draft uses
+          session storage. Those browser storage mechanisms are separate from cookies. Chronos puts
+          the selected date in the page URL. Float share links contain URL-safe Base64 planner data
+          only after you confirm sharing; Base64 is not encryption.
         </p>
+
         <h3>Theme preference</h3>
         <p>
           The header control stores your colour theme in this browser&rsquo;s local storage under
@@ -308,18 +266,13 @@ function PrivacyPage() {
           Retention and deletion
         </h2>
         <p>
-          CurrenSee preferences and saved records, Grocery settings and Float guest records remain
-          in browser local storage until you remove them using the product controls or clear this
-          site's browser data. My Finance Friend's recent entries and Chronos's comparison and
-          date-of-birth inputs stay only in page memory and reset when you leave or refresh. The
-          Support message draft is kept in session storage for the tab's session and is removed when
-          you submit the form to open your email app.
-        </p>
-        <p>
-          Float waitlist submissions are stored by our hosting and development providers. The
-          application code does not specify an automatic expiry or retention period for those rows.
-          Hosting and database backup retention are controlled by the relevant provider settings,
-          which have not been verified in this repository.
+          Grocery settings and Float guest records remain in this browser until you remove them with
+          the product controls or clear this site's browser data. Chronos comparison and
+          date-of-birth inputs stay in page memory and reset when you leave or reload the page. The
+          Support message draft is kept in session storage while you write and is removed when you
+          submit the form to open your email app. The repository does not define an automatic
+          deletion period for Float waitlist submissions; contact support@skyco.online to request
+          deletion.
         </p>
 
         <h2 id="children" className="scroll-mt-24">
