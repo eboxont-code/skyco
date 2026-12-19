@@ -28,7 +28,7 @@ test("privacy and security coverage follows the current three-tool registry", ()
 test("Chronos and Grocery browser behavior matches the privacy disclosures", () => {
   assert.match(chronos, /chronosPageMemoryNote/);
   assert.match(privacy, /selected date is reflected in the page URL/);
-  assert.match(privacy, /comparison and date-of-birth inputs stay in page memory/);
+  assert.match(privacy, /comparison date and date-of-birth inputs remain in page memory/);
   assert.match(groceryPreview, /localStorage/);
   assert.match(privacy, /Checked items are stored per pack in this browser/);
   assert.match(privacy, /selected household size is also stored/);
@@ -36,7 +36,7 @@ test("Chronos and Grocery browser behavior matches the privacy disclosures", () 
 
 test("Float guest data stays local and share payload is disclosed as readable", () => {
   assert.match(floatGuest, /window\.localStorage\.setItem/);
-  assert.match(privacy, /choose guest mode/);
+  assert.match(privacy, /choose Keep my numbers as a guest/);
   assert.match(security, /not application-level encrypted/);
   assert.match(floatShare, /Base64/);
   assert.match(privacy, /Base64 is not encryption/);
