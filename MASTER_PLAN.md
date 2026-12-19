@@ -4,7 +4,7 @@
 
 **Supersedes:** The previous roadmap, previous master plan, brand-expansion plan and the duplicate experience-upgrade roadmap are obsolete and are removed from the active repository. They must not be recreated as competing plans or task lists.
 
-**Planning status:** This document establishes direction and acceptance requirements. It does not claim that a redesign, implementation, test, launch or verification has already been completed. A task is complete only when the work and its evidence have been checked.
+**Planning and delivery status:** This document establishes direction and acceptance requirements; it is not, by itself, evidence of implementation or release. P1 is closed. P2 is complete and merged in PR #40 (main commit `7b6dd102`) with production and acceptance verification recorded. P3–P9 remain planned. A stage is complete only when its work and evidence have been checked.
 
 ---
 
@@ -100,6 +100,8 @@ A visitor can understand what SkyCo is, what makes its products useful and why t
 ## P2 — Create the premium design system
 
 **Objective:** Establish one intentional design language that can be applied consistently across the website and all three products.
+
+**Delivery status (20 December 2026):** Complete. PR #40 is squash-merged as `7b6dd102`; the shared design system and live product-page foundations are released to production. Responsive, keyboard, text-scale, reduced-motion and WCAG 2.2 A/AA evidence is recorded in the merged PR. This closes P2's reusable-system scope only; P3 homepage showroom work and P4 deeper product-specific refinement remain separate stages.
 
 ### Visual direction
 
