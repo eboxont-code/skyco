@@ -3,16 +3,16 @@ import { shareMeta, breadcrumbScript, faqPageScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { useState } from "react";
+import { threeToolIntro } from "@/lib/shell-copy";
 
 const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   {
     q: "What is SkyCo?",
-    text: "SkyCo brings together three free browser tools: Chronos for seven calendar systems, Grocery Packs for practical shopping lists, and Float for planning what is left after pay and bills.",
+    text: threeToolIntro,
     a: (
       <>
-        SkyCo brings together three free browser tools: Chronos for seven calendar systems, Grocery
-        Packs for practical shopping lists, and Float for planning what is left after pay and bills.
-        Each tool does one job and runs on skyco.online.
+        {threeToolIntro} Each product has a distinct everyday purpose and belongs to the same
+        independent SkyCo studio.
       </>
     ),
   },
