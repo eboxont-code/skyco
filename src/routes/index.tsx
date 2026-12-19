@@ -13,10 +13,8 @@ import { availabilityAnswer, dataStorageAnswer, threeToolIntro } from "@/lib/she
 import { faqPageScript, shareMeta } from "@/lib/seo";
 import { BRAND_POSITIONING, BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
-const DESCRIPTION =
-  `${BRAND_SHORT_DESCRIPTION} Its current products cover calendar dates, grocery shopping lists and available-spending plans.`;
-const SOCIAL_DESCRIPTION =
-  `${BRAND_POSITIONING} Explore Chronos, Grocery Packs and Float.`;
+const DESCRIPTION = `${BRAND_SHORT_DESCRIPTION} Its current products cover calendar dates, grocery shopping lists and available-spending plans.`;
+const SOCIAL_DESCRIPTION = `${BRAND_POSITIONING} Explore Chronos, Grocery Packs and Float.`;
 
 const HOME_FAQS = [
   {
