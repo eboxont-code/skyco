@@ -7,6 +7,16 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-20",
+    title: "The SkyCo homepage becomes a premium product showroom",
+    tag: "Improvement",
+    items: [
+      "The homepage now presents SkyCo's studio story, current products, trust information and visitor FAQs in one deliberate sequence.",
+      "Chronos, Grocery Packs and Float are shown through their real working interfaces, alongside clear product cards.",
+      "The responsive showroom was checked across phone, tablet and desktop widths, including keyboard navigation, reduced motion and WCAG A/AA accessibility scans.",
+    ],
+  },
+  {
     date: "2026-12-19",
     title: "SkyCo becomes a mobile-first app hub",
     tag: "Improvement",
