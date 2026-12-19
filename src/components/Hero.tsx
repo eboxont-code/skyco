@@ -1,48 +1,32 @@
-import { ArrowRight } from "lucide-react";
-import { HeroShowcase } from "@/components/HeroShowcase";
-import { entryHref, splitDirectory, type ResolvedProject } from "@/lib/projects";
-import { countWord } from "@/lib/project-copy";
+import { ArrowDown, Sparkles } from "lucide-react";
 
-export function Hero({ directory }: { directory: ResolvedProject[] }) {
-  const live = splitDirectory(directory).live;
-  const featured = live.find((project) => project.slug === "currensee");
-
+export function Hero() {
   return (
     <section
       aria-labelledby="home-heading"
-      className="relative overflow-hidden bg-hero-gradient px-6 pt-24 pb-12 md:pt-32 md:pb-20"
+      className="app-home-hero relative overflow-hidden px-4 pb-7 pt-7 sm:px-6 sm:pb-10 sm:pt-10"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="min-w-0 break-words text-center lg:text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
-            As Above, So Below
-          </p>
-          <h1 id="home-heading" className="mt-3 font-extrabold text-foreground">
-            Clear answers for an ordinary day.
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
-            {countWord(live.length)} free tools. One job each. Open one, get the result, and leave.
-            No account and no ads.
-          </p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            {featured && (
-              <a
-                href={entryHref(featured)}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sky-deep px-7 text-base font-semibold text-primary-foreground shadow-glow-cyan transition-colors hover:bg-sky-azure focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                Open CurrenSee
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-            <a
-              href="#tools"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-card px-7 text-base font-semibold text-foreground shadow-[var(--shadow-elevate)] transition-colors hover:bg-section-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              See the tools
-            </a>
+      <div className="app-home-hero__glow" aria-hidden="true" />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground shadow-sm">
+            <Sparkles className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
+            Everyday tools, together
           </div>
+          <h1 id="home-heading" className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            What do you need to get done?
+          </h1>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Three simple tools for dates, shopping and staying on top of your spending.
+          </p>
         </div>
-        <HeroShowcase tools={live} />
+        <a
+          href="#tools"
+          className="inline-flex min-h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-sky-deep px-5 text-sm font-bold text-primary-foreground shadow-md transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Explore your tools
+          <ArrowDown className="h-4 w-4" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

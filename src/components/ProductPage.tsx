@@ -2,7 +2,6 @@ import {
   ArrowDown,
   Check,
   ArrowLeft,
-  ArrowLeftRight,
   Banknote,
   CalendarDays,
   Wallet,
@@ -14,12 +13,10 @@ import { Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { MobileActionBar } from "@/components/MobileActionBar";
 import { StatusBadge } from "@/components/StatusBadge";
 import { splitDirectory, type ResolvedProject, type ProjectIcon } from "@/lib/projects";
 
 const toolIcons = {
-  converter: ArrowLeftRight,
   calendar: CalendarDays,
   wallet: Wallet,
   grocery: ShoppingBasket,
@@ -222,7 +219,6 @@ export function ProductPage({
         </section>
       </main>
       <Footer directory={directory} />
-      <MobileActionBar project={project} />
     </div>
   );
 }
