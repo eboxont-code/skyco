@@ -1,4 +1,11 @@
-import { ArrowDown, ArrowUpRight, CalendarDays, ShoppingBasket, Sparkles, Wallet } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  CalendarDays,
+  ShoppingBasket,
+  Sparkles,
+  Wallet,
+} from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { BRAND_PHILOSOPHY, BRAND_POSITIONING } from "@/lib/brand";
 
@@ -72,7 +79,10 @@ export function Hero() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground" aria-label="Product access">
+          <ul
+            className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground"
+            aria-label="Product access"
+          >
             <li>Free to use</li>
             <li>No ads</li>
             <li>No account required</li>
