@@ -267,11 +267,12 @@ function PrivacyPage() {
         </h2>
         <p>
           Grocery settings and Float guest records remain in this browser until you remove them with
-          the product controls or clear this site's browser data. Chronos comparison and date-of-birth
-          inputs stay in page memory and reset when you leave or reload the page. The Support message
-          draft is kept in session storage while you write and is removed when you submit the form to
-          open your email app. The repository does not define an automatic deletion period for Float
-          waitlist submissions; contact support@skyco.online to request deletion.
+          the product controls or clear this site's browser data. Chronos comparison and
+          date-of-birth inputs stay in page memory and reset when you leave or reload the page. The
+          Support message draft is kept in session storage while you write and is removed when you
+          submit the form to open your email app. The repository does not define an automatic
+          deletion period for Float waitlist submissions; contact support@skyco.online to request
+          deletion.
         </p>
 
         <h2 id="children" className="scroll-mt-24">
