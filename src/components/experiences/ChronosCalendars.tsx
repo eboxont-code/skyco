@@ -63,7 +63,7 @@ const SYSTEMS: {
   { label: "Indian Saka", calendar: "indian", locale: "en-GB" },
 ];
 
-export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
+export function ChronosCalendars({ initialDate, syncUrl = true }: { initialDate?: string; syncUrl?: boolean }) {
   const navigate = useNavigate({ from: "/chronos" });
   useWebMCPTools([
     {
@@ -130,10 +130,10 @@ export function ChronosCalendars({ initialDate }: { initialDate?: string }) {
   }, [value, dateIsValid]);
   const readingDate = dateIsValid ? value : lastValid;
   useEffect(() => {
-    if (!dateIsValid || new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) !== value) return;
+    if (!syncUrl || !dateIsValid || new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) !== value) return;
     if (new URLSearchParams(window.location.search).get("date") === value) return;
     void navigate({ search: { date: value }, replace: true, resetScroll: false });
-  }, [value, dateIsValid, navigate]);
+  }, [value, dateIsValid, navigate, syncUrl]);
 
   const rows = useMemo(() => {
     const date = new Date(`${readingDate}T12:00:00Z`);

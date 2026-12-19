@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { HelpSection } from "@/components/HelpSection";
+import { AboutStudio } from "@/components/AboutStudio";
+import { HomeShowroom } from "@/components/HomeShowroom";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Mission } from "@/components/Mission";
@@ -104,26 +105,28 @@ function Index() {
       >
         <Hero />
         <ToolsGrid directory={directory} />
+        <HomeShowroom />
         <Mission directory={directory} />
         <TrustBand />
-        <section aria-labelledby="common-questions-heading" className="px-4 py-8 sm:px-6 sm:py-12">
-          <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
-              Good to know
-            </p>
-            <h2
-              id="common-questions-heading"
-              className="mt-2 text-2xl font-extrabold text-foreground"
-            >
-              Common questions
+        <AboutStudio />
+        <section id="faqs" aria-labelledby="common-questions-heading" className="px-4 py-14 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">Good to know</p>
+            <h2 id="common-questions-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              Common questions, clear answers.
             </h2>
-            <QuestionAnswers
-              items={HOME_FAQS.map((item, index) => ({
-                id: `home-question-${index}`,
-                question: item.q,
-                answer: item.text,
-              }))}
-            />
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Practical details about using the tools, your data and what is currently available.
+            </p>
+            <div className="mt-6 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+              <QuestionAnswers
+                items={HOME_FAQS.map((item, index) => ({
+                  id: "home-question-" + index,
+                  question: item.q,
+                  answer: item.text,
+                }))}
+              />
+            </div>
             <Link
               to="/faq"
               className="mt-5 inline-flex min-h-11 items-center font-semibold text-sky-deep underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
@@ -132,7 +135,6 @@ function Index() {
             </Link>
           </div>
         </section>
-        <HelpSection />
       </main>
       <Footer directory={directory} />
     </div>
