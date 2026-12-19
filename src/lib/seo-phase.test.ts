@@ -135,3 +135,23 @@ test("support copy does not promise continuous product monitoring", () => {
   assert.doesNotMatch(support, /checks each product live/);
   assert.match(support, /does not watch\s+every product continuously/);
 });
+
+test("public trust structured descriptions use the canonical brand language", () => {
+  const brand = read("./brand.ts");
+  assert.match(brand, /independent software studio building focused digital tools/);
+
+  for (const file of ["../routes/support.tsx", "../routes/privacy.tsx", "../routes/terms.tsx"]) {
+    const source = read(file);
+    assert.match(source, /pageScript\\([\\s\\S]*?BRAND_SHORT_DESCRIPTION/);
+    assert.doesNotMatch(source, /founder-led studio of small web tools/i, file);
+  }
+});
+
+test("support product FAQs include only the three currently published tools", () => {
+  const source = read("../components/ProductFaqs.tsx");
+  for (const name of ["Chronos", "Grocery Packs", "Float"]) {
+    assert.match(source, new RegExp(`name: "${name}"`));
+  }
+  assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\\/currensee|\\/finance-friend/);
+  assert.equal((source.match(/    name: "/g) ?? []).length, 3);
+});
