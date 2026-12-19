@@ -112,7 +112,7 @@ export function ProductPage({
                   }
                   className="tool-cta inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
                 >
-                  Use {project.name} here
+                  Use {project.name}
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
