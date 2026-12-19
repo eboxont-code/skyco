@@ -33,8 +33,8 @@ export function PageShell({
     <div className="flex min-h-screen flex-col bg-background">
       <Navbar directory={directory} solid />
       <main id="main-content" tabIndex={-1} className="info-print flex-1 pt-20 focus:outline-none">
-        <div className="border-b border-border bg-section-tint px-5 py-12 sm:px-6 sm:py-14">
-          <div className={wide ? "mx-auto max-w-5xl" : "mx-auto max-w-3xl"}>
+        <div className="border-b border-border bg-section-tint py-12 sm:py-14">
+          <div className={wide ? "skyco-container" : "skyco-reading"}>
             <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li>
@@ -77,10 +77,8 @@ export function PageShell({
               </ol>
             </nav>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-deep">{eyebrow}</p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              {title}
-            </h1>
-            {intro && <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{intro}</p>}
+            <h1 className="skyco-display mt-3 text-foreground">{title}</h1>
+            {intro && <p className="skyco-lead mt-4 text-muted-foreground">{intro}</p>}
             {updated && (
               <p className="mt-4 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Last updated <time dateTime={toIsoDate(updated)}>{updated}</time>
@@ -89,8 +87,8 @@ export function PageShell({
           </div>
         </div>
 
-        <div className="px-6 py-12 md:py-16">
-          <div className={wide ? "mx-auto max-w-5xl" : "mx-auto max-w-3xl"}>{children}</div>
+        <div className="skyco-section">
+          <div className={wide ? "skyco-container" : "skyco-reading"}>{children}</div>
         </div>
       </main>
       <Footer directory={directory} />
@@ -102,8 +100,8 @@ export function PageShell({
 export function Prose({ children }: { children: ReactNode }) {
   return (
     <div
-      className="space-y-8 text-base leading-relaxed text-muted-foreground
-        [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-foreground
+      className="skyco-body space-y-8 text-muted-foreground
+        [&_h2]:mt-10 [&_h2]:text-[length:var(--type-heading)] [&_h2]:font-extrabold [&_h2]:leading-[1.25] [&_h2]:tracking-tight [&_h2]:text-foreground
         [&_h3]:mt-6 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-foreground
         [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5
         [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center [&_a]:font-medium [&_a]:text-sky-deep [&_a]:underline [&_a]:underline-offset-4
@@ -116,7 +114,7 @@ export function Prose({ children }: { children: ReactNode }) {
 
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <aside className="rounded-2xl border border-sky-bright/25 bg-sky-ice/50 p-5">
+    <aside className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-elevate)]">
       <p className="text-sm font-bold text-foreground">{title}</p>
       <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</div>
     </aside>
