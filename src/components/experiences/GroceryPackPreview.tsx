@@ -228,7 +228,7 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
   const allChecked = checked.length === count;
 
   return (
-    <div className="grocery-print tool-panel min-w-0 max-w-full p-5 sm:p-6">
+    <div className="grocery-print min-w-0 max-w-full">
       <header className="hidden print:block">
         <h2 className="text-xl font-bold">{pack.name}</h2>
         <p>
