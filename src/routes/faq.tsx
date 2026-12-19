@@ -5,16 +5,13 @@ import { PageShell } from "@/components/PageShell";
 import { useState } from "react";
 import { threeToolIntro } from "@/lib/shell-copy";
 
+const skycoAnswer = `${threeToolIntro} Each product has a distinct everyday purpose and belongs to the same independent SkyCo studio.`;
+
 const faqs: { q: string; text: string; a: React.ReactNode }[] = [
   {
     q: "What is SkyCo?",
-    text: threeToolIntro,
-    a: (
-      <>
-        {threeToolIntro} Each product has a distinct everyday purpose and belongs to the same
-        independent SkyCo studio.
-      </>
-    ),
+    text: skycoAnswer,
+    a: <>{skycoAnswer}</>,
   },
   {
     q: "Are the tools free?",
