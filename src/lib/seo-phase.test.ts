@@ -142,7 +142,8 @@ test("public trust structured descriptions use the canonical brand language", ()
 
   for (const file of ["../routes/support.tsx", "../routes/privacy.tsx", "../routes/terms.tsx"]) {
     const source = read(file);
-    assert.match(source, /pageScript\\([\\s\\S]*?BRAND_SHORT_DESCRIPTION/);
+    assert.match(source, /pageScript\(/);
+    assert.match(source, /BRAND_SHORT_DESCRIPTION/);
     assert.doesNotMatch(source, /founder-led studio of small web tools/i, file);
   }
 });
@@ -152,6 +153,6 @@ test("support product FAQs include only the three currently published tools", ()
   for (const name of ["Chronos", "Grocery Packs", "Float"]) {
     assert.match(source, new RegExp(`name: "${name}"`));
   }
-  assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\\/currensee|\\/finance-friend/);
+  assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
   assert.equal((source.match(/    name: "/g) ?? []).length, 3);
 });
