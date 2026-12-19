@@ -221,7 +221,7 @@ export function Navbar({
             <Link
               to="/support"
               aria-current={pathname === "/support" ? "page" : undefined}
-              className="inline-flex min-h-11 items-center rounded-full bg-sky-deep px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-sky-azure hover:shadow-glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-11 items-center rounded-full bg-sky-deep px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-sky-azure focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Get in touch
             </Link>
