@@ -8,7 +8,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf
 const pages = [
   {
     file: "../routes/index.tsx",
-    title: "SkyCo | Everyday tools, all in one place",
+    title: "SkyCo | Thoughtful software for everyday life",
     canonical: "https://skyco.online/",
   },
   {
@@ -28,7 +28,7 @@ const pages = [
   },
   {
     file: "../routes/about.tsx",
-    title: "About SkyCo | A studio for small, useful web tools",
+    title: "About SkyCo | Independent software studio",
     canonical: "https://skyco.online/about",
   },
   {
