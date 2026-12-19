@@ -171,5 +171,5 @@ test("support contact form only lists current topics and published tools", () =>
   ]) {
     assert.ok(form.includes(`"${option}"`), `Missing support option: ${option}`);
   }
-  assert.doesNotMatch(form, /CurrenSee|My Finance Friend|Finance Friend|\\/currensee|\\/finance-friend/);
+  assert.doesNotMatch(form, /CurrenSee|My Finance Friend|Finance Friend|currensee|finance-friend/);
 });
