@@ -41,11 +41,7 @@ function AboutPage() {
   const { live, upcoming } = splitDirectory(Route.useLoaderData());
 
   return (
-    <PageShell
-      eyebrow="About"
-      title={BRAND_POSITIONING}
-      intro={BRAND_SHORT_DESCRIPTION}
-    >
+    <PageShell eyebrow="About" title={BRAND_POSITIONING} intro={BRAND_SHORT_DESCRIPTION}>
       <Prose>
         <h2>{BRAND_PHILOSOPHY}</h2>
         <p>{BRAND_PHILOSOPHY_MEANING}</p>
