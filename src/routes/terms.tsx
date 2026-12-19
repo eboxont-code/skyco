@@ -1,6 +1,7 @@
 import { shareMeta, breadcrumbScript, pageScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Prose, Callout } from "@/components/PageShell";
+import { BRAND_SHORT_DESCRIPTION } from "@/lib/brand";
 
 const UPDATED = "19 December 2026";
 
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/terms")({
         "WebPage",
         "SkyCo Terms",
         "/terms",
-        "Terms page for SkyCo, a founder-led studio of small web tools.",
+        `${BRAND_SHORT_DESCRIPTION} Read the usage conditions, accuracy limits and financial disclaimers.`,
       ),
     ],
   }),
