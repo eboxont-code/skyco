@@ -156,3 +156,20 @@ test("support product FAQs include only the three currently published tools", ()
   assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
   assert.equal((source.match(/ {4}name: "/g) ?? []).length, 3);
 });
+
+test("support contact form only lists current topics and published tools", () => {
+  const form = read("../components/ContactForm.tsx");
+  for (const option of [
+    "General",
+    "Bug report",
+    "Feature or product idea",
+    "Privacy or security",
+    "The SkyCo site",
+    "Chronos",
+    "Grocery Packs",
+    "Float",
+  ]) {
+    assert.ok(form.includes(`"${option}"`), `Missing support option: ${option}`);
+  }
+  assert.doesNotMatch(form, /CurrenSee|My Finance Friend|Finance Friend|currensee|finance-friend/);
+});
