@@ -154,5 +154,5 @@ test("support product FAQs include only the three currently published tools", ()
     assert.match(source, new RegExp(`name: "${name}"`));
   }
   assert.doesNotMatch(source, /CurrenSee|My Finance Friend|\/currensee|\/finance-friend/);
-  assert.equal((source.match(/    name: "/g) ?? []).length, 3);
+  assert.equal((source.match(/ {4}name: "/g) ?? []).length, 3);
 });
