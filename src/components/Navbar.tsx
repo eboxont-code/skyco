@@ -108,7 +108,7 @@ export function Navbar({
         <Link
           to="/"
           aria-current={pathname === "/" ? "page" : undefined}
-          className="flex min-h-11 min-w-11 items-center gap-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-11 min-w-11 items-center gap-1.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="SkyCo home"
         >
           <img
@@ -118,14 +118,14 @@ export function Navbar({
             width={96}
             height={96}
             decoding="async"
-            className="h-10 w-10 rounded-full"
+            className="h-9 w-9 rounded-full sm:h-10 sm:w-10"
           />
-          <span className="text-lg font-extrabold tracking-tight">
+          <span className="text-base font-extrabold tracking-tight sm:text-lg">
             Sky<span className="text-sky-bright">Co</span>
           </span>
         </Link>
 
-        <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+        <div className="flex max-w-full flex-nowrap items-center justify-end gap-2">
           <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Primary">
             <div
               className="relative"
