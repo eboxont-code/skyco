@@ -212,6 +212,11 @@ The three products are easy to discover, the product previews demonstrate genuin
 
 ## P4 — Refine product pages and unify product presentation
 
+**Verified progress (21 December 2026):** The first shared-page clarity defect is fixed and released. PR #44 renders the route-provided `intro` and `headline` in the shared product hero and adds a regression test. It was squash-merged to `main` as `64efe9e65ab0ad410b8abd3cd8553028a94ad669`. Both post-merge GitHub Actions workflows completed successfully: CI run [50556516481](https://github.com/eboxont-code/skyco/actions/runs/50556516481) and Flutter source checks run [50556516563](https://github.com/eboxont-code/skyco/actions/runs/50556516563). Vercel production deployment [dpl_6qpytTc6QPnaRHu3DSSbjPD9fKs8](https://vercel.com/boxont/skyco/6qpytTc6QPnaRHu3DSSbjPD9fKs8) is READY for this exact commit. This verifies the shared intro/headline code is built and deployed; it does not close P4.
+
+**Next P4 work:** Complete evidence-based first-use and interaction review of Chronos, Grocery Packs and Float on the current production build. Verify that each product's route-specific purpose copy is visible, the genuine tool is usable, the primary action reaches the tool, and phone/tablet/desktop layouts and relevant empty/error states remain clear. Inspect product-directory data and related-product navigation against the three-product registry. Record any cross-page retired-product references separately without starting P5 work. Do not close P4 until all three product experiences meet the acceptance criteria below.
+
+
 **Objective:** Bring Chronos, Grocery Packs and Float under the SkyCo design language while protecting the usefulness and functionality that already exist.
 
 ### Shared requirements
