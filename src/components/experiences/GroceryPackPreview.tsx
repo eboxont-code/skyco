@@ -187,6 +187,13 @@ export function GroceryPackPreview({ initialPack }: { initialPack?: string } = {
       }
     }
   }, [size, storageReady]);
+  useEffect(() => {
+    setPackId(
+      initialPack && GROCERY_PACK_IDS.includes(initialPack)
+        ? initialPack
+        : (PACKS[0]?.id ?? "easy-week"),
+    );
+  }, [initialPack]);
   const quantity = (item: Pack["sections"][number]["items"][number]) => {
     if (size === 2) return item.two;
     if (size === 4) return item.four;
