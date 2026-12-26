@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatCalendar, nativeCalendarLabel, type CalendarSystem } from "@/lib/calendars";
 import { chronosBoundaryNote, chronosPageMemoryNote } from "@/lib/product-surface";
+import { chronosDateInputValue } from "@/lib/chronos-date";
 import { ChronosObservances } from "./ChronosObservances";
 
 /**
@@ -119,7 +120,11 @@ export function ChronosCalendars({
   const [copyStatus, setCopyStatus] = useState("");
   const [birth, setBirth] = useState("");
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    // The route date is authoritative on navigation; without one use the viewer's local civil day.
+    setValue(initialDate ?? chronosDateInputValue());
+    setHydrated(true);
+  }, [initialDate]);
   const shiftDay = (offset: number) => {
     const date = new Date(`${value}T12:00:00Z`);
     if (isNaN(date.getTime())) return;
@@ -137,6 +142,7 @@ export function ChronosCalendars({
   const readingDate = dateIsValid ? value : lastValid;
   useEffect(() => {
     if (
+      !hydrated ||
       !syncUrl ||
       !dateIsValid ||
       new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) !== value
@@ -144,7 +150,7 @@ export function ChronosCalendars({
       return;
     if (new URLSearchParams(window.location.search).get("date") === value) return;
     void navigate({ search: { date: value }, replace: true, resetScroll: false });
-  }, [value, dateIsValid, navigate, syncUrl]);
+  }, [value, dateIsValid, navigate, syncUrl, hydrated]);
 
   const rows = useMemo(() => {
     const date = new Date(`${readingDate}T12:00:00Z`);
@@ -227,7 +233,7 @@ export function ChronosCalendars({
           variant="outline"
           type="button"
           onClick={() => {
-            setValue(new Date().toISOString().slice(0, 10));
+            setValue(chronosDateInputValue());
             setCopyStatus("Date reset to today");
           }}
           className="inline-flex min-h-12 items-center rounded-full border border-sky-bright/40 px-5 text-sm font-semibold text-sky-deep transition-colors hover:bg-sky-ice focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
