@@ -214,6 +214,8 @@ The three products are easy to discover, the product previews demonstrate genuin
 
 **Objective:** Bring Chronos, Grocery Packs and Float under the SkyCo design language while protecting the usefulness and functionality that already exist.
 
+**P4 source review (26 December 2026):** The Float data note described only a “weekly figure,” although the live planner supports week, fortnight and month periods. PR #49 updates the note and adds a regression test. The fix is proposed and is not part of production until the PR clears review and release gates.
+
 ### Shared requirements
 
 Every product should have:
