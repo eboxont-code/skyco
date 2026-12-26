@@ -8,7 +8,7 @@ import { UtilityContext } from "@/components/UtilityContext";
 
 const TITLE = "Grocery Packs: ready shopping lists | SkyCo";
 const DESCRIPTION =
-  "Open a pack and the week's shopping is already sorted by store section, with quantities for two people or a family of four. Free to browse, no account.";
+  "Open a sample pack and set shopping quantities for 1, 2, 4 or 6 people. Lists are sorted by store section. Free to browse, no account.";
 const URL = "https://skyco.online/grocery";
 
 export const Route = createFileRoute("/grocery")({
@@ -74,11 +74,11 @@ function GroceryPage() {
         </>
       }
       experienceTitle="Choose a sample pack and read the sorted list"
-      intro="Choose and print a sample shopping list for two or four people."
-      headline="Choose one of my sample packs and the shopping is grouped by store section, with quantities for two or four. Print it or read it at the shelf."
+      intro="Choose a sample shopping list and set quantities for 1, 2, 4 or 6 people."
+      headline="Choose one of my sample packs and set the household size to 1, 2, 4 or 6. The shopping is grouped by store section. Print it or read it at the shelf."
       points={[
         "Lists grouped the way a shop is laid out, so you walk it once.",
-        "Quantities sized for two people or a family of four.",
+        "Choose 1, 2, 4 or 6 people; the sample quantities for 1 and 6 are scaled from the 2 and 4 person amounts.",
         "Checked items can stay in this browser, per pack, when storage is available.",
         "Printable, or readable from a phone while you shop.",
         "Two clearly labelled sample packs, with no shop or supplier involved.",

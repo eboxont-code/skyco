@@ -22,7 +22,7 @@ export const toolContexts = {
   },
   "grocery-packs": {
     steps: [
-      "Choose a sample pack and a household size of two or four.",
+      "Choose a sample pack and set the household size to 1, 2, 4 or 6 people.",
       "Tick items off while you shop. The list is grouped by store section.",
       "Copy, share or print the list when you need it outside the page.",
     ],
