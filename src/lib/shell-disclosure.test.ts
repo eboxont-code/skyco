@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { liveProjects } from "./projects.ts";
 import { availabilityAnswer, dataStorageAnswer, threeToolIntro } from "./shell-copy.ts";
+import { toolContexts } from "./tool-context.ts";
 import { legalLinks, SUPPORT_EMAIL, trustStrip } from "./site-nav.ts";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -16,6 +17,11 @@ test("the shared product summary names the three published tools", () => {
   assert.match(dataStorageAnswer, /Grocery/);
   assert.match(dataStorageAnswer, /Float/);
   assert.match(availabilityAnswer, /not continuous uptime monitoring/);
+});
+
+test("Float data note covers all supported planning periods", () => {
+  assert.match(toolContexts.float.data, /selected week, fortnight or month/);
+  assert.doesNotMatch(toolContexts.float.data, /weekly figure/);
 });
 
 test("homepage is a launch surface with discoverable visible and structured answers", () => {
