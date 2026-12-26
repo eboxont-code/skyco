@@ -15,3 +15,18 @@ test("Chronos local date formatting handles year rollover and zero-padded fields
   assert.equal(chronosDateInputValue(instant, "Australia/Brisbane"), "2027-01-01");
   assert.equal(chronosDateInputValue(new Date("2026-01-02T00:00:00.000Z"), "UTC"), "2026-01-02");
 });
+import { readFileSync } from "node:fs";
+
+const chronosComponent = readFileSync(
+  new URL("../components/experiences/ChronosCalendars.tsx", import.meta.url),
+  "utf8",
+);
+
+test("Chronos follows route date changes after browser navigation", () => {
+  const routeDateEffect = chronosComponent.match(
+    /useEffect\(\(\) => \{([\\s\\S]*?)\}, \[initialDate\]\);/,
+  );
+  assert.ok(routeDateEffect, "the route-date effect must rerun when the URL date changes");
+  assert.match(routeDateEffect[1] ?? "", /setValue\(initialDate \?\? chronosDateInputValue\(\)\)/);
+  assert.match(routeDateEffect[1] ?? "", /setHydrated\(true\)/);
+});
