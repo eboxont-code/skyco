@@ -150,3 +150,12 @@ test("Grocery remains usable when storage reads and writes throw", () => {
   assert.deepEqual(session.checks, { "easy-week": ["easy-week:Onions"] });
   assert.deepEqual(groceryOutput(2), fixture.sizes.find((row) => row.size === 2)?.packs);
 });
+
+test("Grocery selected pack follows route query changes after browser navigation", () => {
+  const routeEffect = effects.find(
+    (effect) => effect.includes("initialPack") && effect.includes("setPackId"),
+  );
+  assert.ok(routeEffect, "a route-date effect must restore the requested pack");
+  assert.match(routeEffect, /GROCERY_PACK_IDS\.includes\(initialPack\)/);
+  assert.ok(file.includes("}, [initialPack]);"));
+});
