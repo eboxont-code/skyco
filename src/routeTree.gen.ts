@@ -95,11 +95,12 @@ const FloatSlugRoute = FloatSlugRouteImport.update({
   path: '/float/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuidesBudgetingInAustraliaForNewArrivalsRoute = GuidesBudgetingInAustraliaForNewArrivalsRouteImport.update({
-  id: '/guides/budgeting-in-australia-for-new-arrivals',
-  path: '/guides/budgeting-in-australia-for-new-arrivals',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const GuidesBudgetingInAustraliaForNewArrivalsRoute =
+  GuidesBudgetingInAustraliaForNewArrivalsRouteImport.update({
+    id: '/guides/budgeting-in-australia-for-new-arrivals',
+    path: '/guides/budgeting-in-australia-for-new-arrivals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute

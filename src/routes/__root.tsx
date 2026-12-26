@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import appCss from "../styles.css?url";
 import badge512 from "../assets/skyco-badge-512.webp";
@@ -257,6 +258,7 @@ function RootShell({ children }: { children: ReactNode }) {
         </a>
         {children}
         <Scripts />
+        <SpeedInsights />
       </body>
     </html>
   );
