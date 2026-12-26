@@ -14,8 +14,7 @@ export function chronosDateInputValue(
     month: "2-digit",
     day: "2-digit",
   }).formatToParts(date);
-  const value = (type: "year" | "month" | "day") =>
-    parts.find((part) => part.type === type)?.value;
+  const value = (type: "year" | "month" | "day") => parts.find((part) => part.type === type)?.value;
 
   const year = value("year");
   const month = value("month");
