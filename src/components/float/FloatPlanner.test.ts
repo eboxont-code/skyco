@@ -135,7 +135,6 @@ test("Float applies shared URL changes and restores guest or sample state", () =
   assert.ok(body.includes("setGuest(false)"));
 });
 
-
 test("Float persists new guest data only after the explicit guest opt-in", () => {
   const startGuest = findFunction("startGuest");
   assert.ok(startGuest, "guest persistence must have an explicit opt-in handler");
