@@ -134,3 +134,21 @@ test("Float applies shared URL changes and restores guest or sample state", () =
   assert.ok(body.includes("setStore(sample())"));
   assert.ok(body.includes("setGuest(false)"));
 });
+
+
+test("Float persists new guest data only after the explicit guest opt-in", () => {
+  const startGuest = findFunction("startGuest");
+  assert.ok(startGuest, "guest persistence must have an explicit opt-in handler");
+  assert.match(startGuest.getText(sourceFile), /saveGuest\(strip\(store\)\)/);
+  assert.match(startGuest.getText(sourceFile), /setGuest\(true\)/);
+
+  const optInButton = sourceText.match(
+    /<Button[\s\S]*?onClick=\{startGuest\}[\s\S]*?Keep my numbers as a guest[\s\S]*?<\/Button>/,
+  );
+  assert.ok(optInButton, "the opt-in handler must be attached to the clearly labelled user action");
+
+  const persistenceEffect = sourceText.match(
+    /useEffect\(\(\) => \{\s*if \(guest\) saveGuest\(strip\(store\)\);\s*\}, \[guest, store\]\);/,
+  );
+  assert.ok(persistenceEffect, "changes should persist only while guest mode is enabled");
+});
