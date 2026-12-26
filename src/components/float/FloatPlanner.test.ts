@@ -125,9 +125,7 @@ test("Float share dialog keeps its actions and content usable on narrow screens"
 });
 
 test("Float applies shared URL changes and restores guest or sample state", () => {
-  const routeEffect = sourceText.match(
-    /useEffect\(\(\) => \{([\s\S]*?)\}, \[shared\]\);/,
-  );
+  const routeEffect = sourceText.match(/useEffect\(\(\) => \{([\s\S]*?)\}, \[shared\]\);/);
   assert.ok(routeEffect, "Float must reconcile data when the share query changes");
   const body = routeEffect[1] ?? "";
   assert.ok(body.includes("decodeFloatShare(shared)"));
