@@ -90,3 +90,13 @@ test("SoftwareApplication and breadcrumb schemas use current canonical paths", (
     assert.equal(crumbs.itemListElement.at(-1).item, `${SITE}${route.path}`);
   }
 });
+
+test("Grocery Packs page and tool instructions describe every supported household size", () => {
+  const route = readRoute("../routes/grocery.tsx");
+  const context = readFileSync(new URL("./tool-context.ts", import.meta.url), "utf8");
+  for (const size of ["1", "2", "4", "6"]) {
+    assert.ok(route.includes(size), `Grocery Packs route should mention household size ${size}`);
+    assert.ok(context.includes(size), `Grocery Packs instructions should mention household size ${size}`);
+  }
+  assert.ok(route.includes("scaled from the 2 and 4 person amounts"));
+});

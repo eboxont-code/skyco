@@ -246,6 +246,8 @@ Give each product an individual personality within the common SkyCo system. Shar
 
 Visitors can understand each tool before opening it. All three pages feel like members of the same product family, each tool remains focused on its own job, and the redesign does not silently remove or weaken working functionality.
 
+**P4 follow-up (26 December 2026):** Source review found Grocery Packs page and below-tool instructions still described only two- and four-person quantities, while the household selector supports 1, 2, 4 and 6. Route metadata, page copy and tool instructions now name all four choices; the page explains that 1 and 6 are scaled from the 2 and 4 person sample amounts. A regression assertion covers this alignment. This correction is local and is not live until the PR passes required checks, review and merge. Next step: run the focused regression and full repository gates, then open a focused PR for review.
+
 ---
 
 ## P5 — Make public content, trust and product information consistent
