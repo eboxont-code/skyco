@@ -38,7 +38,7 @@ export const toolContexts = {
       "Read the amount left for the week, fortnight or month.",
       "Keep the numbers in this browser only if you choose guest mode. A share link is created only after you confirm.",
     ],
-    data: "The weekly figure is calculated in this browser from what you type. Guest mode writes those entries to local storage and does not encrypt them. A share link is Base64 URL-safe text, not encryption. Float does not connect to a bank or a BNPL account.",
+    data: "The amount for the selected week, fortnight or month is calculated in this browser from what you type. Guest mode writes those entries to local storage and does not encrypt them. A share link is Base64 URL-safe text, not encryption. Float does not connect to a bank or a BNPL account.",
     related: [
       { to: "/chronos", label: "Chronos" },
       { to: "/grocery", label: "Grocery Packs" },
