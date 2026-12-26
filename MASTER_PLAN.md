@@ -214,6 +214,8 @@ The three products are easy to discover, the product previews demonstrate genuin
 
 **Objective:** Bring Chronos, Grocery Packs and Float under the SkyCo design language while protecting the usefulness and functionality that already exist.
 
+**Delivery status (26 December 2026):** In progress. The first shared-page clarity fix is merged in PR #44 (`64efe9e65ab0ad410b8abd3cd8553028a94ad669`): Chronos, Grocery Packs and Float now render their route-specific purpose and explanation in the shared product hero. Bun 1.3.14 was installed in the user tool directory and `bun install --frozen-lockfile` completed successfully. In a clean LF checkout, `bun run lint` passed, `bun run test` passed with 159 passing, 1 skipped and 0 failing, and `bun run build` passed (after a transient Windows rename error when the first build ran alongside the other checks). Current direct production requests to `/chronos`, `/grocery` and `/float` each returned HTTP 200; rendered HTML contains each route's expected title, purpose statement and primary “Use” action. This verifies server responses and initial HTML only; it does not verify client-side interaction or responsive rendering. The next P4 step is a product-by-product first-use and interaction review, beginning with the live Chronos, Grocery Packs and Float journeys and preserving their existing calculations and storage behaviour; route-specific browser evidence is still required before closing P4.
+
 ### Shared requirements
 
 Every product should have:
