@@ -24,9 +24,12 @@ const chronosComponent = readFileSync(
 
 test("Chronos follows route date changes after browser navigation", () => {
   const routeDateEffect = chronosComponent.match(
-    /useEffect\(\(\) => \{([\\s\\S]*?)\}, \[initialDate\]\);/,
+    /useEffect\(\(\) => \{([\s\S]*?)\}, \[initialDate\]\);/,
   );
   assert.ok(routeDateEffect, "the route-date effect must rerun when the URL date changes");
-  assert.match(routeDateEffect[1] ?? "", /setValue\(initialDate \?\? chronosDateInputValue\(\)\)/);
+  assert.match(
+    routeDateEffect[1] ?? "",
+    /setValue\\(initialDate \\?\\? chronosDateInputValue\\(\\)\\)/,
+  );
   assert.match(routeDateEffect[1] ?? "", /setHydrated\(true\)/);
 });
