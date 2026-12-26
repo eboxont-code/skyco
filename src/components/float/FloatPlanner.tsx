@@ -99,12 +99,24 @@ export function FloatPlanner({
   const { start, end } = periodRange(period);
   const today = toIsoDate(new Date());
 
-  // Guest mode: restore numbers kept in this browser (after hydration, never on the server).
+  // The current URL is authoritative: shared data wins, otherwise restore guest data or the sample.
   useEffect(() => {
+    if (shared) {
+      const fromLink = decodeFloatShare(shared);
+      setGuest(false);
+      setStore(fromLink ? withIds(fromLink) : sample());
+      setEdits(0);
+      return;
+    }
     const kept = readGuest();
-    if (!kept || shared) return;
-    setGuest(true);
-    setStore(withIds(kept));
+    if (kept) {
+      setGuest(true);
+      setStore(withIds(kept));
+    } else {
+      setGuest(false);
+      setStore(sample());
+    }
+    setEdits(0);
   }, [shared]);
 
   useEffect(() => {
