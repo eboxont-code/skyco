@@ -157,5 +157,5 @@ test("Grocery selected pack follows route query changes after browser navigation
   );
   assert.ok(routeEffect, "a route-pack effect must restore the requested pack");
   assert.match(routeEffect, /GROCERY_PACK_IDS\.includes\(initialPack\)/);
-  assert.ok(file.includes("}, [initialPack]);"));
+  assert.ok(file.getText().includes("}, [initialPack]);"));
 });
