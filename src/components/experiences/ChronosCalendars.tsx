@@ -121,10 +121,10 @@ export function ChronosCalendars({
   const [birth, setBirth] = useState("");
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
-    // Keep the server/client first render identical, then select the viewer's local civil day.
-    if (!hydrated && !initialDate) setValue(chronosDateInputValue());
-    if (!hydrated) setHydrated(true);
-  }, [hydrated, initialDate]);
+    // The route date is authoritative on navigation; without one use the viewer's local civil day.
+    setValue(initialDate ?? chronosDateInputValue());
+    setHydrated(true);
+  }, [initialDate]);
   const shiftDay = (offset: number) => {
     const date = new Date(`${value}T12:00:00Z`);
     if (isNaN(date.getTime())) return;
