@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import badge512 from "../assets/skyco-badge-512.webp";
@@ -270,6 +271,7 @@ function RootComponent() {
       {/* Keep the outlet first so every file route can render inside the shared app shell. */}
       <Outlet />
       <MobileTabBar />
+      <Analytics />
     </QueryClientProvider>
   );
 }
