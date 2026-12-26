@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chronosDateInputValue } from "./chronos-date";
 
@@ -15,8 +16,6 @@ test("Chronos local date formatting handles year rollover and zero-padded fields
   assert.equal(chronosDateInputValue(instant, "Australia/Brisbane"), "2027-01-01");
   assert.equal(chronosDateInputValue(new Date("2026-01-02T00:00:00.000Z"), "UTC"), "2026-01-02");
 });
-import { readFileSync } from "node:fs";
-
 const chronosComponent = readFileSync(
   new URL("../components/experiences/ChronosCalendars.tsx", import.meta.url),
   "utf8",
